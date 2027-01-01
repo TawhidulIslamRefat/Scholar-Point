@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import img from "../../assets/undraw_authentication_1evl (1).svg";
+import logo from "../../assets/scholarpoint-logo.svg";
 import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../../Hooks/useAuth";
 import Swal from "sweetalert2";
@@ -47,6 +48,21 @@ const ForgetPassword = () => {
         <div className="font-display text-text-main flex items-center justify-center p-2 sm:p-4 flex-1 w-full">
           <div className="w-full max-w-[460px] mx-auto">
             <header className="mb-6">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2.5 mb-4 hover:opacity-85 transition-opacity"
+              >
+                <img
+                  src={logo}
+                  alt="ScholarPoint logo"
+                  width="36"
+                  height="36"
+                  className="w-9 h-9 object-contain shrink-0"
+                />
+                <span className="text-xl font-bold tracking-tight text-[#0A2540]">
+                  Scholar<span className="bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">Point</span>
+                </span>
+              </Link>
               <h1 className="text-3xl font-bold text-dark mb-2">
                 Recover Your Account
               </h1>

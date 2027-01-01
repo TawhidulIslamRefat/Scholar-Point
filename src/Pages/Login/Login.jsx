@@ -4,6 +4,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import useAuth from "../../Hooks/useAuth";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import logo from "../../assets/scholarpoint-logo.svg";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -98,6 +99,21 @@ const SignIn = () => {
       <title>Login</title>
       <div className="w-full max-w-[460px] mx-auto">
             <header className="mb-6">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2.5 mb-4 hover:opacity-85 transition-opacity"
+              >
+                <img
+                  src={logo}
+                  alt="ScholarPoint logo"
+                  width="36"
+                  height="36"
+                  className="w-9 h-9 object-contain shrink-0"
+                />
+                <span className="text-xl font-bold tracking-tight text-[#0A2540]">
+                  Scholar<span className="bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">Point</span>
+                </span>
+              </Link>
               <h1 className="text-3xl font-bold text-dark mb-2">
                 Login Your Account
               </h1>

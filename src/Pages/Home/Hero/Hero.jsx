@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useState, useEffect } from "react";
+import heroBanner from "../../../assets/hero-banner.webp";
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -9,7 +10,8 @@ const Hero = () => {
     {
       title: "Your Path to College & Trade School Scholarships Starts Here",
       description: "Discover scholarships for college and trade school in one simple place. Find opportunities that match your goals and apply with confidence.",
-      image: "https://themephi.net/html/eduan/eduan/assets/img/banner/2/banner-bg.png",
+      image: heroBanner,
+      imageAlt: "Graduates celebrating by tossing their caps at sunset",
       bgColor: "from-[#d7edf7] to-[#e8f4f8]"
     }
   ];
@@ -62,11 +64,16 @@ const Hero = () => {
           <div className={`flex justify-center lg:justify-end order-first lg:order-last relative transition-all duration-700 transform ${
             isVisible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
           }`}>
-            <div className="relative group">
+            <div className="relative group w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[480px] xl:max-w-[520px]">
               <img
                 src={slides[currentSlide].image}
-                alt={`Scholarship Slide ${currentSlide + 1}`}
-                className="w-[260px] sm:w-[340px] md:w-[400px] lg:w-[460px] xl:w-[500px] max-w-full object-contain drop-shadow-2xl transition-all duration-500 group-hover:scale-105"
+                alt={slides[currentSlide].imageAlt}
+                width="900"
+                height="675"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-auto aspect-[4/3] object-cover rounded-2xl sm:rounded-3xl border-4 border-white/80 shadow-2xl transition-all duration-500 group-hover:scale-[1.03]"
                 key={`image-${currentSlide}`}
               />
             </div>

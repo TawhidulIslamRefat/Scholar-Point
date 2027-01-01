@@ -22,7 +22,7 @@ const TopScholarships = () => {
           }
           return a.applicationFees - b.applicationFees;
         });
-        setScholarships(sorted.slice(0, 8));
+        setScholarships(sorted.slice(0, 6));
       })
       .catch((err) => {
         Swal.fire("Error to fetch data", err);
@@ -45,8 +45,8 @@ const TopScholarships = () => {
             Achieve More with the World’s Best Scholarships
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {scholarships.slice(0, 8).map((scholarship) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+          {scholarships.slice(0, 6).map((scholarship) => (
             <TopScholarshipCard
               key={scholarship._id}
               scholarship={scholarship}

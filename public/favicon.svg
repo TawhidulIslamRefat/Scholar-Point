@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <style>
+    .sp-base { fill: #0A2540; }
+    @media (prefers-color-scheme: dark) {
+      .sp-base { fill: #FFFFFF; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sp-fav-emerald" x1="14" y1="36" x2="114" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#23CC88" />
+      <stop offset="100%" stop-color="#16A34A" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="15.5" r="8.5" fill="#23CC88" />
+  <path d="M64 31L114 59L92 71.32L64 46L36 71.32L14 59Z" fill="url(#sp-fav-emerald)" />
+  <path d="M64 61.24L87 74.12L64 87L41 74.12Z" fill="url(#sp-fav-emerald)" />
+  <path class="sp-base" d="M34 78.2L64 95L94 78.2V101.2L64 118L34 101.2Z" />
+</svg>

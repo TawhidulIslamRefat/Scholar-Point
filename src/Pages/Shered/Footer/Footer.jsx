@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
-import logo from "../../../assets/scholarship (1).png";
+import logo from "../../../assets/scholarpoint-logo.svg";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -137,11 +137,15 @@ const Footer = () => {
                   transition={{ duration: 0.3 }}
                   src={logo}
                   alt="ScholarPoint Logo"
-                  className="w-12 h-12 mr-3"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 mr-3 object-contain shrink-0"
                 />
                 <div>
-                  <h3 className="text-2xl font-bold bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">
-                    ScholarPoint
+                  <h3 className="text-2xl font-bold tracking-tight text-[#0A2540]">
+                    Scholar<span className="bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">Point</span>
                   </h3>
                   <p className="text-sm text-gray-600 font-medium">
                     Scholarship Platform

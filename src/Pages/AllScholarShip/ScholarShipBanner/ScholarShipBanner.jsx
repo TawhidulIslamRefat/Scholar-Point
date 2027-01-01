@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import scholarshipBanner from "../../../assets/scholarship-banner.webp";
 
 const ScholarShipBanner = ({ setQuery }) => {
   const [search, setSearch] = useState("");
@@ -117,8 +118,12 @@ const ScholarShipBanner = ({ setQuery }) => {
           <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] aspect-[4/5] lg:aspect-square rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white lg:rotate-2 hover:rotate-0 transition-transform duration-500">
             <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent z-10"></div>
             <img
-              src="https://hed.nm.gov/uploads/images/ctas/scholarships.JPG"
-              alt="Happy graduate student"
+              src={scholarshipBanner}
+              alt="Graduate wearing a cap and gown on graduation day"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
             />
 

@@ -20,6 +20,7 @@ import {
 } from "react-icons/fa";
 import useRole from "../../Hooks/useRole";
 import LoadingDashboard from "../../Components/LoadingDashboard";
+import logo from "../../assets/scholarpoint-logo.svg";
 import Swal from "sweetalert2";
 
 
@@ -173,8 +174,21 @@ const DashboardLayout = () => {
           } bg-white shadow-xl w-64 sm:w-72 border-r border-gray-200`}
       >
         <div className={`bg-linear-to-r ${getRoleColor()} p-4 sm:p-6 text-white`}>
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h2 className="text-lg sm:text-xl font-bold">Scholar-Point</h2>
+          <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
+                <img
+                  src={logo}
+                  alt="ScholarPoint logo"
+                  width="36"
+                  height="36"
+                  className="h-full w-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight truncate">ScholarPoint</h2>
+            </div>
             <button
               onClick={() => setIsSidebarOpen(false)}
               className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
@@ -246,7 +260,7 @@ const DashboardLayout = () => {
           </button>
 
           <div className="text-center">
-            <p className="text-xs text-gray-500">Scholar-Point Dashboard</p>
+            <p className="text-xs text-gray-500">ScholarPoint Dashboard</p>
             <p className="text-xs text-gray-400">v2.0.0</p>
           </div>
         </div>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="ScholarPoint Logo">
+  <defs>
+    <linearGradient id="sp-emerald-dark" x1="14" y1="36" x2="114" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CE097" />
+      <stop offset="100%" stop-color="#1CC782" />
+    </linearGradient>
+  </defs>
+  <!-- Guiding Apex Dot -->
+  <circle cx="64" cy="15.5" r="8" fill="#2CE097" />
+  <!-- Upper Mortarboard Diamond Wing (upward chevron negative space) -->
+  <path
+    d="M64 31L114 59L92 71.32L64 46L36 71.32L14 59Z"
+    fill="url(#sp-emerald-dark)"
+  />
+  <!-- Inner Upward Diamond Peak -->
+  <path
+    d="M64 61.24L87 74.12L64 87L41 74.12Z"
+    fill="url(#sp-emerald-dark)"
+  />
+  <!-- Lower Academic Cap Base (Light variant for dark backgrounds) -->
+  <path
+    d="M34 78.2L64 95L94 78.2V101.2L64 118L34 101.2Z"
+    fill="#FFFFFF"
+  />
+</svg>

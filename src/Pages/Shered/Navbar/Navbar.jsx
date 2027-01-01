@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaArrowRight, FaBars, FaTimes } from "react-icons/fa";
 import { Link, NavLink } from "react-router";
-import logo from "../../../assets/scholarship (1).png";
+import logo from "../../../assets/scholarpoint-logo.svg";
 import useAuth from "../../../Hooks/useAuth";
 import Swal from "sweetalert2";
 
@@ -116,8 +116,18 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16 gap-4">
           <div className="flex items-center shrink-0">
             <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <img src={logo} alt="Logo" className="w-8 h-8" />
-              <span className="text-xl font-bold bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">ScholarPoint</span>
+              <img
+                src={logo}
+                alt="ScholarPoint logo"
+                width="36"
+                height="36"
+                className="w-9 h-9 object-contain shrink-0"
+                loading="eager"
+                decoding="async"
+              />
+              <span className="text-xl font-bold tracking-tight text-[#0A2540]">
+                Scholar<span className="bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">Point</span>
+              </span>
             </Link>
           </div>
           <div className="hidden lg:flex items-center space-x-1">
