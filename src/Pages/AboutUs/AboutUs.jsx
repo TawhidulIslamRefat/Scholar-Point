@@ -48,22 +48,24 @@ const AboutUs = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-primary/20 text-black py-8 md:py-12 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-            About Our Scholarship Management System
-          </h1>
-          <p className="text-lg md:text-xl text-black font-medium max-w-3xl mx-auto">
-            Empowering students by simplifying scholarship discovery,
-            application, and management.
-          </p>
+    <div className="bg-gray-50">
+      <div className="bg-primary/20 text-black">
+        <div className="site-container py-8 md:py-10 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
+              About Our Scholarship Management System
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-black font-medium">
+              Empowering students by simplifying scholarship discovery,
+              application, and management.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 py-12">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8 mb-6">
-          <h2 className=" text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+      <div className="site-container py-8 md:py-10 space-y-5">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
             Who We Are
           </h2>
           <p className="text-gray-700 font-medium leading-relaxed text-base md:text-lg">
@@ -74,8 +76,8 @@ const AboutUs = () => {
             distribution.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8">
+        <div className="grid md:grid-cols-2 gap-4 lg:gap-5">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
             <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
               <svg
                 className="w-6 h-6 text-primary"
@@ -91,7 +93,7 @@ const AboutUs = () => {
                 />
               </svg>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
               Our Mission
             </h2>
             <p className="text-gray-700 font-medium leading-relaxed">
@@ -102,7 +104,7 @@ const AboutUs = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
             <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
               <svg
                 className="w-6 h-6 text-green-600"
@@ -124,7 +126,7 @@ const AboutUs = () => {
                 />
               </svg>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
               Our Vision
             </h2>
             <p className="text-gray-700 font-medium leading-relaxed">
@@ -135,8 +137,8 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8 mb-6">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 md:mb-5">
             What We Offer
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -169,11 +171,11 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className="bg-linear-to-br from-primary/5 to-green-50 rounded-lg border border-primary/20 p-6 md:p-8 mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+        <div className="bg-linear-to-br from-primary/5 to-green-50 rounded-xl border border-primary/20 p-5 sm:p-6 md:p-7">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 md:mb-5">
             Why Choose Our Scholarship Management System
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="flex items-start gap-3">
               <span className="shrink-0 w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
                 ✓
@@ -235,8 +237,8 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8 mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 md:mb-5">
             Our Core Values
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

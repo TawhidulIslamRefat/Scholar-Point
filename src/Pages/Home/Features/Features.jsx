@@ -29,28 +29,30 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 pt-20">
-      <div className="text-center mb-12">
-        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-          Platform Features
-        </h2>
-        <p className="text-gray-600 font-medium max-w-2xl mx-auto">
-          Our Scholarship Management System is designed to make applying and managing scholarships easy, secure, and transparent.
-        </p>
-      </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {features.map((feature, index) => (
-          <div
-            key={index}
-            className="bg-white border border-primary/20 rounded-lg p-6 hover:shadow-lg transition-shadow"
-          >
-            <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold mb-4">
-              ✓
+    <section className="py-10 md:py-14">
+      <div className="site-container">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
+            Platform Features
+          </h2>
+          <p className="text-gray-600 font-medium max-w-2xl mx-auto text-sm sm:text-base">
+            Our Scholarship Management System is designed to make applying and managing scholarships easy, secure, and transparent.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white border border-primary/20 rounded-xl p-5 sm:p-6 hover:shadow-lg transition-shadow"
+            >
+              <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold mb-4">
+                ✓
+              </div>
+              <h3 className="text-lg sm:text-xl font-semibold mb-2">{feature.title}</h3>
+              <p className="text-gray-700 font-medium text-sm sm:text-base">{feature.desc}</p>
             </div>
-            <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-            <p className="text-gray-700 font-medium">{feature.desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

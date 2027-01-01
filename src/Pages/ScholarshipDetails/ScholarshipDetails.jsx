@@ -119,7 +119,7 @@ const ScholarshipDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-gray-50 via-blue-50/30 to-indigo-50/20">
+    <div className="bg-linear-to-br from-gray-50 via-blue-50/30 to-indigo-50/20">
       <title>{scholarship.scholarshipName} - Scholarship Details</title>
 
       {isViewOnlyMode && (
@@ -130,7 +130,7 @@ const ScholarshipDetails = () => {
         >
           <div className="absolute inset-0 bg-black/10"></div>
           <div className="absolute inset-0 bg-linear-to-r from-white/5 to-transparent"></div>
-          <div className="relative max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-3 sm:py-4">
+          <div className="site-container relative py-2 sm:py-3">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center sm:text-left">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-white/20 rounded-full">
@@ -150,21 +150,21 @@ const ScholarshipDetails = () => {
         </motion.div>
       )}
       <div className="bg-white shadow-xl border-b border-gray-100">
-        <div className="w-[98%] md:w-9/12 mx-auto px-3 sm:px-4 md:px-6 lg:px-0 py-6 sm:py-8 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-start">
+        <div className="site-container py-6 sm:py-8 lg:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-start">
 
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-4 sm:space-y-6"
+              className="space-y-4 sm:space-y-5"
             >
               <div className="relative group">
-                <div className="aspect-w-16 aspect-h-10 rounded-2xl sm:rounded-3xl overflow-hidden bg-linear-to-br from-gray-100 to-gray-200 shadow-2xl">
+                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-linear-to-br from-gray-100 to-gray-200 shadow-2xl">
                   <img
                     src={scholarship.universityImage}
                     alt={scholarship.scholarshipName}
-                    className="w-full h-[250px] xs:h-[300px] sm:h-[350px] md:h-[400px] lg:h-[450px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[240px] sm:h-[320px] lg:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
 
@@ -189,10 +189,10 @@ const ScholarshipDetails = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-6 sm:space-y-8"
+              className="space-y-5 sm:space-y-6"
             >
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-6 gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-5 gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
                       <span className="px-3 py-1 bg-linear-to-r from-primary/10 to-blue-50 text-primary text-sm font-semibold rounded-full border border-primary/20">
@@ -204,11 +204,11 @@ const ScholarshipDetails = () => {
                       </div>
                     </div>
 
-                    <h1 className="text-2xl xs:text-3xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text">
+                    <h1 className="text-2xl xs:text-3xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 leading-tight bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text">
                       {scholarship.scholarshipName}
                     </h1>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-gray-600 mb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-gray-600 mb-3">
                       <div className="flex items-center gap-2">
                         <div className="p-1 bg-primary/10 rounded-full">
                           <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
@@ -246,7 +246,7 @@ const ScholarshipDetails = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
                   <div className="bg-linear-to-br from-primary/10 via-primary/5 to-green-50 rounded-2xl p-4 border border-primary/20 hover:shadow-lg transition-all duration-300">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-primary/20 rounded-xl">
@@ -336,9 +336,9 @@ const ScholarshipDetails = () => {
             </motion.div>
           </div>
         </div>
-      </div >
-      < div className="w-[98%] md:w-9/12 mx-auto px-1 sm:px-4 md:px-6 lg:px-0 py-6 sm:py-8 lg:py-12" >
-        <div className="w-full space-y-6 sm:space-y-8">
+      </div>
+      <div className="site-container py-6 sm:py-8 lg:py-10">
+        <div className="w-full space-y-5 sm:space-y-6">
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -369,12 +369,12 @@ const ScholarshipDetails = () => {
               </button>
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-6">
               {activeTab === 'overview' && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="space-y-8"
+                  className="space-y-6"
                 >
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -386,7 +386,7 @@ const ScholarshipDetails = () => {
                     </p>
                   </div>
 
-                  <div className="bg-linear-to-br from-indigo-50 to-blue-50/50 rounded-2xl p-6 border border-indigo-100">
+                  <div className="bg-linear-to-br from-indigo-50 to-blue-50/50 rounded-2xl p-5 sm:p-6 border border-indigo-100">
                     <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                       <BsAward className="w-5 h-5 text-indigo-600" />
                       Stipend & Coverage
@@ -397,7 +397,7 @@ const ScholarshipDetails = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                       <BsLightning className="w-5 h-5 text-amber-500" />
                       Key Information
                     </h3>
@@ -427,9 +427,9 @@ const ScholarshipDetails = () => {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="space-y-8"
+                  className="space-y-6"
                 >
-                  <div className="flex flex-col  sm:flex-row items-center gap-8 bg-gray-50 p-6 rounded-2xl">
+                  <div className="flex flex-col  sm:flex-row items-center gap-6 bg-gray-50 p-5 sm:p-6 rounded-2xl">
                     <div className="text-center">
                       <div className="text-5xl font-bold text-gray-900 mb-2">{averageRating}</div>
                       <div className="flex justify-center mb-2">
@@ -459,14 +459,14 @@ const ScholarshipDetails = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-6">
+                  <div className="space-y-5">
                     {displayedReviews.map((r, index) => (
                       <motion.div
                         key={index}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
-                        className="bg-white p-6  rounded-2xl border border-gray-100 shadow-sm"
+                        className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-100 shadow-sm"
                       >
                         <div className="flex items-start gap-4">
                           <img
@@ -521,14 +521,14 @@ const ScholarshipDetails = () => {
                   </div>
 
                   {canApplyAndReview && (
-                    <div className="bg-gray-50 w-full md:w-6/12 mx-auto p-6 sm:p-8 rounded-3xl border border-gray-200">
-                      <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                    <div className="bg-gray-50 w-full max-w-2xl mx-auto p-5 sm:p-6 rounded-3xl border border-gray-200">
+                      <h3 className="text-xl font-bold text-gray-900 mb-5 flex items-center gap-3">
                         <div className="p-2 bg-primary text-white rounded-lg shadow-lg">
                           <FiStar className="w-5 h-5" />
                         </div>
                         Write a Review
                       </h3>
-                      <form onSubmit={handleAddRating} className="space-y-6">
+                      <form onSubmit={handleAddRating} className="space-y-5">
                         <div>
                           <label className="block text-sm font-bold text-gray-700 mb-2">Rating</label>
                           <div className="relative">
@@ -567,14 +567,14 @@ const ScholarshipDetails = () => {
           </motion.div>
         </div>
 
-        < div className="w-full mx-auto px-1 sm:px-6 lg:px-0 py-16 border-t border-gray-200 mt-12" >
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-            <BsFire className="w-8 h-8 text-orange-500" />
+        <div className="w-full border-t border-gray-200 mt-8 pt-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 sm:mb-6 flex items-center gap-3">
+            <BsFire className="w-7 h-7 sm:w-8 sm:h-8 text-orange-500" />
             Related Scholarships
           </h2>
           {
             relatedScholarships.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
                 {relatedScholarships.map((item, index) => (
                   <motion.div
                     key={item._id}
@@ -590,9 +590,8 @@ const ScholarshipDetails = () => {
               <p className="text-gray-500 italic">No related scholarships found at this time.</p>
             )
           }
-        </div >
-
-      </div >
+        </div>
+      </div>
     </div>
   );
 };

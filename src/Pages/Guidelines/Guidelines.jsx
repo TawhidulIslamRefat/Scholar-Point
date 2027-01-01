@@ -83,25 +83,27 @@ const Guidelines = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-gray-50">
       <div className="bg-linear-to-br from-[#d7edf7] to-[#a1dff3] border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 py-12 text-center">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-            Scholarship Application Guidelines
-          </h1>
-          <p className="text-gray-600 text-base font-medium md:text-lg">
-            Please read all instructions carefully to ensure a successful
-            scholarship application.
-          </p>
+        <div className="site-container py-8 md:py-10 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
+              Scholarship Application Guidelines
+            </h1>
+            <p className="text-gray-600 text-sm sm:text-base font-medium md:text-lg">
+              Please read all instructions carefully to ensure a successful
+              scholarship application.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 py-10">
-        <div className="space-y-8">
+      <div className="site-container py-8 md:py-10">
+        <div className="space-y-5 md:space-y-6">
           {guidelines.map((section, index) => (
             <div
               key={index}
-              className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 md:p-8"
+              className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7"
             >
               <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-primary">
                 {index + 1}. {section.title}
@@ -167,11 +169,11 @@ const Guidelines = () => {
             </div>
           ))}
         </div>
-        <div className="mt-10 bg-white border-2 border-primary rounded-lg p-6 md:p-8 text-center">
+        <div className="mt-6 md:mt-8 bg-white border-2 border-primary rounded-xl p-5 sm:p-6 md:p-7 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
             Share Your Feedback
           </h2>
-          <p className="text-gray-600 mb-6 max-w-2xl mx-auto font-medium">
+          <p className="text-gray-600 mb-5 max-w-2xl mx-auto font-medium">
             Your feedback helps us improve the Scholarship Management System.
             Please let us know your suggestions, ideas, or any issues you have
             faced during the application process.

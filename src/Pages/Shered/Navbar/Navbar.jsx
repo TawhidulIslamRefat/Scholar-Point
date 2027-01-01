@@ -112,32 +112,32 @@ const Navbar = () => {
 
   return (
     <nav className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
-      <div className=" w-full md:w-9/12 mx-auto px-4 sm:px-0 ">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center gap-1 hover:opacity-80 transition-opacity">
+      <div className="site-container">
+        <div className="flex justify-between items-center h-16 gap-4">
+          <div className="flex items-center shrink-0">
+            <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <img src={logo} alt="Logo" className="w-8 h-8" />
               <span className="text-xl font-bold bg-linear-to-r from-primary to-green-600 bg-clip-text text-transparent">ScholarPoint</span>
             </Link>
           </div>
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             <ul className="flex items-center space-x-1">
               {Links}
             </ul>
           </div>
 
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-3 shrink-0">
             {user && user.photoURL ? (
               <div className="relative group">
                 <button className="flex items-center space-x-2 p-1 rounded-full hover:bg-gray-100 transition-colors">
                   <img
-                    className="w-11 h-11 rounded-full border-2 border-gray-200"
+                    className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover"
                     src={user.photoURL}
                     alt="User avatar"
                   />
                 </button>
 
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
                   <div className="p-6">
                     <div className="text-center mb-6">
                       <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-xl p-4">
@@ -217,10 +217,11 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+              aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? (
                 <FaTimes className="h-5 w-5" />
@@ -231,9 +232,9 @@ const Navbar = () => {
           </div>
         </div>
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-100 bg-white">
-            <div className="px-2 pt-4 pb-3 space-y-3">
-              <ul className="space-y-3">
+          <div className="lg:hidden border-t border-gray-100 bg-white">
+            <div className="pt-4 pb-4 space-y-3 max-h-[calc(100vh-4rem)] overflow-y-auto">
+              <ul className="space-y-1">
                 {Links}
               </ul>
               

@@ -85,7 +85,7 @@ const AddScholarship = () => {
   );
 
   return (
-    <div className="p-1 sm:p-8 lg:p-12 bg-[#F8FAFC] min-h-screen space-y-8 sm:space-y-12">
+    <div className="bg-[#F8FAFC] space-y-5 sm:space-y-6">
       <title>Add New Scholarship | ScholarPoint</title>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -110,9 +110,9 @@ const AddScholarship = () => {
         className="bg-white rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white overflow-hidden"
       >
         <form onSubmit={handleSubmit} className="p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 sm:gap-12 lg:gap-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
 
-            <div className="space-y-8 sm:space-y-10 md:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-1">
               <SectionHeader icon={FiBook} title="1. Scholarship Information" color="from-blue-500 to-indigo-600" />
 
               <div className="space-y-5 sm:space-y-6">
@@ -125,7 +125,7 @@ const AddScholarship = () => {
               </div>
             </div>
 
-            <div className="space-y-8 sm:space-y-10 md:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-1">
               <SectionHeader icon={FiMapPin} title="2. University Details" color="from-purple-500 to-pink-600" />
 
               <div className="space-y-5 sm:space-y-6">
@@ -139,7 +139,7 @@ const AddScholarship = () => {
               </div>
             </div>
 
-            <div className="space-y-8 sm:space-y-10 md:col-span-2 xl:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-2 xl:col-span-1">
               <SectionHeader icon={FiDollarSign} title="3. Fees & Deadline" color="from-emerald-500 to-teal-600" />
 
               <div className="space-y-5 sm:space-y-6">
@@ -165,7 +165,7 @@ const AddScholarship = () => {
             </div>
           </div>
 
-          <div className="mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-gray-100 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-100 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6">
             <div className="flex items-center gap-3 text-gray-500 bg-gray-50/50 px-4 sm:px-5 py-3 rounded-xl border border-gray-100 w-full lg:w-auto">
               <FiInfo className="text-blue-500 w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               <p className="text-xs sm:text-sm font-medium leading-tight">

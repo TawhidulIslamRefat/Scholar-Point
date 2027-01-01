@@ -109,10 +109,10 @@ const AllReviews = () => {
     if (loading) return <LoadingDashboard />;
 
     return (
-        <div className="p-4 sm:p-8 bg-gray-50 min-h-screen space-y-8">
+        <div className="space-y-5 sm:space-y-6">
             <title>All Reviews | ScholarPoint</title>
 
-            <div className="bg-linear-to-r from-gray-900 via-blue-950 to-gray-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+            <div className="bg-linear-to-r from-gray-900 via-blue-950 to-gray-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
                 <div className="relative z-10">
                     <h1 className="text-3xl sm:text-4xl font-bold mb-3 flex items-center gap-3">
@@ -124,7 +124,7 @@ const AllReviews = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 {[
                     { label: "Total Reviews", value: reviews.length, icon: FiMessageSquare, color: "from-blue-500 to-indigo-600" },
                     { label: "Average Rating", value: `${averageRating}/5.0`, icon: FiTrendingUp, color: "from-amber-400 to-orange-500" },

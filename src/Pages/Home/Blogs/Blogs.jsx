@@ -205,29 +205,30 @@ const Blogs = () => {
 
   return (
     <>
-      <section className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 pt-20">
-        <div className="text-center mb-12">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Latest Blogs & Tips</h2>
-          <p className="text-gray-600 max-w-2xl font-medium mx-auto">
-            Stay informed with the latest scholarship news, application tips, and guides to help you succeed.
-          </p>
-        </div>
+      <section className="py-10 md:py-14">
+        <div className="site-container">
+          <div className="text-center mb-6 md:mb-8">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">Latest Blogs & Tips</h2>
+            <p className="text-gray-600 max-w-2xl font-medium mx-auto text-sm sm:text-base">
+              Stay informed with the latest scholarship news, application tips, and guides to help you succeed.
+            </p>
+          </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {blogs.map((blog, index) => (
-            <motion.div
-              key={blog.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white border border-primary/20 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 group"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+          <div className="grid md:grid-cols-3 gap-4 lg:gap-5">
+            {blogs.map((blog, index) => (
+              <motion.div
+                key={blog.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white border border-primary/20 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 group flex flex-col"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={blog.image}
+                    alt={blog.title}
+                    className="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 <div className="absolute top-4 left-4">
                   <span className="bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
                     {blog.category}
@@ -235,7 +236,7 @@ const Blogs = () => {
                 </div>
               </div>
 
-              <div className="p-6">
+              <div className="p-5 sm:p-6 flex flex-col flex-1">
                 <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                   <span className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -275,7 +276,7 @@ const Blogs = () => {
 
                 <button
                   onClick={() => openModal(blog)}
-                  className="text-primary font-semibold hover:text-green-700 transition-colors duration-200 flex items-center gap-2 group/btn"
+                  className="mt-auto self-start text-primary font-semibold hover:text-green-700 transition-colors duration-200 flex items-center gap-2 group/btn"
                 >
                   Read More
                   <svg 
@@ -290,6 +291,7 @@ const Blogs = () => {
               </div>
             </motion.div>
           ))}
+          </div>
         </div>
       </section>
 
@@ -315,7 +317,7 @@ const Blogs = () => {
                 <img
                   src={selectedBlog.image}
                   alt={selectedBlog.title}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-48 sm:h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
                 
@@ -334,11 +336,11 @@ const Blogs = () => {
                   </span>
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6">
-                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
                     {selectedBlog.title}
                   </h2>
-                  <div className="flex items-center gap-4 text-white/90 text-sm">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-white/90 text-xs sm:text-sm">
                     <span>By {selectedBlog.author}</span>
                     <span>•</span>
                     <span>{selectedBlog.date}</span>
@@ -348,7 +350,7 @@ const Blogs = () => {
                 </div>
               </div>
 
-              <div className="p-6 md:p-8 max-h-[calc(90vh-16rem)] overflow-y-auto">
+              <div className="p-5 sm:p-6 md:p-8 max-h-[calc(90vh-12rem)] sm:max-h-[calc(90vh-16rem)] overflow-y-auto">
                 <div className="flex flex-wrap gap-2 mb-6">
                   {selectedBlog.tags.map((tag, index) => (
                     <span
@@ -369,7 +371,7 @@ const Blogs = () => {
                   }}
                 />
 
-                <div className="mt-8 pt-6 border-t border-gray-200">
+                <div className="mt-6 pt-5 border-t border-gray-200">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">

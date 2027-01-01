@@ -69,23 +69,25 @@ const Feedback = () => {
 
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-gray-50 to-blue-50">
-      <div className="bg-primary/20 text-black py-8 md:py-12 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-            Feedback & Suggestions
-          </h1>
-          <p className="text-lg font-medium text-black max-w-3xl mx-auto leading-relaxed">
-            Your feedback helps us improve the Scholarship Management System and
-            provide a better experience for students and institutions.
-          </p>
+    <div className="bg-linear-to-br from-gray-50 to-blue-50">
+      <div className="bg-primary/20 text-black">
+        <div className="site-container py-8 md:py-10 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
+              Feedback & Suggestions
+            </h1>
+            <p className="text-sm sm:text-base md:text-lg font-medium text-black leading-relaxed">
+              Your feedback helps us improve the Scholarship Management System and
+              provide a better experience for students and institutions.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 py-12">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow">
+      <div className="site-container py-8 md:py-10">
+        <div className="grid lg:grid-cols-3 gap-5 lg:gap-6">
+          <div className="lg:col-span-1 space-y-5">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 hover:shadow-lg transition-shadow">
               <div className="w-12 h-12 bg-linear-to-br from-primary to-green-600 text-white rounded-lg flex items-center justify-center mb-4">
                 <svg
                   className="w-6 h-6"
@@ -112,7 +114,7 @@ const Feedback = () => {
               </p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 hover:shadow-lg transition-shadow">
               <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-blue-600 text-white rounded-lg flex items-center justify-center mb-4">
                 <svg
                   className="w-6 h-6"
@@ -131,7 +133,7 @@ const Feedback = () => {
               <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
                 Feedback Guidelines
               </h2>
-              <ul className="space-y-3 font-medium">
+              <ul className="space-y-2.5 font-medium">
                 <li className="flex items-start gap-3 text-gray-700">
                   <span className="w-2 h-2 bg-primary rounded-full mt-2 shrink-0"></span>
                   <span>Please provide honest and constructive feedback</span>
@@ -153,7 +155,7 @@ const Feedback = () => {
               </ul>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 hover:shadow-lg transition-shadow">
               <div className="w-12 h-12 bg-linear-to-br from-green-500 to-green-600 text-white rounded-lg flex items-center justify-center mb-4">
                 <svg
                   className="w-6 h-6"
@@ -181,8 +183,8 @@ const Feedback = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 md:p-8 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-linear-to-br from-primary to-green-600 text-white rounded-lg flex items-center justify-center mb-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7 hover:shadow-lg transition-shadow">
+              <div className="w-12 h-12 bg-linear-to-br from-primary to-green-600 text-white rounded-lg flex items-center justify-center mb-5">
                 <svg
                   className="w-6 h-6"
                   fill="none"
@@ -197,12 +199,12 @@ const Feedback = () => {
                   />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-5">
                 Submit Your Feedback
               </h2>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       First Name <span className="text-red-500">*</span>
@@ -251,7 +253,7 @@ const Feedback = () => {
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       User Type <span className="text-red-500">*</span>

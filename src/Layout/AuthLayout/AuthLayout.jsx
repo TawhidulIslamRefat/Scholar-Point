@@ -12,11 +12,11 @@ const AuthLayout = () => {
   const isRegister = location.pathname.startsWith("/register");
 
   const formPanelClass =
-    "font-display text-text-main flex items-center justify-center p-6 w-full";
+    "font-display text-text-main flex items-center justify-center p-2 sm:p-4 w-full";
 
   return (
-    <div className="min-h-screen w-full md:w-9/12 mx-auto overflow-x-hidden">
-      <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 items-center justify-items-center">
+    <div className="flex min-h-[calc(100vh-4rem)] w-full max-w-5xl mx-auto items-center px-4 sm:px-6 py-6 md:py-8 overflow-x-hidden">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-center justify-items-center">
         {/* Login form — fixed to the left slot */}
         <div className="col-start-1 row-start-1 w-full">
           <AnimatePresence mode="wait" initial={false}>
@@ -79,7 +79,7 @@ const AuthLayout = () => {
         <motion.div
           layout
           transition={ILLUSTRATION_TRANSITION}
-          className={`col-start-1 row-start-2 md:row-start-1 w-full px-5 md:px-0 flex items-center justify-center ${
+          className={`col-start-1 row-start-2 md:row-start-1 w-full max-w-[420px] mx-auto px-2 sm:px-0 flex items-center justify-center ${
             isRegister ? "md:col-start-1" : "md:col-start-2"
           }`}
         >

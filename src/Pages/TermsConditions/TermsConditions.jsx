@@ -2,19 +2,20 @@ import React from "react";
 
 const TermsConditions = () => {
   return (
-    <section className="max-w-5xl mx-auto px-4 py-16">
+    <section className="site-container py-10 md:py-14">
+      <div className="max-w-4xl mx-auto">
       {/* Heading */}
-      <div className="mb-10 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">
+      <div className="mb-6 md:mb-8 text-center">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">
           Terms & Conditions
         </h1>
-        <p className="text-gray-600">
+        <p className="text-gray-600 text-sm sm:text-base">
           Please read these terms and conditions carefully before using our
           Scholarship Management System.
         </p>
       </div>
 
-      <div className="space-y-8 text-gray-700 leading-relaxed">
+      <div className="space-y-5 md:space-y-6 text-gray-700 leading-relaxed">
         <div>
           <h2 className="text-xl font-semibold mb-2">
             1. Acceptance of Terms
@@ -101,6 +102,7 @@ const TermsConditions = () => {
             terms.
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

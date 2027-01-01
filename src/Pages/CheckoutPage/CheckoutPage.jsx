@@ -75,23 +75,24 @@ const CheckoutPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-0 font-sans">
+    <div className="w-full bg-gray-50 py-8 sm:py-10 font-sans">
       <title>Scholarship Checkout</title>
 
-      <div className="max-w-5xl mx-auto mb-10 text-center">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-          Complete Your <span className="text-primary">Application</span>
-        </h2>
-        <p className="mt-3 text-lg text-gray-500">
-          Review your scholarship details and secure your future.
-        </p>
-      </div>
+      <div className="site-container">
+        <div className="max-w-3xl mx-auto mb-6 sm:mb-8 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            Complete Your <span className="text-primary">Application</span>
+          </h2>
+          <p className="mt-3 text-base sm:text-lg text-gray-500">
+            Review your scholarship details and secure your future.
+          </p>
+        </div>
 
-      <div className="w-[98%] md:w-9/12 mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
 
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-5">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
-            <div className="relative h-64 w-full">
+            <div className="relative h-56 sm:h-64 w-full">
               <img
                 src={scholarship.universityImage}
                 alt={scholarship.universityName}
@@ -108,8 +109,8 @@ const CheckoutPage = () => {
               </div>
             </div>
 
-            <div className="p-6 md:p-8">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
+            <div className="p-5 sm:p-6 md:p-7">
+              <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-5">
                 <h4 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                   Information Overview
                 </h4>
@@ -164,12 +165,12 @@ const CheckoutPage = () => {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8 lg:sticky lg:top-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-5 sm:p-6 md:p-7 lg:sticky lg:top-24">
+            <h3 className="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
               Application Summary
             </h3>
 
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 mb-6">
               <div className="flex justify-between items-center text-sm text-gray-600">
                 <span>Application Fee</span>
                 <span className="font-medium text-gray-900">${scholarship.applicationFees}</span>
@@ -187,7 +188,7 @@ const CheckoutPage = () => {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-gray-700 ml-1">Applicant Name</label>
                 <div className="relative">
@@ -222,12 +223,13 @@ const CheckoutPage = () => {
               </button>
             </form>
 
-            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-gray-500 font-medium bg-gray-50 py-2 rounded-lg">
+            <div className="mt-5 flex items-center justify-center gap-2 text-xs text-gray-500 font-medium bg-gray-50 py-2 rounded-lg">
               <FaLock className="text-gray-400" />
               Secure SSL Encrypted Payment
             </div>
 
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -56,7 +56,7 @@ const PaymentSuccess = () => {
 
   if (!paymentData) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="flex items-center justify-center py-16">
         <title>Payment Success</title>
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
@@ -70,13 +70,13 @@ const PaymentSuccess = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-3xl mx-auto py-8">
-        <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+    <div className="bg-gray-50">
+      <div className="max-w-3xl mx-auto py-3 sm:py-5">
+        <div className="text-center mb-6">
+          <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg">
             <FaCheckCircle className="text-white text-3xl" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          <h1 className="text-4xl font-bold text-gray-800 mb-3">
             Payment Successful! 🎉
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -85,14 +85,14 @@ const PaymentSuccess = () => {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
-          <div className="bg-green-500 p-6 text-white">
-            <div className="flex items-center justify-between">
+        <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
+          <div className="bg-green-500 p-4 sm:p-6 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold mb-1">Transaction Complete</h2>
                 <p className="text-green-100">Payment processed successfully</p>
               </div>
-              <div className="text-right">
+              <div className="text-left sm:text-right">
                 <p className="text-green-100 text-sm">Date</p>
                 <p className="text-lg font-semibold">
                   {new Date().toLocaleDateString()}
@@ -101,11 +101,11 @@ const PaymentSuccess = () => {
             </div>
           </div>
 
-          <div className="p-6">
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
+          <div className="p-4 sm:p-6">
+            <div className="grid md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+              <div className="bg-blue-50 p-4 sm:p-6 rounded-xl border border-blue-100">
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                  <div className="w-12 h-12 shrink-0 bg-blue-500 rounded-full flex items-center justify-center mr-4">
                     <FaUniversity className="text-white text-xl" />
                   </div>
                   <div>
@@ -137,9 +137,9 @@ const PaymentSuccess = () => {
                 </div>
               </div>
 
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+              <div className="bg-green-50 p-4 sm:p-6 rounded-xl border border-green-100">
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                  <div className="w-12 h-12 shrink-0 bg-green-500 rounded-full flex items-center justify-center mr-4">
                     <FaDollarSign className="text-white text-xl" />
                   </div>
                   <div>
@@ -168,10 +168,10 @@ const PaymentSuccess = () => {
               </div>
             </div>
 
-            <div className="bg-gray-50 p-6 rounded-xl mb-6">
-              <div className="flex items-center justify-between">
+            <div className="bg-gray-50 p-4 sm:p-6 rounded-xl mb-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center">
-                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                  <div className="w-10 h-10 shrink-0 bg-green-500 rounded-full flex items-center justify-center mr-4">
                     <FaCheckCircle className="text-white" />
                   </div>
                   <div>
@@ -181,7 +181,7 @@ const PaymentSuccess = () => {
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <p className="text-sm text-gray-500">Session ID</p>
                   <p className="font-mono text-xs text-gray-600">
                     {sessionId?.substring(0, 16)}...
@@ -190,7 +190,7 @@ const PaymentSuccess = () => {
               </div>
             </div>
 
-            <div className="bg-yellow-50 border border-yellow-200 p-6 rounded-xl mb-6">
+            <div className="bg-yellow-50 border border-yellow-200 p-4 sm:p-6 rounded-xl mb-5">
               <h4 className="font-bold text-yellow-800 mb-3">What's Next?</h4>
               <ul className="text-yellow-800 text-sm space-y-2">
                 <li className="flex items-center">
@@ -211,7 +211,7 @@ const PaymentSuccess = () => {
                 </li>
               </ul>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={() => navigate("/dashboard/my-applications")}
                 className="flex-1 inline-flex items-center justify-center px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition-colors"

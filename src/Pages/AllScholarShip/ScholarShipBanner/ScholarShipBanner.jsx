@@ -19,30 +19,29 @@ const ScholarShipBanner = ({ setQuery }) => {
   };
 
   return (
-    <section className="relative bg-primary/10 overflow-hidden min-h-[500px] lg:min-h-[600px] flex items-center mb-5">
+    <section className="relative bg-primary/10 overflow-hidden">
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl opacity-60"></div>
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-100/50 rounded-full blur-3xl opacity-60"></div>
 
-      <div className="w-[98%] md:w-9/12 mx-auto px-4 md:px-0 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center py-12 lg:py-0">
-
-        <div className="order-2 lg:order-1 flex flex-col gap-6">
-          <div className="space-y-4 text-center lg:text-left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-sm tracking-wide mb-2 border border-primary/20">
+      <div className="site-container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center py-8 sm:py-10 lg:py-14">
+        <div className="order-2 lg:order-1 flex flex-col gap-5">
+          <div className="space-y-3 text-center lg:text-left">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-sm tracking-wide border border-primary/20">
               🚀 Start Your Journey Today
             </span>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.15]">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight">
               Find Your Dream <br />
               <span className="text-primary bg-clip-text bg-linear-to-r from-primary to-green-400">
                 Scholarship
               </span>
             </h1>
-            <p className=" text-sm md:text-lg  text-gray-600 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
               Unlock global opportunities with our smart search. Filter by degree, location, and funding to find the perfect match for your future.
             </p>
           </div>
 
-          <div className="mt-4 bg-white/60 backdrop-blur-xl rounded-2xl border border-white/50 shadow-2xl p-6 sm:p-8">
-            <div className="space-y-4">
+          <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-white/50 shadow-2xl p-5 sm:p-6">
+            <div className="space-y-3.5">
               <div className="relative group">
                 <input
                   type="text"
@@ -98,7 +97,7 @@ const ScholarShipBanner = ({ setQuery }) => {
               <button
                 onClick={handleSearch}
                 disabled={isSearching}
-                className="w-full py-4 rounded-xl bg-primary hover:bg-green-700 text-white font-bold text-lg shadow-lg hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                className="w-full py-3.5 sm:py-4 rounded-xl bg-primary hover:bg-green-700 text-white font-bold text-base sm:text-lg shadow-lg hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
               >
                 {isSearching ? (
                   <>
@@ -115,7 +114,7 @@ const ScholarShipBanner = ({ setQuery }) => {
 
         <div className="order-1 lg:order-2 relative flex justify-center lg:justify-end">
           <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-purple-200/20 rounded-full blur-3xl transform scale-90"></div>
-          <div className="relative max-w-[500px] h-100 md:h-full aspect-[4/5] lg:aspect-square rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500">
+          <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] aspect-[4/5] lg:aspect-square rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white lg:rotate-2 hover:rotate-0 transition-transform duration-500">
             <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent z-10"></div>
             <img
               src="https://hed.nm.gov/uploads/images/ctas/scholarships.JPG"
@@ -123,9 +122,9 @@ const ScholarShipBanner = ({ setQuery }) => {
               className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
             />
 
-            <div className="absolute bottom-6 left-6 right-6 z-20 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/40">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-20 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/40">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-primary font-bold text-lg">
+                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-primary font-bold text-lg shrink-0">
                   🎓
                 </div>
                 <div>

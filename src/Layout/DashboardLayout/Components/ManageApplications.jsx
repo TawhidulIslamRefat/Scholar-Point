@@ -150,10 +150,10 @@ const ManageApplications = () => {
   if (loading) return <LoadingDashboard />;
 
   return (
-    <div className="p-4 sm:p-8 bg-gray-50 min-h-screen space-y-8">
+    <div className="space-y-5 sm:space-y-6">
       <title>Manage Applications | ScholarPoint</title>
 
-      <div className="bg-linear-to-r from-gray-900 via-blue-950 to-gray-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+      <div className="bg-linear-to-r from-gray-900 via-blue-950 to-gray-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
         <div className="relative z-10">
           <h1 className="text-3xl sm:text-4xl font-bold mb-3 flex items-center gap-3">
@@ -166,7 +166,7 @@ const ManageApplications = () => {
       </div>
 
  
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {[
           { label: "Total Applications", value: applications.length, icon: FiBook, color: "from-blue-500 to-indigo-600" },
           { label: "Pending Review", value: applications.filter(a => (a.applicationStatus || 'pending') === 'pending').length, icon: FiClock, color: "from-amber-400 to-orange-500" },
@@ -386,7 +386,7 @@ const ManageApplications = () => {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowDetails(false)} className="absolute inset-0 bg-gray-900/70 backdrop-blur-md" />
             <motion.div initial={{ scale: 0.9, opacity: 0, y: 30 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0, y: 30 }} className="bg-white rounded-[2rem] sm:rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative z-10 scrollbar-hide">
-              <div className="p-6 sm:p-10 space-y-8">
+              <div className="p-5 sm:p-6 space-y-5">
                 <div className="flex justify-between items-start sticky top-0 bg-white/80 backdrop-blur-md -my-2 py-2 z-10 transition-all">
                   <div>
                     <h3 className="text-xl sm:text-2xl font-black text-gray-800">Application Details</h3>
@@ -397,8 +397,8 @@ const ManageApplications = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
-                  <div className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3">
+                  <div className="space-y-5">
                     <section>
                       <h4 className="flex items-center gap-2 text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4 border-b border-blue-50 pb-2"><FiUser className="w-3" /> Student Portfolio</h4>
                       <div className="space-y-4 px-1">
@@ -415,7 +415,7 @@ const ManageApplications = () => {
                       </div>
                     </section>
                   </div>
-                  <div className="space-y-8">
+                  <div className="space-y-5">
                     <section>
                       <h4 className="flex items-center gap-2 text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-4 border-b border-emerald-50 pb-2"><FiMapPin className="w-3" /> Destination</h4>
                       <div className="space-y-4 px-1">
@@ -454,7 +454,7 @@ const ManageApplications = () => {
         {showFeedback && selectedApp && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowFeedback(false)} className="absolute inset-0 bg-gray-900/70 backdrop-blur-md" />
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-[2.5rem] w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-8 space-y-8">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-[2.5rem] w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-6 sm:p-8 space-y-6">
               <div className="flex justify-between items-center">
                 <h3 className="text-xl font-black text-gray-800 flex items-center gap-2"><FiMessageSquare className="text-blue-500" /> Provide Feedback</h3>
                 <button onClick={() => setShowFeedback(false)} className="text-gray-400 hover:text-rose-500 cursor-pointer border-none bg-transparent transition-colors"><FiXCircle className="w-6 h-6" /></button>

@@ -98,10 +98,10 @@ const UpdateScholarshipModal = ({ scholarship, onClose, onUpdate }) => {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 scrollbar-hide">
-          <form onSubmit={handleSubmit} id="update-form" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 sm:gap-10">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-8 scrollbar-hide">
+          <form onSubmit={handleSubmit} id="update-form" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
 
-            <div className="space-y-6 sm:space-y-8 md:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-1">
               <SectionHeader icon={FiBook} title="Scholarship Core" color="from-blue-500 to-indigo-600" />
               <div className="space-y-4 sm:space-y-5">
                 <FormGroup label="Scholarship Name" name="scholarshipName" value={formData.scholarshipName} onChange={handleChange} placeholder="e.g. Merit-Based Grant" required />
@@ -113,7 +113,7 @@ const UpdateScholarshipModal = ({ scholarship, onClose, onUpdate }) => {
               </div>
             </div>
 
-            <div className="space-y-6 sm:space-y-8 md:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-1">
               <SectionHeader icon={FiMapPin} title="Institutional Data" color="from-purple-500 to-pink-600" />
               <div className="space-y-4 sm:space-y-5">
                 <FormGroup label="University Name" name="universityName" value={formData.universityName} onChange={handleChange} placeholder="Oxford University" required />
@@ -126,7 +126,7 @@ const UpdateScholarshipModal = ({ scholarship, onClose, onUpdate }) => {
               </div>
             </div>
 
-            <div className="space-y-6 sm:space-y-8 md:col-span-2 xl:col-span-1">
+            <div className="space-y-5 sm:space-y-6 md:col-span-2 xl:col-span-1">
               <SectionHeader icon={FiDollarSign} title="Financial Meta" color="from-emerald-500 to-teal-600" />
               <div className="space-y-4 sm:space-y-5">
                 <FormGroup label="Tuition Fees (USD)" name="tuitionFees" value={formData.tuitionFees} onChange={handleChange} placeholder="50000" type="number" />

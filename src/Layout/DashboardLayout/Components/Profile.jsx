@@ -90,13 +90,13 @@ const Profile = () => {
   };
 
   return (
-    <div className="w-full md:w-11/12 mx-auto space-y-8 pb-10">
+    <div className="space-y-5 sm:space-y-6 pb-5">
       <title>Profile | {user?.displayName}</title>
-      <div className={`relative overflow-hidden rounded-3xl shadow-2xl ${getRoleGradient()} p-8 sm:p-12 text-white transition-all duration-300`}>
+      <div className={`relative overflow-hidden rounded-3xl shadow-2xl ${getRoleGradient()} p-6 sm:p-10 text-white transition-all duration-300`}>
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-60 h-60 bg-black/10 rounded-full blur-2xl"></div>
 
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
           <div className="relative group">
             <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1.5 bg-white/30 backdrop-blur-sm shadow-xl">
               <img
@@ -158,18 +158,18 @@ const Profile = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300 relative group">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 sm:p-8 hover:shadow-xl transition-shadow duration-300 relative group">
           <div className="absolute top-0 left-0 w-2 h-full bg-blue-500 rounded-l-3xl group-hover:w-3 transition-all"></div>
 
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center gap-4 mb-6">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600">
               <FiUser className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-bold text-gray-800">Personal Details</h3>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="group/item">
               <label className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1 block group-hover/item:text-blue-500 transition-colors">Full Name</label>
               <div className="text-lg font-medium text-gray-900 border-b border-gray-100 pb-2">{user?.displayName || "Not Set"}</div>
@@ -185,17 +185,17 @@ const Profile = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300 relative group">
+        <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 sm:p-8 hover:shadow-xl transition-shadow duration-300 relative group">
           <div className="absolute top-0 left-0 w-2 h-full bg-green-500 rounded-l-3xl group-hover:w-3 transition-all"></div>
 
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center gap-4 mb-6">
             <div className="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center text-green-600">
               <FiShield className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-bold text-gray-800">Account Status</h3>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="flex items-center justify-between p-4 bg-gray-50 rounded-2xl">
               <span className="font-medium text-gray-600">Current Role</span>
               <span className={`px-4 py-1.5 rounded-full text-sm font-bold capitalize ${role === 'Admin' ? 'bg-red-100 text-red-600' :
@@ -225,7 +225,7 @@ const Profile = () => {
       {isEditing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="bg-gray-50 px-8 py-6 border-b border-gray-100 flex justify-between items-center">
+            <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-100 flex justify-between items-center">
               <h3 className="text-2xl font-bold text-gray-900">Edit Profile</h3>
               <button
                 onClick={() => setIsEditing(false)}
@@ -235,7 +235,7 @@ const Profile = () => {
               </button>
             </div>
 
-            <form onSubmit={handleUpdateProfile} className="p-8 space-y-6">
+            <form onSubmit={handleUpdateProfile} className="p-6 sm:p-8 space-y-5">
 
               <div className="flex justify-center">
                 <div className="relative">

@@ -25,39 +25,36 @@ const TopScholarships = () => {
         setScholarships(sorted.slice(0, 8));
       })
       .catch((err) => {
-        Swal.fire("Error to fetch data",err)
+        Swal.fire("Error to fetch data", err);
       })
       .finally(() => setLoading(false));
   }, [axiosSecure]);
 
   if (loading) {
-    return <Loading></Loading>;
+    return <Loading />;
   }
 
   return (
-    <div>
-      <div className=" w-[90%] sm:w-[95%] 2xl:w-9/12 mx-auto mt-22 ">
-        <div
-          className="text-center mb-10 mt-7 md:mt-15 md:mb-14"
-          data-aos="fade-up"
-        >
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mt-3 md:mt-5 text-center">
+    <section className="py-10 md:py-14">
+      <div className="site-container">
+        <div className="text-center mb-6 md:mb-8" data-aos="fade-up">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
             Top Scholarships
           </h2>
-          <p className="text-gray-600 text-base font-medium sm:text-lg mt-2.5">
+          <p className="text-gray-600 font-medium text-sm sm:text-base">
             Achieve More with the World’s Best Scholarships
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 space-y-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {scholarships.slice(0, 8).map((scholarship) => (
             <TopScholarshipCard
               key={scholarship._id}
               scholarship={scholarship}
-            ></TopScholarshipCard>
+            />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

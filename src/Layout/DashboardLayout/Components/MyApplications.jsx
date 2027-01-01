@@ -182,9 +182,9 @@ const MyApplications = () => {
   if (loading) return <LoadingDashboard />;
 
   return (
-    <div className="p-0 sm:p-8 bg-[#F1F5F9] min-h-screen space-y-6">
+    <div className="bg-[#F1F5F9] space-y-5 rounded-2xl">
       <title>My Applications | ScholarPoint</title>
-      <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6 overflow-hidden relative">
+      <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden relative">
         <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 opacity-50 blur-2xl"></div>
         <div className="relative z-10">
           <div className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest mb-3">
@@ -204,7 +204,7 @@ const MyApplications = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {stats.map((stat, i) => (
           <div
             key={i} className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex items-center gap-4 hover:border-indigo-300 transition-all group"
@@ -248,7 +248,7 @@ const MyApplications = () => {
       </div>
       <div className="space-y-4">
         {filteredApplications.length === 0 ? (
-          <div className="bg-white py-16 rounded-2xl border border-slate-200 shadow-xs flex flex-col items-center text-center px-4">
+          <div className="bg-white py-12 rounded-2xl border border-slate-200 shadow-xs flex flex-col items-center text-center px-4">
             <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
               <FiAlertCircle className="w-8 h-8 text-slate-300" />
             </div>
@@ -391,7 +391,7 @@ const MyApplications = () => {
         {showDetailsModal && selectedApplication && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowDetailsModal(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative z-10 p-6 sm:p-8 space-y-8 scrollbar-hide border border-slate-200">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative z-10 p-5 sm:p-6 space-y-6 scrollbar-hide border border-slate-200">
               <div className="flex justify-between items-center border-b border-slate-100 pb-5">
                 <div>
                   <h3 className="text-xl font-extrabold text-slate-800">Application Overview</h3>
@@ -402,8 +402,8 @@ const MyApplications = () => {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-5">
                   <div>
                     <p className="text-[11px] font-bold text-slate-400 uppercase mb-2">Institutional Details</p>
                     <div className="space-y-4">
@@ -415,7 +415,7 @@ const MyApplications = () => {
                   </div>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div>
                     <p className="text-[11px] font-bold text-slate-400 uppercase mb-2">Process Summary</p>
                     <div className="space-y-4">
@@ -448,7 +448,7 @@ const MyApplications = () => {
         {showReviewModal && selectedApplication && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowReviewModal(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-8 space-y-6 border border-slate-200">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-6 sm:p-8 space-y-5 border border-slate-200">
               <div className="text-center">
                 <div className="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-purple-600">
                   <FiStar className="w-8 h-8 fill-current" />
@@ -494,7 +494,7 @@ const MyApplications = () => {
         {showEditModal && selectedApplication && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowEditModal(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-8 space-y-6 border border-slate-200">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative z-10 p-6 sm:p-8 space-y-5 border border-slate-200">
               <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
                 <div className="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600">
                   <FiEdit className="w-6 h-6" />

@@ -43,10 +43,10 @@ const ForgetPassword = () => {
   return (
     <div>
       <title>Forget Password</title>
-      <div className="min-h-screen flex flex-col md:flex-row justify-center items-center w-full md:w-9/12 mx-auto">
-        <div className="font-display text-text-main flex items-center justify-center p-6 flex-1 ">
-          <div className="w-full max-w-[460px] mx-auto ">
-            <header className="mb-8">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 md:py-10 flex flex-col md:flex-row justify-center items-center gap-6 md:gap-8 min-h-[calc(100vh-4rem)]">
+        <div className="font-display text-text-main flex items-center justify-center p-2 sm:p-4 flex-1 w-full">
+          <div className="w-full max-w-[460px] mx-auto">
+            <header className="mb-6">
               <h1 className="text-3xl font-bold text-dark mb-2">
                 Recover Your Account
               </h1>
@@ -55,7 +55,7 @@ const ForgetPassword = () => {
               </p>
             </header>
 
-            <form onSubmit={handleForgetPassword} className="space-y-5">
+            <form onSubmit={handleForgetPassword} className="space-y-4">
               <div>
                 <label
                   className="block text-sm font-bold text-dark mb-1.5"
@@ -82,7 +82,7 @@ const ForgetPassword = () => {
               </button>
             </form>
 
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <p className="text-sm text-gray-500">
                 <Link
                   to="/login"
@@ -94,8 +94,8 @@ const ForgetPassword = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 px-5 md:px-0">
-          <img src={img} alt="Auth" />
+        <div className="flex-1 w-full max-w-[420px] mx-auto px-2 sm:px-0">
+          <img src={img} alt="Auth" className="w-full h-auto" />
         </div>
       </div>
     </div>

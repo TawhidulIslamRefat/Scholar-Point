@@ -46,43 +46,45 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-8 md:py-16 bg-leaner-to-r from-blue-50 to-purple-50">
-      <div className="max-w-5xl mx-auto px-4 text-center">
-        <h2 className="text-2xl xl:text-4xl font-extrabold text-[#0A2540] mb-4">
-          Frequently Asked Questions
-        </h2>
-        <p className="text-gray-700 mb-12 text-lg font-medium">
-          Answers to common questions about scholarships and how our platform works.
-        </p>
+    <section className="py-10 md:py-14 bg-linear-to-r from-blue-50 to-purple-50">
+      <div className="site-container">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A2540] mb-3">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-gray-700 mb-6 md:mb-8 text-sm sm:text-base lg:text-lg font-medium">
+            Answers to common questions about scholarships and how our platform works.
+          </p>
 
-        <div className="space-y-4 text-left">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className={`bg-white p-5 rounded-2xl shadow-md border transition-transform duration-300 hover:scale-[1.02] cursor-pointer ${
-                openIndex === index ? "border-primary shadow-xl" : ""
-              }`}
-              onClick={() => toggleFAQ(index)}
-            >
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold text-[#0A2540]">
-                  {faq.question}
-                </h3>
-                <span
-                  className={`text-primary text-2xl transform transition-transform duration-300 ${
-                    openIndex === index ? "rotate-45" : "rotate-0"
-                  }`}
-                >
-                  +
-                </span>
+          <div className="space-y-3 text-left">
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className={`bg-white p-4 sm:p-5 rounded-2xl shadow-md border transition-shadow duration-300 cursor-pointer ${
+                  openIndex === index ? "border-primary shadow-xl" : "hover:shadow-lg"
+                }`}
+                onClick={() => toggleFAQ(index)}
+              >
+                <div className="flex justify-between items-center gap-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#0A2540]">
+                    {faq.question}
+                  </h3>
+                  <span
+                    className={`shrink-0 text-primary text-2xl leading-none transform transition-transform duration-300 ${
+                      openIndex === index ? "rotate-45" : "rotate-0"
+                    }`}
+                  >
+                    +
+                  </span>
+                </div>
+                {openIndex === index && (
+                  <p className="mt-3 text-gray-700 text-sm sm:text-base leading-relaxed">
+                    {faq.answer}
+                  </p>
+                )}
               </div>
-              {openIndex === index && (
-                <p className="mt-3 text-gray-700 text-sm sm:text-base leading-relaxed">
-                  {faq.answer}
-                </p>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

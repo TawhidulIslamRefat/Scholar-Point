@@ -119,14 +119,15 @@ const AllScholarShipPage = () => {
       <title>All Scholarship</title>
       <ScholarShipBanner setQuery={setQuery} />
  
-      <section className="w-full md:w-9/12 mx-auto px-4 sm:px-0">
+      <section className="site-container py-6 md:py-8">
         <motion.div 
-          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8"
+          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-5 sm:p-6 mb-5 md:mb-6"
+
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
             <div className="flex items-center gap-3">
               <div className="bg-linear-to-r from-primary/10 to-blue-50 p-3 rounded-xl">
                 <FiFilter className="w-6 h-6 text-primary" />
@@ -141,8 +142,8 @@ const AllScholarShipPage = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 w-full lg:w-auto">
-              <div className="bg-gray-100 rounded-xl p-1 flex">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full lg:w-auto">
+              <div className="bg-gray-100 rounded-xl p-1 flex shrink-0">
                 <button
                   onClick={() => setViewMode('grid')}
                   className={`p-2 rounded-lg transition-all duration-200 ${
@@ -167,11 +168,11 @@ const AllScholarShipPage = () => {
                 </button>
               </div>
 
-              <div className="relative sort-dropdown">
+              <div className="relative sort-dropdown flex-1 lg:flex-none">
                 <button
                   onClick={() => setShowSortDropdown(!showSortDropdown)}
                   disabled={isFiltering}
-                  className={`flex items-center gap-3 px-4 py-3 bg-white border-2 border-gray-200 rounded-xl hover:border-primary/30 transition-all duration-200 min-w-[200px] ${
+                  className={`w-full flex items-center gap-3 px-4 py-3 bg-white border-2 border-gray-200 rounded-xl hover:border-primary/30 transition-all duration-200 min-w-0 sm:min-w-[200px] ${
                     isFiltering ? 'opacity-50 cursor-not-allowed' : 'hover:shadow-md'
                   }`}
                 >
@@ -242,7 +243,7 @@ const AllScholarShipPage = () => {
 
           {(query.search || query.scholarshipCategory || query.subjectCategory || query.location || query.sort) && (
             <motion.div 
-              className="mt-6 pt-6 border-t border-gray-100"
+              className="mt-5 pt-5 border-t border-gray-100"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               transition={{ duration: 0.3 }}
@@ -297,8 +298,9 @@ const AllScholarShipPage = () => {
         </motion.div>
 
         {isFiltering && !loading ? (
+
           <motion.div 
-            className="flex justify-center items-center py-16"
+            className="flex justify-center items-center py-12"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -315,13 +317,13 @@ const AllScholarShipPage = () => {
           </motion.div>
         ) : scholarships.length === 0 && !loading ? (
           <motion.div 
-            className="flex flex-col items-center justify-center py-20 px-4"
+            className="flex flex-col items-center justify-center py-16 px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <div className="text-center max-w-md">
-              <div className="mb-8">
+              <div className="mb-6">
                 <div className="w-24 h-24 mx-auto bg-linear-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-4">
                   <svg 
                     className="w-12 h-12 text-gray-400" 
@@ -341,7 +343,7 @@ const AllScholarShipPage = () => {
               <h3 className="text-2xl font-bold text-gray-800 mb-4">
                 No Scholarships Found
               </h3>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-6 leading-relaxed">
                 We couldn't find any scholarships matching your search criteria. 
                 Try adjusting your filters or search terms to discover more opportunities.
               </p>
@@ -385,10 +387,10 @@ const AllScholarShipPage = () => {
           </motion.div>
         ) : (
           <motion.div 
-            className={`grid gap-4 mb-8 sm:mb-12 ${
+            className={`grid gap-4 lg:gap-5 ${
               viewMode === 'grid' 
-                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
-                : 'grid-cols-1 lg:grid-cols-2 gap-4'
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' 
+                : 'grid-cols-1 lg:grid-cols-2'
             }`}
             layout
             transition={{ duration: 0.3 }}
@@ -410,7 +412,7 @@ const AllScholarShipPage = () => {
         )}
 
         {totalPages > 1 && (
-          <div className="flex flex-col items-center gap-4 mb-12 sm:mb-20">
+          <div className="flex flex-col items-center gap-4 mt-6 md:mt-8">
             <div className="flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-2">
               <button
                 onClick={() => setPage(page - 1)}

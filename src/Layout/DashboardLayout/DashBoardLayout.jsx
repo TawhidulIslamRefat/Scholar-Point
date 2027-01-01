@@ -285,7 +285,7 @@ const DashboardLayout = () => {
         </header>
 
 
-        <main className="p-4 sm:p-6">
+        <main className="p-4 sm:p-5">
           <Outlet />
         </main>
       </div>

@@ -119,20 +119,19 @@ const Footer = () => {
 
   return (
     <footer className="bg-linear-to-br from-gray-50 to-white border-t border-gray-200">
-      <div className="flex justify-center">
-        <div className="w-[98%] md:w-9/12 mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 ">
+      <div className="site-container py-10 lg:py-12">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-4 gap-8 lg:gap-12"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8"
           >
             <motion.div
               variants={itemVariants}
               className="sm:col-span-2 lg:col-span-1"
             >
-              <div className="flex items-center mb-6">
+              <div className="flex items-center mb-4">
                 <motion.img
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   transition={{ duration: 0.3 }}
@@ -150,14 +149,14 @@ const Footer = () => {
                 </div>
               </div>
 
-              <p className="text-gray-600 mb-6 leading-relaxed font-medium text-sm lg:text-base">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium text-sm lg:text-base">
                 Connecting students with scholarship opportunities worldwide.
                 Your journey to educational success starts here.
               </p>
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <h4 className="text-lg font-semibold text-gray-900 mb-6 relative">
+              <h4 className="text-lg font-semibold text-gray-900 mb-4 relative">
                 Quick Links
                 <div className="absolute bottom-0 left-0 w-8 h-0.5 bg-primary rounded-full"></div>
               </h4>
@@ -177,7 +176,7 @@ const Footer = () => {
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <h4 className="text-lg font-semibold text-gray-900 mb-6 relative">
+              <h4 className="text-lg font-semibold text-gray-900 mb-4 relative">
                 Support
                 <div className="absolute bottom-0 left-0 w-8 h-0.5 bg-primary rounded-full"></div>
               </h4>
@@ -213,7 +212,7 @@ const Footer = () => {
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <h4 className="text-lg font-semibold text-gray-900 mb-6 relative">
+              <h4 className="text-lg font-semibold text-gray-900 mb-4 relative">
                 Company
                 <div className="absolute bottom-0 left-0 w-8 h-0.5 bg-primary rounded-full"></div>
               </h4>
@@ -248,12 +247,11 @@ const Footer = () => {
               </ul>
             </motion.div>
           </motion.div>
-        </div>
       </div>
 
       <div className="bg-linear-to-r from-gray-100 to-gray-50 border-t border-gray-200">
-        <div className="w-[98%] md:w-9/12 mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
+        <div className="site-container py-5">
+          <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}

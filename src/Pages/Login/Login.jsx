@@ -97,7 +97,7 @@ const SignIn = () => {
     <>
       <title>Login</title>
       <div className="w-full max-w-[460px] mx-auto">
-            <header className="mb-8">
+            <header className="mb-6">
               <h1 className="text-3xl font-bold text-dark mb-2">
                 Login Your Account
               </h1>
@@ -109,7 +109,7 @@ const SignIn = () => {
             <button
               onClick={handleGoogleLogin}
               disabled={isGoogleLoading}
-              className="w-full flex items-center justify-center gap-3 border border-border-light rounded-lg py-2.5 px-4 transition-colors duration-200 mb-6 group hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-3 border border-border-light rounded-lg py-2.5 px-4 transition-colors duration-200 mb-4 group hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isGoogleLoading ? (
                 <div className="flex items-center gap-2">
@@ -149,14 +149,14 @@ const SignIn = () => {
               )}
             </button>
 
-            <div className="relative flex items-center justify-center mb-6">
+            <div className="relative flex items-center justify-center mb-4">
               <div className="h-px bg-gray-200 w-full"></div>
               <span className="absolute  px-3 text-xs text-gray-400 font-medium uppercase">
                 OR
               </span>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label
                   className="block text-sm font-bold text-dark mb-1.5"
@@ -220,7 +220,7 @@ const SignIn = () => {
               </button>
             </form>
 
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <p className="text-sm text-gray-500">
                 Already have an account?
                 <Link

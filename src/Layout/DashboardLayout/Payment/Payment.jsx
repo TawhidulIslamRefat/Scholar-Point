@@ -65,13 +65,13 @@ const Payment = () => {
   if (!scholarship) return <p>Scholarship not found.</p>;
 
   return (
-    <div className="p-10 text-center">
+    <div className="py-6 text-center">
       <title>Payment</title>
-      <h1 className="text-2xl font-semibold mb-4">
+      <h1 className="text-2xl font-semibold mb-3">
         Please pay ${scholarship.applicationFees} for{" "}
         {scholarship.scholarshipName}
       </h1>
-      <p className="mb-6">University: {scholarship.universityName || "N/A"}</p>
+      <p className="mb-5">University: {scholarship.universityName || "N/A"}</p>
       <button
         onClick={handlePayment}
         className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"

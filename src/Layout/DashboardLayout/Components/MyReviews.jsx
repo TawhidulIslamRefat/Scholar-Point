@@ -89,10 +89,10 @@ const MyReviews = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <div className="space-y-5">
       <title>My Review</title>
       <div className="max-w-8xl mx-auto">
-        <div className="text-center mb-6 sm:mb-8">
+        <div className="text-center mb-5 sm:mb-6">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">
             My Reviews
           </h1>
@@ -104,14 +104,14 @@ const MyReviews = () => {
           </div>
         </div>
         {reviews.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-12 text-center">
+          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-10 text-center">
             <div className="text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
               📝
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">
               No Reviews Yet
             </h3>
-            <p className="text-gray-600 text-base sm:text-lg mb-6 sm:mb-8 max-w-md mx-auto">
+            <p className="text-gray-600 text-base sm:text-lg mb-5 sm:mb-6 max-w-md mx-auto">
               You haven't written any reviews yet. Start by applying to
               scholarships and sharing your experience to help other students!
             </p>
@@ -123,7 +123,7 @@ const MyReviews = () => {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {reviews.map((review) => (
               <div
                 key={review._id}
@@ -186,7 +186,7 @@ const MyReviews = () => {
           </div>
         )}
         {reviews.length > 0 && (
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             <div className="bg-gray-100 rounded-xl shadow-lg p-4 sm:p-6 text-center border border-gray-100">
               <div className="text-2xl sm:text-3xl font-bold text-blue-600 mb-2">
                 {reviews.length}
@@ -236,7 +236,7 @@ const MyReviews = () => {
                   {editReview.scholarshipName}
                 </p>
               </div>
-              <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+              <div className="p-4 sm:p-5 space-y-4 sm:space-y-5">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2 sm:mb-3">
                     Rating

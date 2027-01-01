@@ -102,7 +102,7 @@ const ManageScholarships = () => {
     if (loading) return <LoadingDashboard />;
 
     return (
-        <div className="p-0 sm:p-6 lg:p-10 xl:p-12 bg-[#F8FAFC] min-h-screen space-y-6 sm:space-y-8 lg:space-y-10">
+        <div className="bg-[#F8FAFC] space-y-5 sm:space-y-6">
             <title>Inventory | ScholarPoint Admin</title>
 
             <motion.div
@@ -115,7 +115,7 @@ const ManageScholarships = () => {
                     <div className="flex items-center gap-3 text-blue-400 text-[10px] font-black uppercase tracking-[0.2em] mb-4">
                         <FiActivity className="animate-pulse" /> Scholarship Hub
                     </div>
-                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
                         <div className="space-y-3 sm:space-y-4">
                             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight sm:leading-none">Scholarship <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-indigo-300">Inventory</span></h1>
                             <p className="text-blue-100/70 text-xs sm:text-base lg:text-lg max-w-xl font-medium leading-relaxed italic">

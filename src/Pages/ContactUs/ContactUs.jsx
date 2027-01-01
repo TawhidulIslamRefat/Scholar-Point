@@ -102,30 +102,32 @@ const ContactUs = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Contact Our Support Team
-          </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Have questions about scholarships, applications, eligibility, or
-            system issues? Our dedicated support team is here to assist you with
-            professional guidance.
-          </p>
+        <div className="site-container py-8 md:py-10 text-center">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
+              Contact Our Support Team
+            </h1>
+            <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
+              Have questions about scholarships, applications, eligibility, or
+              system issues? Our dedicated support team is here to assist you with
+              professional guidance.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6 pb-2 border-b border-gray-200">
+      <div className="site-container py-8 md:py-10">
+        <div className="grid lg:grid-cols-3 gap-5 lg:gap-6">
+          <div className="lg:col-span-1 space-y-5">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
                 Contact Information
               </h2>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {contactMethods.map((method, index) => (
                   <div
                     key={index}
@@ -150,7 +152,7 @@ const ContactUs = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
                 Support Categories
               </h3>
@@ -169,13 +171,13 @@ const ContactUs = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 sm:p-6 md:p-7">
+              <h2 className="text-2xl font-bold text-gray-900 mb-5">
                 Send Us a Message
               </h2>
 
-              <form className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+              <form className="space-y-5">
+                <div className="grid md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       First Name <span className="text-red-500">*</span>

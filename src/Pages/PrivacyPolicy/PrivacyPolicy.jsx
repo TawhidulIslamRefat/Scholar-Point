@@ -2,18 +2,19 @@ import React from "react";
 
 const PrivacyPolicy = () => {
   return (
-    <section className="max-w-5xl mx-auto px-4 py-16">
-      <div className="mb-10 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">
+    <section className="site-container py-10 md:py-14">
+      <div className="max-w-4xl mx-auto">
+      <div className="mb-6 md:mb-8 text-center">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">
           Privacy Policy
         </h1>
-        <p className="text-gray-600">
+        <p className="text-gray-600 text-sm sm:text-base">
           Your privacy is important to us. This policy explains how we collect,
           use, and protect your personal information.
         </p>
       </div>
 
-      <div className="space-y-8 text-gray-700 leading-relaxed">
+      <div className="space-y-5 md:space-y-6 text-gray-700 leading-relaxed">
         <div>
           <h2 className="text-xl font-semibold mb-2">
             1. Information We Collect
@@ -88,6 +89,7 @@ const PrivacyPolicy = () => {
             will be posted on this page with an updated revision date.
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

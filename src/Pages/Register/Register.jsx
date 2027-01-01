@@ -147,7 +147,7 @@ const Register = () => {
     <>
       <title>Register</title>
       <div className="w-full max-w-[500px] mx-auto">
-          <header className="mb-8">
+          <header className="mb-6">
             <h1 className="text-3xl font-bold text-dark mb-2">
               Create Your Account
             </h1>
@@ -196,14 +196,14 @@ const Register = () => {
               {googleLoading ? "Signing in..." : "Sign up with Google"}
             </span>
           </button>
-          <div className="relative flex items-center justify-center mb-6">
+          <div className="relative flex items-center justify-center mb-4">
             <div className="h-px bg-gray-200 w-full"></div>
             <span className="absolute  px-3 text-xs text-gray-400 font-medium uppercase">
               OR
             </span>
           </div>
 
-          <form onSubmit={handleRegister} className="space-y-5">
+          <form onSubmit={handleRegister} className="space-y-4">
             <div>
               <label
                 className="block text-sm font-bold text-dark mb-1.5"
@@ -318,7 +318,7 @@ const Register = () => {
             </button>
           </form>
 
-          <div className="mt-6 text-center">
+          <div className="mt-5 text-center">
             <p className="text-sm text-gray-500">
               Already have an account?
               <Link

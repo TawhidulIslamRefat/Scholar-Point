@@ -108,7 +108,7 @@ const Overview = () => {
   }
 
   const StatCard = ({ title, count, icon: Icon, color, subtext }) => (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4 transition-transform hover:-translate-y-1 hover:shadow-md">
+    <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4 transition-transform hover:-translate-y-1 hover:shadow-md">
       <div className={`p-4 rounded-xl ${color} text-white shadow-lg`}>
         <Icon className="w-6 h-6" />
       </div>
@@ -151,15 +151,15 @@ const Overview = () => {
       }));
 
     return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <StatCard title="Total Users" count={data.users.length} icon={FaUser} color="bg-gradient-to-r from-blue-500 to-blue-600" subtext="Active platform users" />
           <StatCard title="Total Scholarships" count="29" icon={FaGraduationCap} color="bg-gradient-to-r from-purple-500 to-purple-600" subtext="Available opportunities" />
           <StatCard title="Total Revenue" count={`$${data.analytics?.totalFeesCollected || 0}`} icon={FaMoneyBillWave} color="bg-gradient-to-r from-green-500 to-green-600" subtext="Application fees collected" />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartBar className="text-blue-500" /> Scholarship Categories</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -174,7 +174,7 @@ const Overview = () => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartPie className="text-green-500" /> User Roles</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -189,7 +189,7 @@ const Overview = () => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartLine className="text-purple-500" /> Top Scholarship Fees</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -208,7 +208,7 @@ const Overview = () => {
 
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaUser className="text-purple-500" /> Recent Users</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -264,15 +264,15 @@ const Overview = () => {
       .slice(0, 7);
 
     return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <StatCard title="Total Applications" count={data.applications.length} icon={FaClipboardList} color="bg-gradient-to-r from-orange-500 to-orange-600" subtext="Submissions to review" />
           <StatCard title="Total Reviews" count={data.reviews.length} icon={FaStar} color="bg-gradient-to-r from-yellow-500 to-amber-500" subtext="Feedback from students" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartPie className="text-orange-500" /> Application Status</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -284,11 +284,11 @@ const Overview = () => {
                   <Legend verticalAlign="bottom" height={36} />
                 </PieChart>
               </ResponsiveContainer>
-              {pieChartData.length === 0 && <div className="text-center text-gray-400 py-10">No data</div>}
+              {pieChartData.length === 0 && <div className="text-center text-gray-400 py-8">No data</div>}
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartBar className="text-yellow-500" /> Review Ratings</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -303,7 +303,7 @@ const Overview = () => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartLine className="text-blue-500" /> Applications Timeline</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -320,7 +320,7 @@ const Overview = () => {
 
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaClipboardList className="text-blue-500" /> Recent Applications</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -377,16 +377,16 @@ const Overview = () => {
       .slice(-10);
 
     return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <StatCard title="My Applications" count={data.applications.length} icon={FaClipboardList} color="bg-gradient-to-r from-emerald-500 to-green-600" subtext="Scholarships applied for" />
           <StatCard title="My Reviews" count={data.reviews.length} icon={FaStar} color="bg-gradient-to-r from-teal-500 to-cyan-600" subtext="Feedbacks shared" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartBar className="text-emerald-500" /> Application Status</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -404,7 +404,7 @@ const Overview = () => {
           </div>
 
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartPie className="text-teal-500" /> Applied Subjects</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -416,11 +416,11 @@ const Overview = () => {
                   <Legend verticalAlign="bottom" height={36} />
                 </PieChart>
               </ResponsiveContainer>
-              {pieChartData.length === 0 && <div className="text-center text-gray-400 py-10">No applications</div>}
+              {pieChartData.length === 0 && <div className="text-center text-gray-400 py-8">No applications</div>}
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaChartLine className="text-cyan-500" /> Recent Activity</h3>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -432,13 +432,13 @@ const Overview = () => {
                   <Line type="monotone" dataKey="activity" stroke="#06B6D4" strokeWidth={3} dot={{ r: 4 }} name="Actions" />
                 </LineChart>
               </ResponsiveContainer>
-              {activityData.length === 0 && <div className="text-center text-gray-400 py-10">No recent activity</div>}
+              {activityData.length === 0 && <div className="text-center text-gray-400 py-8">No recent activity</div>}
             </div>
           </div>
 
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><FaClipboardList className="text-teal-500" /> My Recent Applications</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -463,10 +463,10 @@ const Overview = () => {
 
 
   return (
-    <div className="w-full md:w-11/12 mx-auto space-y-8 pb-10">
+    <div className="space-y-5 sm:space-y-6 pb-5">
       <title>Overview | {userRole}</title>
 
-      <div className="bg-linear-to-r from-gray-900 to-gray-800 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+      <div className="bg-linear-to-r from-gray-900 to-gray-800 rounded-3xl p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
         <div className="relative z-10">
           <h1 className="text-3xl sm:text-4xl font-bold mb-2 capitalize">
