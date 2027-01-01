@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import img from "../../assets/undraw_authentication_1evl (1).svg";
 import { Link, useNavigate } from "react-router";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { TbFidgetSpinner } from "react-icons/tb";
@@ -145,10 +144,9 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row justify-center items-center w-full md:w-9/12 mx-auto">
+    <>
       <title>Register</title>
-      <div className=" font-display text-text-main flex items-center justify-center p-6 flex-1 ">
-        <div className="w-full max-w-[500px] mx-auto ">
+      <div className="w-full max-w-[500px] mx-auto">
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-dark mb-2">
               Create Your Account
@@ -331,12 +329,8 @@ const Register = () => {
               </Link>
             </p>
           </div>
-        </div>
       </div>
-      <div className="flex-1 px-5 md:px-0">
-        <img src={img} alt="Auth" />
-      </div>
-    </div>
+    </>
   );
 };
 

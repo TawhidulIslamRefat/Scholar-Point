@@ -138,7 +138,7 @@ const Hero = () => {
         </div>
       </section>
 
-      <style jsx>{`
+      <style>{`
         @keyframes slideIn {
           from {
             opacity: 0;
