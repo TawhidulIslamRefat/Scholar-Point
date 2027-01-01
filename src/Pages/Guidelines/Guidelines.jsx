@@ -84,13 +84,33 @@ const Guidelines = () => {
 
   return (
     <div className="bg-gray-50">
-      <div className="bg-linear-to-br from-[#d7edf7] to-[#a1dff3] border-b border-gray-200">
-        <div className="site-container py-8 md:py-10 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-              Scholarship Application Guidelines
+      <div
+        className="relative overflow-hidden text-white"
+        style={{
+          background:
+            "radial-gradient(560px circle at 85% 20%, rgba(35,204,136,0.18), transparent 60%), radial-gradient(460px circle at 15% 85%, rgba(22,163,74,0.12), transparent 60%), linear-gradient(135deg, #071A2E 0%, #0A2540 60%, #0D3048 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div className="site-container relative z-10 py-10 sm:py-12 md:py-14 text-center">
+          <div className="max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/12 border border-primary/35 text-emerald-300 font-semibold text-xs sm:text-[13px] tracking-wide">
+              <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#23CC88]" />
+              Application Guide
+            </span>
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+              Scholarship Application{" "}
+              <span className="text-primary">Guidelines</span>
             </h1>
-            <p className="text-gray-600 text-sm sm:text-base font-medium md:text-lg">
+            <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
               Please read all instructions carefully to ensure a successful
               scholarship application.
             </p>
