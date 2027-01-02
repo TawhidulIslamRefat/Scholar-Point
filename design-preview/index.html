@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Phase 1 design preview for the ScholarPoint Scholarship Details page redesign." />
+    <title>Scholarship Details Redesign — Design Preview | ScholarPoint</title>
+    <link rel="icon" type="image/svg+xml" href="assets/scholarpoint-logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Inline SVG icon sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21h16M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M15 9h2a2 2 0 012 2v10M9 7h2M9 11h2M9 15h2" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></symbol>
+      <symbol id="i-grad-cap" viewBox="0 0 24 24"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.9 8.9 0 01-3.8-.9L3 21l1.9-4.8A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z" /></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6" /><path d="M8.2 13.1L7 22l5-3 5 3-1.2-8.9" /></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M3 10h18" /><circle cx="16.5" cy="15" r="1.2" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4" /></symbol>
+      <symbol id="i-list-check" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.3l-5.68 2.97 1.09-6.32-4.6-4.48 6.35-.92L12 2.8z" /></symbol>
+      <symbol id="i-star-outline" viewBox="0 0 24 24"><path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.3l-5.68 2.97 1.09-6.32-4.6-4.48 6.35-.92L12 2.8z" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></symbol>
+      <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5" /><path d="M11 18h2" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18h2" /></symbol>
+    </svg>
+
+    <!-- Preview-only control bar: this does not belong to the production design -->
+    <div class="preview-toolbar" role="region" aria-label="Design preview controls">
+      <div class="pt-left">
+        <span class="pt-badge">Phase 1 · Preview</span>
+        <span class="pt-title">Scholarship Details redesign</span>
+      </div>
+      <div class="pt-devices" role="group" aria-label="Preview screen size">
+        <button type="button" class="pt-btn is-active" data-device-btn="desktop" aria-pressed="true">
+          <svg class="icon"><use href="#i-monitor"></use></svg>
+          <span>Desktop</span>
+        </button>
+        <button type="button" class="pt-btn" data-device-btn="tablet" aria-pressed="false">
+          <svg class="icon"><use href="#i-tablet"></use></svg>
+          <span>Tablet</span>
+        </button>
+        <button type="button" class="pt-btn" data-device-btn="mobile" aria-pressed="false">
+          <svg class="icon"><use href="#i-phone"></use></svg>
+          <span>Mobile</span>
+        </button>
+      </div>
+      <div class="pt-right">
+        <span class="pt-label">Preview as</span>
+        <div class="pt-roles" role="group" aria-label="Preview user role">
+          <button type="button" class="pt-role is-active" data-state-btn="guest" aria-pressed="true">Guest</button>
+          <button type="button" class="pt-role" data-state-btn="student" aria-pressed="false">Student</button>
+          <button type="button" class="pt-role" data-state-btn="admin" aria-pressed="false">Admin</button>
+        </div>
+      </div>
+      <span class="pt-note">No production files changed · Demo deadline used for the open state</span>
+    </div>
+
+    <!-- Device frame stage -->
+    <div class="preview-stage" id="previewStage" data-device="desktop">
+      <div class="site-shell" id="siteShell">
+        <div class="app" id="app" data-state="guest">
+          <!-- Existing site navbar, recreated for context -->
+          <header class="site-nav">
+            <div class="container nav-inner">
+              <a class="brand" href="#" data-route="/" aria-label="ScholarPoint home">
+                <img src="assets/scholarpoint-logo.svg" alt="" width="36" height="36" />
+                <span class="brand-word">Scholar<span class="brand-accent">Point</span></span>
+              </a>
+
+              <nav class="desktop-nav" aria-label="Primary navigation">
+                <a href="#" data-route="/">Home</a>
+                <a href="#" data-route="/all-scholarship">All Scholarships</a>
+                <a href="#" data-route="/guideline">Guideline</a>
+                <a href="#" data-route="/about-us">About Us</a>
+                <a href="#" data-route="/feedback">Feedback</a>
+              </nav>
+
+              <div class="nav-actions">
+                <a class="login-link" href="#" data-route="/login">Login <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+                <a class="register-btn" href="#" data-route="/register">Register</a>
+              </div>
+
+              <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+              >
+                <svg class="icon menu-open-icon"><use href="#i-menu"></use></svg>
+                <svg class="icon menu-close-icon"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+              <nav class="container mobile-menu-inner" aria-label="Mobile navigation">
+                <a href="#" data-route="/">Home</a>
+                <a href="#" data-route="/all-scholarship">All Scholarships</a>
+                <a href="#" data-route="/guideline">Guideline</a>
+                <a href="#" data-route="/about-us">About Us</a>
+                <a href="#" data-route="/feedback">Feedback</a>
+                <div class="mobile-menu-actions">
+                  <a class="login-link" href="#" data-route="/login">Login <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+                  <a class="register-btn" href="#" data-route="/register">Register</a>
+                </div>
+              </nav>
+            </div>
+          </header>
+
+          <!-- Read-only banner (Admin / Moderator) -->
+          <div class="admin-banner only-admin" role="status">
+            <div class="container admin-banner-inner">
+              <div class="admin-banner-copy">
+                <span class="admin-banner-icon"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+                <strong>Administrator view</strong>
+                <span class="admin-sep" aria-hidden="true"></span>
+                <span>Read-only access — applying and reviewing are disabled.</span>
+              </div>
+              <a class="admin-banner-link" href="#" data-route="/dashboard/overview">
+                Back to dashboard <svg class="icon"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <main>
+            <!-- Page header -->
+            <div class="page-top">
+              <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                  <a href="#" data-route="/"><svg class="icon"><use href="#i-home"></use></svg><span>Home</span></a>
+                  <svg class="icon crumb-sep"><use href="#i-chevron-right"></use></svg>
+                  <a href="#" data-route="/all-scholarship">Scholarships</a>
+                  <svg class="icon crumb-sep"><use href="#i-chevron-right"></use></svg>
+                  <span class="current" aria-current="page">Harvard Merit Award</span>
+                </nav>
+
+                <section class="hero" aria-labelledby="scholarshipTitle">
+                  <div class="hero-inner">
+                    <div class="hero-copy">
+                      <div class="hero-badges">
+                        <span class="hero-pill hero-pill-funding">
+                          <svg class="icon"><use href="#i-wallet"></use></svg>
+                          Partial funding
+                        </span>
+                        <span class="hero-pill hero-pill-verified">
+                          <svg class="icon"><use href="#i-shield-check"></use></svg>
+                          Verified listing
+                        </span>
+                      </div>
+
+                      <h1 id="scholarshipTitle">Harvard Merit Award</h1>
+
+                      <div class="hero-university">
+                        <span class="hero-uni-icon"><svg class="icon"><use href="#i-building"></use></svg></span>
+                        <strong>Harvard University</strong>
+                        <span class="hero-dot" aria-hidden="true"></span>
+                        <span class="hero-location"><svg class="icon"><use href="#i-map-pin"></use></svg> Cambridge, USA</span>
+                      </div>
+
+                      <div class="hero-meta">
+                        <div class="hero-rating" aria-label="Rated 4.0 out of 5 from 2 reviews">
+                          <span class="stars" aria-hidden="true">
+                            <svg class="icon solid"><use href="#i-star"></use></svg>
+                            <svg class="icon solid"><use href="#i-star"></use></svg>
+                            <svg class="icon solid"><use href="#i-star"></use></svg>
+                            <svg class="icon solid"><use href="#i-star"></use></svg>
+                            <svg class="icon star-empty"><use href="#i-star-outline"></use></svg>
+                          </span>
+                          <strong>4.0</strong>
+                          <a href="#reviews" class="hero-review-link">2 reviews</a>
+                        </div>
+                        <span class="hero-meta-sep" aria-hidden="true"></span>
+                        <span class="hero-rank"><svg class="icon"><use href="#i-trophy"></use></svg> World rank <strong>#99</strong></span>
+                      </div>
+
+                      <div class="hero-facts">
+                        <div class="hero-fact">
+                          <span class="hero-fact-label">Degree</span>
+                          <span class="hero-fact-value">Bachelor</span>
+                        </div>
+                        <div class="hero-fact">
+                          <span class="hero-fact-label">Subject</span>
+                          <span class="hero-fact-value">Business</span>
+                        </div>
+                        <div class="hero-fact">
+                          <span class="hero-fact-label">Award</span>
+                          <span class="hero-fact-value">Partial</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <figure class="hero-media">
+                      <img
+                        src="assets/harvard.jpg"
+                        alt="Historic Harvard University campus building beside a green lawn"
+                        width="1000"
+                        height="750"
+                      />
+                      <figcaption class="hero-media-caption">
+                        <svg class="icon"><use href="#i-map-pin"></use></svg>
+                        Cambridge, USA
+                      </figcaption>
+                    </figure>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Main content + sticky application panel -->
+            <div class="container content-layout">
+              <div class="content-main">
+                <nav class="section-nav" aria-label="On this page">
+                  <a href="#overview" class="section-link is-active">
+                    <svg class="icon"><use href="#i-book"></use></svg> Overview
+                  </a>
+                  <a href="#funding" class="section-link">
+                    <svg class="icon"><use href="#i-wallet"></use></svg> Funding
+                  </a>
+                  <a href="#details" class="section-link">
+                    <svg class="icon"><use href="#i-layers"></use></svg> Key details
+                  </a>
+                  <a href="#reviews" class="section-link">
+                    <svg class="icon"><use href="#i-message"></use></svg> Reviews <span class="nav-count">2</span>
+                  </a>
+                </nav>
+
+                <!-- Overview -->
+                <section id="overview" class="panel" aria-labelledby="overviewTitle">
+                  <div class="panel-head">
+                    <div>
+                      <p class="kicker">Overview</p>
+                      <h2 id="overviewTitle">About this scholarship</h2>
+                    </div>
+                  </div>
+                  <p class="lead-copy">
+                    The Harvard Merit Award is a competitive, merit-based scholarship designed to recognize and support
+                    high-achieving undergraduate students who demonstrate exceptional academic performance, intellectual
+                    curiosity, and strong potential for future success. This scholarship is awarded to students who have
+                    consistently excelled in their studies and shown dedication to academic excellence. Offered by Harvard
+                    University, the program aims to reduce financial barriers and encourage talented students to pursue a
+                    Bachelor&apos;s degree in Business while actively engaging in academic, leadership, and extracurricular
+                    activities. Selection is based primarily on academic merit, along with overall academic commitment and
+                    achievement.
+                  </p>
+                </section>
+
+                <!-- Funding -->
+                <section id="funding" class="panel coverage-panel" aria-labelledby="fundingTitle">
+                  <div class="coverage-head">
+                    <span class="coverage-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span>
+                    <div class="coverage-title">
+                      <p class="kicker">Funding</p>
+                      <h2 id="fundingTitle">Stipend &amp; coverage</h2>
+                    </div>
+                    <span class="coverage-badge"><svg class="icon"><use href="#i-award"></use></svg> Partial funding</span>
+                  </div>
+                  <p class="coverage-copy">
+                    This scholarship provides partial financial support to help reduce the overall cost of undergraduate
+                    education. The award includes a partial tuition fee waiver, significantly lowering the amount students
+                    need to pay for academic fees. In addition, recipients receive a yearly academic grant to assist with
+                    education-related expenses such as books, learning materials, and other academic costs. While it does
+                    not cover all expenses, the Harvard Merit Award offers valuable financial assistance that helps students
+                    focus more on their studies and academic growth.
+                  </p>
+                </section>
+
+                <!-- Key details -->
+                <section id="details" class="panel" aria-labelledby="detailsTitle">
+                  <div class="panel-head">
+                    <div>
+                      <p class="kicker">At a glance</p>
+                      <h2 id="detailsTitle">Key details</h2>
+                      <p class="panel-sub">Program, tuition and recognition information for this scholarship.</p>
+                    </div>
+                  </div>
+
+                  <div class="details-grid">
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-grad-cap"></use></svg></span>
+                      <div>
+                        <p class="detail-label">Degree</p>
+                        <p class="detail-value">Bachelor</p>
+                      </div>
+                    </div>
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+                      <div>
+                        <p class="detail-label">Subject</p>
+                        <p class="detail-value">Business</p>
+                      </div>
+                    </div>
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-award"></use></svg></span>
+                      <div>
+                        <p class="detail-label">Award type</p>
+                        <p class="detail-value">Partial funding</p>
+                      </div>
+                    </div>
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-dollar"></use></svg></span>
+                      <div>
+                        <p class="detail-label">Tuition fees</p>
+                        <p class="detail-value">$222</p>
+                      </div>
+                    </div>
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-trophy"></use></svg></span>
+                      <div>
+                        <p class="detail-label">World university rank</p>
+                        <p class="detail-value">#99</p>
+                      </div>
+                    </div>
+                    <div class="detail-tile">
+                      <span class="detail-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+                      <div>
+                        <p class="detail-label">Date posted</p>
+                        <p class="detail-value">Dec 2, 2025</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Reviews -->
+                <section id="reviews" class="panel" aria-labelledby="reviewsTitle">
+                  <div class="panel-head">
+                    <div>
+                      <p class="kicker">Community</p>
+                      <h2 id="reviewsTitle">Student reviews</h2>
+                      <p class="panel-sub">Real experiences from students who explored this opportunity.</p>
+                    </div>
+
+                    <a class="btn-text only-guest" href="#" data-route="/login">
+                      <svg class="icon"><use href="#i-pen"></use></svg> Log in to review
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-text only-student"
+                      id="reviewToggle"
+                      aria-expanded="false"
+                      aria-controls="reviewFormWrap"
+                    >
+                      <svg class="icon"><use href="#i-pen"></use></svg> Write a review
+                    </button>
+                  </div>
+
+                  <div class="rating-summary">
+                    <div class="rating-score">
+                      <div class="rating-big">4.0</div>
+                      <div class="stars" aria-hidden="true">
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <svg class="icon star-empty"><use href="#i-star-outline"></use></svg>
+                      </div>
+                      <p>Based on 2 reviews</p>
+                    </div>
+
+                    <div class="rating-bars" aria-label="Rating distribution">
+                      <div class="rating-bar-row">
+                        <span>5</span>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <span class="bar"><span style="width: 0%"></span></span>
+                        <span class="bar-pct">0%</span>
+                      </div>
+                      <div class="rating-bar-row">
+                        <span>4</span>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <span class="bar"><span style="width: 100%"></span></span>
+                        <span class="bar-pct">100%</span>
+                      </div>
+                      <div class="rating-bar-row">
+                        <span>3</span>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <span class="bar"><span style="width: 0%"></span></span>
+                        <span class="bar-pct">0%</span>
+                      </div>
+                      <div class="rating-bar-row">
+                        <span>2</span>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <span class="bar"><span style="width: 0%"></span></span>
+                        <span class="bar-pct">0%</span>
+                      </div>
+                      <div class="rating-bar-row">
+                        <span>1</span>
+                        <svg class="icon solid"><use href="#i-star"></use></svg>
+                        <span class="bar"><span style="width: 0%"></span></span>
+                        <span class="bar-pct">0%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="review-list">
+                    <article class="review-card">
+                      <div class="review-top">
+                        <img class="avatar" src="assets/avatar-nuruzzaman.png" alt="" width="44" height="44" />
+                        <div class="review-meta">
+                          <h3 class="review-name">Nuruzzaman</h3>
+                          <p class="review-date">December 23, 2025</p>
+                        </div>
+                        <span class="review-score" aria-label="Rated 4.0 out of 5">
+                          <svg class="icon solid"><use href="#i-star"></use></svg> 4.0
+                        </span>
+                      </div>
+                      <p class="review-body">
+                        This scholarship provides partial financial support to help reduce the overall cost of undergraduate
+                        education. The award includes a partial tuition fee waiver, significantly lowering the amount students
+                        need to pay for academic fees. In addition, recipients receive a yearly academic grant to assist with
+                        education-related expenses such as books, learning materials, and other academic costs.
+                      </p>
+                    </article>
+
+                    <article class="review-card">
+                      <div class="review-top">
+                        <img class="avatar" src="assets/avatar-refat.jpg" alt="" width="44" height="44" />
+                        <div class="review-meta">
+                          <h3 class="review-name">Tawhidul Islam Refat</h3>
+                          <p class="review-date">December 23, 2025</p>
+                        </div>
+                        <span class="review-score" aria-label="Rated 4.0 out of 5">
+                          <svg class="icon solid"><use href="#i-star"></use></svg> 4.0
+                        </span>
+                      </div>
+                      <p class="review-body">
+                        &ldquo;This scholarship has greatly supported my educational journey. Receiving it has motivated me even
+                        more and helped me focus on achieving my goals. Many thanks to everyone involved in making this
+                        program possible.&rdquo;
+                      </p>
+                    </article>
+                  </div>
+
+                  <!-- Review form: visible for the Student role in this preview -->
+                  <div class="review-form-wrap only-student" id="reviewFormWrap" hidden>
+                    <form class="review-form" id="reviewForm" novalidate>
+                      <div class="form-head">
+                        <h3>Share your experience</h3>
+                        <p>Help other students understand the application process.</p>
+                      </div>
+
+                      <fieldset class="star-field">
+                        <legend>Your rating</legend>
+                        <div class="star-input-row">
+                          <div class="star-input" id="starInput">
+                            <label data-value="1">
+                              <input type="radio" name="rating" value="1" />
+                              <svg class="icon solid"><use href="#i-star"></use></svg>
+                              <span class="sr-only">1 star</span>
+                            </label>
+                            <label data-value="2">
+                              <input type="radio" name="rating" value="2" />
+                              <svg class="icon solid"><use href="#i-star"></use></svg>
+                              <span class="sr-only">2 stars</span>
+                            </label>
+                            <label data-value="3">
+                              <input type="radio" name="rating" value="3" />
+                              <svg class="icon solid"><use href="#i-star"></use></svg>
+                              <span class="sr-only">3 stars</span>
+                            </label>
+                            <label data-value="4">
+                              <input type="radio" name="rating" value="4" />
+                              <svg class="icon solid"><use href="#i-star"></use></svg>
+                              <span class="sr-only">4 stars</span>
+                            </label>
+                            <label data-value="5">
+                              <input type="radio" name="rating" value="5" checked />
+                              <svg class="icon solid"><use href="#i-star"></use></svg>
+                              <span class="sr-only">5 stars</span>
+                            </label>
+                          </div>
+                          <span class="star-caption" id="starCaption">Excellent</span>
+                        </div>
+                      </fieldset>
+
+                      <div class="form-field">
+                        <label for="reviewComment">Your experience</label>
+                        <textarea
+                          id="reviewComment"
+                          name="comment"
+                          rows="4"
+                          placeholder="Tell us about the scholarship application process..."
+                          required
+                        ></textarea>
+                      </div>
+
+                      <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                          <svg class="icon"><use href="#i-send"></use></svg> Submit review
+                        </button>
+                        <p class="form-hint">Preview only — this form validates locally and sends nothing.</p>
+                      </div>
+                    </form>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Sticky application panel -->
+              <aside class="apply-rail" aria-label="Application summary">
+                <div class="apply-card">
+                  <div class="apply-body">
+                    <div class="apply-fees">
+                      <div class="apply-head">
+                        <span class="eyebrow">Application summary</span>
+                        <span class="verified-chip"><svg class="icon"><use href="#i-shield-check"></use></svg> Verified</span>
+                      </div>
+
+                      <div class="fee-row">
+                        <span>Application fee</span>
+                        <strong>$700</strong>
+                      </div>
+                      <div class="fee-row">
+                        <span>Service charge</span>
+                        <strong>$80</strong>
+                      </div>
+                      <div class="fee-divider"></div>
+                      <div class="fee-total">
+                        <span>Total payable</span>
+                        <span class="amount">$780</span>
+                      </div>
+                    </div>
+
+                    <div class="apply-action">
+                      <div class="deadline-box">
+                        <span class="deadline-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+                        <div class="deadline-copy">
+                          <p class="label">Application deadline</p>
+                          <p class="value">March 15, 2027</p>
+                          <span class="deadline-chip"><svg class="icon"><use href="#i-clock"></use></svg> 72 days left</span>
+                        </div>
+                      </div>
+
+                      <div class="only-guest">
+                        <a class="btn btn-primary" href="#" data-route="/login">
+                          <svg class="icon"><use href="#i-user"></use></svg>
+                          Log in to apply
+                          <svg class="icon btn-arrow"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                        <p class="apply-helper">New to ScholarPoint? <a href="#" data-route="/register">Create an account</a></p>
+                      </div>
+
+                      <div class="only-student">
+                        <a class="btn btn-primary" href="#" data-route="/checkout/64f1a2b3c4d5e6f7890a1b02">
+                          <svg class="icon"><use href="#i-bolt"></use></svg>
+                          Apply now
+                          <svg class="icon btn-arrow"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                        <p class="apply-helper">You&apos;ll confirm your details on the next step.</p>
+                      </div>
+
+                      <div class="only-admin">
+                        <div class="admin-view">
+                          <svg class="icon"><use href="#i-eye"></use></svg>
+                          <p><strong>Read-only view.</strong> Applications and reviews are disabled while you are in the admin dashboard.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="apply-trust">
+                    <div class="trust-item">
+                      <svg class="icon"><use href="#i-check-circle"></use></svg>
+                      <span>Verified scholarship listing</span>
+                    </div>
+                    <div class="trust-item">
+                      <svg class="icon"><use href="#i-lock"></use></svg>
+                      <span>Secure application checkout</span>
+                    </div>
+                    <div class="trust-item">
+                      <svg class="icon"><use href="#i-message"></use></svg>
+                      <span>Questions? <a href="#" data-route="/feedback">Visit Help &amp; Feedback</a></span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Related scholarships -->
+            <section class="related-section" aria-labelledby="relatedTitle">
+              <div class="container">
+                <div class="related-head">
+                  <div class="related-title-wrap">
+                    <span class="related-icon"><svg class="icon"><use href="#i-layers"></use></svg></span>
+                    <div>
+                      <p class="kicker">Explore more</p>
+                      <h2 id="relatedTitle">Similar scholarships</h2>
+                      <p>More partial funding opportunities you may be eligible for.</p>
+                    </div>
+                  </div>
+                  <a class="view-all" href="#" data-route="/all-scholarship">
+                    View all scholarships <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                  </a>
+                </div>
+
+                <div class="related-grid">
+                  <article class="rel-card">
+                    <div class="rel-media">
+                      <img src="assets/toronto.webp" alt="University of Toronto campus" loading="lazy" />
+                      <span class="rel-cat">Partial</span>
+                      <div class="rel-media-overlay"><p class="rel-uni">University of Toronto</p></div>
+                    </div>
+                    <div class="rel-body">
+                      <div class="rel-top">
+                        <h3 class="rel-title">Toronto International Grant</h3>
+                        <span class="rel-rating"><svg class="icon solid"><use href="#i-star"></use></svg> 4.8</span>
+                      </div>
+                      <p class="rel-desc">A prestigious opportunity for Masters students at University of Toronto. Apply now to secure your funding.</p>
+                      <div class="rel-meta">
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-map-pin"></use></svg><span>Canada</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-calendar"></use></svg><span>2026-03-05</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-grad-cap"></use></svg><span>Masters</span></span>
+                        <span class="rel-fee">$60</span>
+                      </div>
+                      <div class="rel-footer">
+                        <a class="rel-btn" href="#" data-route="/scholarships/64f1a2b3c4d5e6f7890a1b04">
+                          View details <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="rel-card">
+                    <div class="rel-media">
+                      <img src="assets/imperial.jpg" alt="Imperial College London campus" loading="lazy" />
+                      <span class="rel-cat">Partial</span>
+                      <div class="rel-media-overlay"><p class="rel-uni">Imperial College London</p></div>
+                    </div>
+                    <div class="rel-body">
+                      <div class="rel-top">
+                        <h3 class="rel-title">UK Science Fellowship</h3>
+                        <span class="rel-rating"><svg class="icon solid"><use href="#i-star"></use></svg> 4.8</span>
+                      </div>
+                      <p class="rel-desc">A prestigious opportunity for Masters students at Imperial College London. Apply now to secure your funding.</p>
+                      <div class="rel-meta">
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-map-pin"></use></svg><span>UK</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-calendar"></use></svg><span>2026-03-10</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-grad-cap"></use></svg><span>Masters</span></span>
+                        <span class="rel-fee">$80</span>
+                      </div>
+                      <div class="rel-footer">
+                        <a class="rel-btn" href="#" data-route="/scholarships/64f1a2b3c4d5e6f7890a1b25">
+                          View details <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="rel-card">
+                    <div class="rel-media">
+                      <img src="assets/berkeley.webp" alt="University of California, Berkeley campus" loading="lazy" />
+                      <span class="rel-cat">Partial</span>
+                      <div class="rel-media-overlay"><p class="rel-uni">University of California, Berkeley</p></div>
+                    </div>
+                    <div class="rel-body">
+                      <div class="rel-top">
+                        <h3 class="rel-title">Silicon Valley Tech Scholarship</h3>
+                        <span class="rel-rating"><svg class="icon solid"><use href="#i-star"></use></svg> 4.8</span>
+                      </div>
+                      <p class="rel-desc">A prestigious opportunity for Bachelor students at University of California, Berkeley. Apply now to secure your funding.</p>
+                      <div class="rel-meta">
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-map-pin"></use></svg><span>USA</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-calendar"></use></svg><span>2026-02-22</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-grad-cap"></use></svg><span>Bachelor</span></span>
+                        <span class="rel-fee">$80</span>
+                      </div>
+                      <div class="rel-footer">
+                        <a class="rel-btn" href="#" data-route="/scholarships/64f1a2b3c4d5e6f7890a1b11">
+                          View details <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="rel-card">
+                    <div class="rel-media">
+                      <img src="assets/edinburgh.jpg" alt="University of Edinburgh campus" loading="lazy" />
+                      <span class="rel-cat">Partial</span>
+                      <div class="rel-media-overlay"><p class="rel-uni">University of Edinburgh</p></div>
+                    </div>
+                    <div class="rel-body">
+                      <div class="rel-top">
+                        <h3 class="rel-title">UK Science Innovators</h3>
+                        <span class="rel-rating"><svg class="icon solid"><use href="#i-star"></use></svg> 4.8</span>
+                      </div>
+                      <p class="rel-desc">A prestigious opportunity for Masters students at University of Edinburgh. Apply now to secure your funding.</p>
+                      <div class="rel-meta">
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-map-pin"></use></svg><span>UK</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-calendar"></use></svg><span>2026-02-08</span></span>
+                        <span class="rel-meta-item"><svg class="icon"><use href="#i-grad-cap"></use></svg><span>Masters</span></span>
+                        <span class="rel-fee">$70</span>
+                      </div>
+                      <div class="rel-footer">
+                        <a class="rel-btn" href="#" data-route="/scholarships/64f1a2b3c4d5e6f7890a1b19">
+                          View details <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <!-- Existing site footer, recreated for context -->
+          <footer class="site-footer">
+            <div class="container">
+              <div class="footer-grid">
+                <div class="footer-brand">
+                  <div class="footer-logo-row">
+                    <img src="assets/scholarpoint-logo.svg" alt="" width="48" height="48" />
+                    <div>
+                      <p class="footer-wordmark">Scholar<span class="brand-accent">Point</span></p>
+                      <p class="footer-tag">Scholarship Platform</p>
+                    </div>
+                  </div>
+                  <p class="footer-about">
+                    Connecting students with scholarship opportunities worldwide. Your journey to educational success starts here.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 class="footer-heading">Quick Links</h3>
+                  <ul class="footer-links">
+                    <li><a href="#" data-route="/all-scholarship">Browse Scholarships</a></li>
+                    <li><a href="#" data-route="/guideline">Guidelines</a></li>
+                    <li><a href="#" data-route="/about-us">About Us</a></li>
+                    <li><a href="#" data-route="/dashboard">Dashboard</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="footer-heading">Support</h3>
+                  <ul class="footer-links">
+                    <li><a href="#" data-route="/feedback">Feedback</a></li>
+                    <li><a href="#" data-route="/guideline">Guidelines</a></li>
+                    <li><a href="mailto:support@scholarpoint.com">Report Issue</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="footer-heading">Company</h3>
+                  <ul class="footer-links">
+                    <li><a href="#" data-route="/about-us">About Us</a></li>
+                    <li><a href="#" data-route="/all-scholarship">Careers</a></li>
+                    <li><a href="#" data-route="/privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-route="/terms">Terms of Service</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <div class="container footer-bottom-inner">
+                <p>© 2027 ScholarPoint. All rights reserved. | Made with <span class="heart">♥</span> for students worldwide.</p>
+                <div class="footer-social" aria-label="Social media">
+                  <a href="#" aria-label="Facebook" data-route="https://facebook.com/scholarpoint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg>
+                  </a>
+                  <a href="#" aria-label="X (Twitter)" data-route="https://twitter.com/scholarpoint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                  </a>
+                  <a href="#" aria-label="LinkedIn" data-route="https://linkedin.com/company/scholarpoint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                  </a>
+                  <a href="#" aria-label="YouTube" data-route="https://youtube.com/@scholarpoint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" /></svg>
+                  </a>
+                  <a href="#" aria-label="Instagram" data-route="https://instagram.com/scholarpoint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="preview.js"></script>
+  </body>
+</html>

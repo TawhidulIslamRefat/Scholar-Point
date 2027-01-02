@@ -1,97 +1,469 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
+import Swal from "sweetalert2";
+import {
+  FiArrowRight,
+  FiAward,
+  FiBook,
+  FiBookOpen,
+  FiCalendar,
+  FiCheckCircle,
+  FiChevronRight,
+  FiClock,
+  FiCreditCard,
+  FiDollarSign,
+  FiEdit3,
+  FiEye,
+  FiHome,
+  FiLayers,
+  FiLock,
+  FiMapPin,
+  FiMessageCircle,
+  FiSend,
+  FiShield,
+  FiUser,
+  FiZap,
+} from "react-icons/fi";
+import { FaUniversity } from "react-icons/fa";
+import {
+  BsShieldCheck,
+  BsStar,
+  BsStarFill,
+  BsStarHalf,
+  BsTrophy,
+} from "react-icons/bs";
 import useAuth from "../../Hooks/useAuth";
 import useRole from "../../Hooks/useRole";
-import Swal from "sweetalert2";
 import Loading from "../../Components/Loading";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  FiMapPin, FiCalendar, FiDollarSign, FiAward, FiBook,
-  FiGlobe, FiStar, FiUser, FiClock,
-  FiChevronLeft, FiChevronRight, FiExternalLink, FiDownload,
-  FiEye, FiShield, FiUsers, FiTrendingUp, FiCheckCircle,
-  FiPhone, FiMail, FiMessageCircle, FiZap, FiTarget
-} from "react-icons/fi";
-import {
-  BsStarFill, BsStar, BsStarHalf, BsShieldCheck,
-  BsCalendar3, BsCurrencyDollar, BsGeoAlt, BsAward,
-  BsLightning, BsTrophy, BsGem, BsFire
-} from "react-icons/bs";
 import TopScholarshipCard from "../Home/TopScholarships/TopScholarshipCard/TopScholarshipCard";
+import "./ScholarshipDetails.css";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const STAR_VALUES = [1, 2, 3, 4, 5];
+const RATING_CAPTIONS = {
+  1: "Poor",
+  2: "Fair",
+  3: "Good",
+  4: "Very good",
+  5: "Excellent",
+};
+
+const SECTIONS = [
+  {
+    id: "overview",
+    label: "Overview",
+    icon: <FiBook className="sdp-icon" aria-hidden="true" />,
+  },
+  {
+    id: "funding",
+    label: "Funding",
+    icon: <FiCreditCard className="sdp-icon" aria-hidden="true" />,
+  },
+  {
+    id: "details",
+    label: "Key details",
+    icon: <FiLayers className="sdp-icon" aria-hidden="true" />,
+  },
+  {
+    id: "reviews",
+    label: "Reviews",
+    icon: <FiMessageCircle className="sdp-icon" aria-hidden="true" />,
+  },
+];
+
+const parseDate = (value) => {
+  if (!value) return null;
+
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+
+  if (typeof value === "string") {
+    const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    if (dateOnlyMatch) {
+      const [, year, month, day] = dateOnlyMatch;
+      const localDate = new Date(Number(year), Number(month) - 1, Number(day));
+      return Number.isNaN(localDate.getTime()) ? null : localDate;
+    }
+  }
+
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
+
+const formatDate = (value, options, fallback = "Not specified") => {
+  const date = parseDate(value);
+  if (!date) return fallback;
+  return date.toLocaleDateString("en-US", options);
+};
+
+const formatCurrency = (value) => {
+  if (value === null || value === undefined || value === "") return "Not specified";
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "Not specified";
+  return `$${amount.toLocaleString("en-US")}`;
+};
+
+const getFundingLabel = (category) => {
+  if (!category) return "Funding information";
+  const normalized = String(category).trim();
+
+  if (/funding$/i.test(normalized)) return normalized;
+  if (/fund$/i.test(normalized)) return normalized.replace(/fund$/i, "funding");
+  if (/^partial$/i.test(normalized)) return "Partial funding";
+  if (/^full$/i.test(normalized)) return "Full funding";
+  return `${normalized} funding`;
+};
+
+const getDeadlineInfo = (deadlineValue) => {
+  const date = parseDate(deadlineValue);
+  if (!date) {
+    return {
+      value: "Not specified",
+      label: "Deadline not specified",
+      tone: "closed",
+    };
+  }
+
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const deadlineStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const daysLeft = Math.round((deadlineStart.getTime() - todayStart.getTime()) / DAY_MS);
+  const value = date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  if (daysLeft < 0) {
+    return { value, label: "Deadline passed", tone: "closed" };
+  }
+
+  if (daysLeft === 0) {
+    return { value, label: "Closes today", tone: "warning" };
+  }
+
+  if (daysLeft <= 7) {
+    return {
+      value,
+      label: `Closes in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`,
+      tone: "warning",
+    };
+  }
+
+  return {
+    value,
+    label: `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`,
+    tone: "open",
+  };
+};
+
+const getInitials = (name) => {
+  if (!name) return "SP";
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "SP";
+  return parts
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+};
+
+const ReviewAvatar = ({ src, name }) => {
+  const [failedSrc, setFailedSrc] = useState(null);
+
+  if (!src || failedSrc === src) {
+    return (
+      <span className="sdp-avatar sdp-avatar-fallback" aria-hidden="true">
+        {getInitials(name)}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      className="sdp-avatar"
+      src={src}
+      alt=""
+      width="42"
+      height="42"
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailedSrc(src)}
+    />
+  );
+};
 
 const ScholarshipDetails = () => {
   const { id } = useParams();
   const { user } = useAuth();
   const { role, roleLoading } = useRole();
+  const axiosSecure = useAxiosSecure();
+
   const [scholarship, setScholarship] = useState({});
   const [review, setReview] = useState([]);
   const [relatedScholarships, setRelatedScholarships] = useState([]);
-  const [activeTab, setActiveTab] = useState("overview");
-  const [showAllReviews, setShowAllReviews] = useState(false);
-
   const [loading, setLoading] = useState(true);
-  const axiosSecure = useAxiosSecure();
-  const isViewOnlyMode = role === 'Admin' || role === 'Moderator';
-  const canApplyAndReview = user && !isViewOnlyMode;
+  const [activeSection, setActiveSection] = useState("overview");
 
-  const displayedReviews = showAllReviews ? review : review.slice(0, 4);
+  const [isReviewFormOpen, setIsReviewFormOpen] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewHover, setReviewHover] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
 
-  const averageRating = review.length > 0
-    ? (review.reduce((sum, r) => sum + Number(r.rating), 0) / review.length).toFixed(1)
-    : 0;
-  const mockStats = {
-    totalApplicants: Math.floor(Math.random() * 2000) + 500,
-    acceptanceRate: Math.floor(Math.random() * 30) + 15,
-    averageGPA: (3.5 + Math.random() * 0.5).toFixed(1),
-    completionRate: Math.floor(Math.random() * 20) + 80
-  };
+  const pageRef = useRef(null);
+  const reviewFormRef = useRef(null);
+  const reviewCommentRef = useRef(null);
 
-  const renderStars = (rating, size = "text-sm") => {
-    const stars = [];
-    const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 !== 0;
-
-    for (let i = 0; i < 5; i++) {
-      if (i < fullStars) {
-        stars.push(<BsStarFill key={i} className={`text-yellow-400 ${size}`} />);
-      } else if (i === fullStars && hasHalfStar) {
-        stars.push(<BsStarHalf key={i} className={`text-yellow-400 ${size}`} />);
-      } else {
-        stars.push(<BsStar key={i} className={`text-gray-300 ${size}`} />);
-      }
-    }
-    return stars;
-  };
+  const isViewOnlyMode = role === "Admin" || role === "Moderator";
+  const canApplyAndReview = Boolean(user) && !isViewOnlyMode;
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchData = async () => {
+      setLoading(true);
+      setScholarship({});
+      setReview([]);
+      setRelatedScholarships([]);
+      setIsReviewFormOpen(false);
+      setReviewComment("");
+      setReviewRating(5);
+      setReviewHover(0);
+      setIsSubmittingReview(false);
+      setActiveSection("overview");
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
       try {
         const scholarshipRes = await axiosSecure.get(`/scholarships/${id}`);
         const scholarshipData = scholarshipRes.data;
-        setScholarship(scholarshipData);
 
-        const reviewRes = await axiosSecure.get(
-          `/reviewsByName/${encodeURIComponent(scholarshipData.scholarshipName)}`
-        );
-        setReview(reviewRes.data);
+        if (cancelled) return;
+        setScholarship(scholarshipData || {});
 
-        const relatedRes = await axiosSecure.get(
-          `/scholarships?scholarshipCategory=${scholarshipData.scholarshipCategory}&limit=4`
-        );
-        setRelatedScholarships(relatedRes.data.result.filter(s => s._id !== id));
+        const [reviewResult, relatedResult] = await Promise.allSettled([
+          axiosSecure.get(
+            `/reviewsByName/${encodeURIComponent(scholarshipData.scholarshipName || "")}`
+          ),
+          axiosSecure.get(
+            `/scholarships?scholarshipCategory=${encodeURIComponent(
+              scholarshipData.scholarshipCategory || ""
+            )}&limit=5`
+          ),
+        ]);
+
+        if (cancelled) return;
+
+        if (reviewResult.status === "fulfilled") {
+          setReview(
+            Array.isArray(reviewResult.value.data) ? reviewResult.value.data : []
+          );
+        } else {
+          console.error("Failed to load reviews:", reviewResult.reason);
+          setReview([]);
+        }
+
+        let relatedItems = [];
+        if (relatedResult.status === "fulfilled") {
+          const results = relatedResult.value.data?.result;
+          relatedItems = Array.isArray(results)
+            ? results.filter((item) => item._id !== id)
+            : [];
+        } else {
+          console.error("Failed to load related scholarships:", relatedResult.reason);
+        }
+
+        if (relatedItems.length < 3 && !cancelled) {
+          try {
+            const fallbackRes = await axiosSecure.get("/scholarships?limit=100");
+            const fallbackResults = fallbackRes.data?.result;
+            if (Array.isArray(fallbackResults)) {
+              const seenIds = new Set([id, ...relatedItems.map((item) => item._id)]);
+              for (const item of fallbackResults) {
+                if (relatedItems.length >= 3) break;
+                if (!seenIds.has(item._id)) {
+                  relatedItems.push(item);
+                  seenIds.add(item._id);
+                }
+              }
+            }
+          } catch (fallbackErr) {
+            console.error("Failed to load fallback related scholarships:", fallbackErr);
+          }
+        }
+
+        if (cancelled) return;
+
+        setRelatedScholarships(relatedItems.slice(0, 3));
       } catch (err) {
-        Swal.fire("Failed to load scholarship details", err.message);
+        if (!cancelled) {
+          console.error(err);
+          Swal.fire("Failed to load scholarship details", err.message);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id, axiosSecure]);
 
-  const handleAddRating = async (e) => {
-    e.preventDefault();
+  useEffect(() => {
+    if (!canApplyAndReview) setIsReviewFormOpen(false);
+  }, [canApplyAndReview]);
+
+  useEffect(() => {
+    if (loading || roleLoading) return undefined;
+
+    const root = pageRef.current;
+    if (!root) return undefined;
+
+    const sections = SECTIONS.map((section) => root.querySelector(`#${section.id}`)).filter(
+      Boolean
+    );
+    if (sections.length === 0) return undefined;
+
+    let ticking = false;
+
+    const updateActiveSection = () => {
+      const activationOffset = 64 + 84;
+      let currentId = sections[0].id;
+
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= activationOffset) {
+          currentId = section.id;
+        }
+      });
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) currentId = sections[sections.length - 1].id;
+
+      setActiveSection((previous) => (previous === currentId ? previous : currentId));
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateActiveSection();
+        ticking = false;
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [loading, roleLoading, scholarship._id]);
+
+  useEffect(() => {
+    if (!isReviewFormOpen) return undefined;
+
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const frame = window.requestAnimationFrame(() => {
+      reviewFormRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "nearest",
+      });
+      reviewCommentRef.current?.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isReviewFormOpen]);
+
+  const averageRating = useMemo(() => {
+    if (review.length === 0) return "0.0";
+    const total = review.reduce((sum, item) => sum + (Number(item.rating) || 0), 0);
+    return (total / review.length).toFixed(1);
+  }, [review]);
+
+  const ratingCounts = useMemo(() => {
+    const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    review.forEach((item) => {
+      const value = Number(item.rating);
+      if (!Number.isFinite(value) || value <= 0) return;
+      const bucket = Math.min(5, Math.max(1, Math.floor(value)));
+      counts[bucket] += 1;
+    });
+    return counts;
+  }, [review]);
+
+  const deadlineInfo = useMemo(
+    () => getDeadlineInfo(scholarship.applicationDeadline),
+    [scholarship.applicationDeadline]
+  );
+
+  const renderStars = (rating) => {
+    const safeRating = Math.max(0, Math.min(5, Number(rating) || 0));
+    const fullStars = Math.floor(safeRating);
+    const hasHalfStar = safeRating - fullStars >= 0.5;
+
+    return Array.from({ length: 5 }, (_, index) => {
+      if (index < fullStars) {
+        return (
+          <BsStarFill key={index} className="sdp-icon sdp-star" aria-hidden="true" />
+        );
+      }
+      if (index === fullStars && hasHalfStar) {
+        return (
+          <BsStarHalf key={index} className="sdp-icon sdp-star" aria-hidden="true" />
+        );
+      }
+      return (
+        <BsStar
+          key={index}
+          className="sdp-icon sdp-star is-empty"
+          aria-hidden="true"
+        />
+      );
+    });
+  };
+
+  const scrollToSection = (event, sectionId) => {
+    event.preventDefault();
+    const target = pageRef.current?.querySelector(`#${sectionId}`);
+    if (!target) return;
+
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    setActiveSection(sectionId);
+  };
+
+  const handleAddRating = async (event) => {
+    event.preventDefault();
+
+    const comment = reviewComment.trim();
+    if (comment.length < 10) {
+      Swal.fire(
+        "Review too short",
+        "Please add a short review (at least 10 characters).",
+        "warning"
+      );
+      reviewCommentRef.current?.focus();
+      return;
+    }
+
     const reviewInfo = {
       scholarshipId: scholarship._id,
       scholarshipName: scholarship.scholarshipName,
@@ -99,18 +471,26 @@ const ScholarshipDetails = () => {
       userName: user?.displayName,
       userEmail: user?.email,
       userPhoto: user?.photoURL,
-      rating: e.target.rating.value,
-      comment: e.target.comment.value,
+      rating: String(reviewRating),
+      comment,
       date: new Date().toISOString(),
     };
+
+    setIsSubmittingReview(true);
+
     try {
       await axiosSecure.post("/reviews", reviewInfo);
-      setReview([...review, reviewInfo]);
+      setReview((previous) => [...previous, reviewInfo]);
       Swal.fire("Review Added ✅", "Thanks for your feedback!", "success");
-      e.target.reset();
+      setReviewComment("");
+      setReviewRating(5);
+      setReviewHover(0);
+      setIsReviewFormOpen(false);
     } catch (err) {
       console.error(err);
       Swal.fire("Error ❌", "Failed to add review", "error");
+    } finally {
+      setIsSubmittingReview(false);
     }
   };
 
@@ -118,480 +498,639 @@ const ScholarshipDetails = () => {
     return <Loading />;
   }
 
+  const fundingLabel = getFundingLabel(scholarship.scholarshipCategory);
+  const locationText =
+    [scholarship.universityCity, scholarship.universityCountry]
+      .filter(Boolean)
+      .join(", ") || "Location not specified";
+  const rankNumber = Number(scholarship.universityWorldRank);
+  const hasWorldRank = Number.isFinite(rankNumber) && rankNumber > 0;
+  const totalPayable =
+    (Number(scholarship.applicationFees) || 0) +
+    (Number(scholarship.serviceCharge) || 0);
+
+  const detailItems = [
+    {
+      label: "Degree",
+      value: scholarship.degree || "Not specified",
+      icon: <FiBookOpen className="sdp-icon" aria-hidden="true" />,
+    },
+    {
+      label: "Subject",
+      value: scholarship.subjectCategory || "Not specified",
+      icon: <FiBook className="sdp-icon" aria-hidden="true" />,
+    },
+    {
+      label: "Award type",
+      value: scholarship.scholarshipCategory || "Not specified",
+      icon: <FiAward className="sdp-icon" aria-hidden="true" />,
+    },
+    {
+      label: "Tuition fees",
+      value: formatCurrency(scholarship.tuitionFees),
+      icon: <FiDollarSign className="sdp-icon" aria-hidden="true" />,
+    },
+    {
+      label: "World university rank",
+      value: hasWorldRank ? `#${rankNumber}` : "Not ranked",
+      icon: <BsTrophy className="sdp-icon" aria-hidden="true" />,
+    },
+    {
+      label: "Date posted",
+      value: formatDate(scholarship.scholarshipPostDate, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      icon: <FiCalendar className="sdp-icon" aria-hidden="true" />,
+    },
+  ];
+
+  const relatedSubtitle = scholarship.scholarshipCategory
+    ? `More ${fundingLabel.toLowerCase()} opportunities you may be eligible for.`
+    : "Other scholarship opportunities you may be eligible for.";
+
   return (
-    <div className="bg-linear-to-br from-gray-50 via-blue-50/30 to-indigo-50/20">
-      <title>{scholarship.scholarshipName} - Scholarship Details</title>
+    <div className="sdp-page" ref={pageRef}>
+      <title>
+        {scholarship.scholarshipName
+          ? `${scholarship.scholarshipName} - Scholarship Details`
+          : "Scholarship Details"}
+      </title>
 
       {isViewOnlyMode && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-linear-to-r from-indigo-600 via-purple-600 to-blue-600 text-white relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-black/10"></div>
-          <div className="absolute inset-0 bg-linear-to-r from-white/5 to-transparent"></div>
-          <div className="site-container relative py-2 sm:py-3">
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center sm:text-left">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-white/20 rounded-full">
-                  <FiShield className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <span className="font-semibold text-sm sm:text-base">
-                  {role} Dashboard
-                </span>
-              </div>
-              <div className="hidden sm:block w-px h-4 bg-white/30"></div>
-              <span className="font-medium text-sm sm:text-base opacity-90">
-                Read-only access • Full scholarship details available
+        <div className="sdp-admin-banner" role="status">
+          <div className="site-container sdp-admin-banner-inner">
+            <div className="sdp-admin-banner-copy">
+              <span className="sdp-admin-banner-icon">
+                <FiShield className="sdp-icon" aria-hidden="true" />
               </span>
-              <FiEye className="w-4 h-4 sm:w-5 sm:h-5 opacity-75" />
+              <strong>{role === "Admin" ? "Administrator view" : "Moderator view"}</strong>
+              <span className="sdp-admin-sep" aria-hidden="true"></span>
+              <span>Read-only access — applying and reviewing are disabled.</span>
             </div>
+            <Link className="sdp-admin-banner-link" to="/dashboard/overview">
+              Back to dashboard
+              <FiArrowRight className="sdp-icon" aria-hidden="true" />
+            </Link>
           </div>
-        </motion.div>
+        </div>
       )}
-      <div className="bg-white shadow-xl border-b border-gray-100">
-        <div className="site-container py-6 sm:py-8 lg:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-start">
 
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-4 sm:space-y-5"
+      <div className="sdp-page-top">
+        <div className="site-container">
+          <nav className="sdp-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">
+              <FiHome className="sdp-icon" aria-hidden="true" />
+              <span>Home</span>
+            </Link>
+            <FiChevronRight className="sdp-icon sdp-crumb-sep" aria-hidden="true" />
+            <Link to="/all-scholarship">Scholarships</Link>
+            <FiChevronRight className="sdp-icon sdp-crumb-sep" aria-hidden="true" />
+            <span
+              className="sdp-current"
+              aria-current="page"
+              title={scholarship.scholarshipName}
             >
-              <div className="relative group">
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-linear-to-br from-gray-100 to-gray-200 shadow-2xl">
+              {scholarship.scholarshipName || "Scholarship details"}
+            </span>
+          </nav>
+
+          <section className="sdp-hero" aria-labelledby="scholarshipTitle">
+            <div className="sdp-hero-inner">
+              <div className="sdp-hero-copy">
+                <div className="sdp-hero-badges">
+                  <span className="sdp-hero-pill sdp-hero-pill-funding">
+                    <FiCreditCard className="sdp-icon" aria-hidden="true" />
+                    {fundingLabel}
+                  </span>
+                  <span className="sdp-hero-pill sdp-hero-pill-verified">
+                    <BsShieldCheck className="sdp-icon" aria-hidden="true" />
+                    Verified listing
+                  </span>
+                </div>
+
+                <h1 id="scholarshipTitle" className="sdp-hero-title">
+                  {scholarship.scholarshipName || "Scholarship details"}
+                </h1>
+
+                <div className="sdp-hero-university">
+                  <span className="sdp-hero-uni-icon">
+                    <FaUniversity className="sdp-icon" aria-hidden="true" />
+                  </span>
+                  <strong>{scholarship.universityName || "University"}</strong>
+                  <span className="sdp-hero-dot" aria-hidden="true"></span>
+                  <span className="sdp-hero-location">
+                    <FiMapPin className="sdp-icon" aria-hidden="true" />
+                    {locationText}
+                  </span>
+                </div>
+
+                <div className="sdp-hero-meta">
+                  <div className="sdp-hero-rating">
+                    <span className="sdp-stars" aria-hidden="true">
+                      {renderStars(Number(averageRating))}
+                    </span>
+                    <span className="sdp-hero-rating-value">{averageRating}</span>
+                    <a
+                      className="sdp-hero-review-link"
+                      href="#reviews"
+                      onClick={(event) => scrollToSection(event, "reviews")}
+                    >
+                      {review.length > 0
+                        ? `${review.length} review${review.length === 1 ? "" : "s"}`
+                        : "No reviews yet"}
+                    </a>
+                  </div>
+
+                  {hasWorldRank && (
+                    <>
+                      <span className="sdp-hero-meta-sep" aria-hidden="true"></span>
+                      <span className="sdp-hero-rank">
+                        <BsTrophy className="sdp-icon" aria-hidden="true" />
+                        World rank <strong>#{rankNumber}</strong>
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <div className="sdp-hero-facts">
+                  <div className="sdp-hero-fact">
+                    <span className="sdp-hero-fact-label">Degree</span>
+                    <span className="sdp-hero-fact-value">
+                      {scholarship.degree || "Not specified"}
+                    </span>
+                  </div>
+                  <div className="sdp-hero-fact">
+                    <span className="sdp-hero-fact-label">Subject</span>
+                    <span className="sdp-hero-fact-value">
+                      {scholarship.subjectCategory || "Not specified"}
+                    </span>
+                  </div>
+                  <div className="sdp-hero-fact">
+                    <span className="sdp-hero-fact-label">Award</span>
+                    <span className="sdp-hero-fact-value">
+                      {scholarship.scholarshipCategory || "Not specified"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <figure className="sdp-hero-media">
+                {scholarship.universityImage && (
                   <img
                     src={scholarship.universityImage}
-                    alt={scholarship.scholarshipName}
-                    className="w-full h-[240px] sm:h-[320px] lg:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    alt={
+                      scholarship.universityName
+                        ? `${scholarship.universityName} campus`
+                        : "University campus"
+                    }
+                    width="1000"
+                    height="750"
+                    loading="eager"
+                    decoding="async"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
+                )}
+                <figcaption className="sdp-hero-media-caption">
+                  <FiMapPin className="sdp-icon" aria-hidden="true" />
+                  {locationText}
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
 
-                  <div className="absolute top-4 left-4 z-10">
-                    <div className="flex items-center gap-2 bg-linear-to-r from-yellow-400 to-orange-500 text-white px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm">
-                      <BsTrophy className="w-3 h-3" />
-                      <span className="text-xs font-bold">FEATURED</span>
+      <div className="site-container sdp-content-layout">
+        <div className="sdp-content-main">
+          <nav className="sdp-section-nav" aria-label="On this page">
+            {SECTIONS.map(({ id: sectionId, label, icon }) => {
+              const isActive = activeSection === sectionId;
+              return (
+                <a
+                  key={sectionId}
+                  href={`#${sectionId}`}
+                  className={`sdp-section-link${isActive ? " is-active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={(event) => scrollToSection(event, sectionId)}
+                >
+                  {icon}
+                  {label}
+                  {sectionId === "reviews" && (
+                    <span className="sdp-nav-count">{review.length}</span>
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+
+          <section id="overview" className="sdp-panel" aria-labelledby="overviewTitle">
+            <div className="sdp-panel-head">
+              <div>
+                <p className="sdp-kicker">Overview</p>
+                <h2 id="overviewTitle" className="sdp-panel-title">
+                  About this scholarship
+                </h2>
+              </div>
+            </div>
+            <p className="sdp-lead-copy">
+              {scholarship.scholarshipDescription ||
+                "No description is available for this scholarship."}
+            </p>
+          </section>
+
+          <section
+            id="funding"
+            className="sdp-panel sdp-coverage-panel"
+            aria-labelledby="fundingTitle"
+          >
+            <div className="sdp-coverage-head">
+              <span className="sdp-coverage-icon">
+                <FiCreditCard className="sdp-icon" aria-hidden="true" />
+              </span>
+              <div className="sdp-coverage-title">
+                <p className="sdp-kicker">Funding</p>
+                <h2 id="fundingTitle" className="sdp-panel-title">
+                  Stipend &amp; coverage
+                </h2>
+              </div>
+              <span className="sdp-coverage-badge">
+                <FiAward className="sdp-icon" aria-hidden="true" />
+                {fundingLabel}
+              </span>
+            </div>
+            <p className="sdp-coverage-copy">
+              {scholarship.stipendCoverage ||
+                "Stipend and coverage details are not available for this scholarship."}
+            </p>
+          </section>
+
+          <section id="details" className="sdp-panel" aria-labelledby="detailsTitle">
+            <div className="sdp-panel-head">
+              <div>
+                <p className="sdp-kicker">At a glance</p>
+                <h2 id="detailsTitle" className="sdp-panel-title">
+                  Key details
+                </h2>
+                <p className="sdp-panel-sub">
+                  Program, tuition and recognition information for this scholarship.
+                </p>
+              </div>
+            </div>
+
+            <div className="sdp-details-grid">
+              {detailItems.map(({ label, value, icon }) => (
+                <div className="sdp-detail-tile" key={label}>
+                  <span className="sdp-detail-icon">{icon}</span>
+                  <div>
+                    <p className="sdp-detail-label">{label}</p>
+                    <p className="sdp-detail-value">{value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="reviews" className="sdp-panel" aria-labelledby="reviewsTitle">
+            <div className="sdp-panel-head">
+              <div>
+                <p className="sdp-kicker">Community</p>
+                <h2 id="reviewsTitle" className="sdp-panel-title">
+                  Student reviews
+                </h2>
+                <p className="sdp-panel-sub">
+                  Real experiences from students who explored this opportunity.
+                </p>
+              </div>
+
+              {!isViewOnlyMode && !user && (
+                <Link className="sdp-btn-text" to="/login">
+                  <FiEdit3 className="sdp-icon" aria-hidden="true" />
+                  Log in to review
+                </Link>
+              )}
+
+              {canApplyAndReview && (
+                <button
+                  type="button"
+                  className="sdp-btn-text"
+                  onClick={() => setIsReviewFormOpen((open) => !open)}
+                  aria-expanded={isReviewFormOpen}
+                  aria-controls="reviewFormWrap"
+                >
+                  <FiEdit3 className="sdp-icon" aria-hidden="true" />
+                  {isReviewFormOpen ? "Close review form" : "Write a review"}
+                </button>
+              )}
+            </div>
+
+            <div className="sdp-rating-summary">
+              <div className="sdp-rating-score">
+                <div className="sdp-rating-big">{averageRating}</div>
+                <div className="sdp-stars" aria-hidden="true">
+                  {renderStars(Number(averageRating))}
+                </div>
+                <p>
+                  Based on {review.length} review{review.length === 1 ? "" : "s"}
+                </p>
+              </div>
+
+              <div className="sdp-rating-bars">
+                {[5, 4, 3, 2, 1].map((number) => {
+                  const count = ratingCounts[number] || 0;
+                  const percent =
+                    review.length > 0 ? Math.round((count / review.length) * 100) : 0;
+                  return (
+                    <div className="sdp-rating-bar-row" key={number}>
+                      <span>{number}</span>
+                      <BsStarFill
+                        className="sdp-icon sdp-star"
+                        aria-hidden="true"
+                      />
+                      <span className="sdp-bar" aria-hidden="true">
+                        <span
+                          className="sdp-bar-fill"
+                          style={{ width: `${percent}%` }}
+                        />
+                      </span>
+                      <span className="sdp-bar-pct">{percent}%</span>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="sdp-review-list">
+              {review.map((item, index) => {
+                const numericRating = Number(item.rating);
+                const safeRating = Number.isFinite(numericRating)
+                  ? Math.max(0, Math.min(5, numericRating))
+                  : 0;
+                return (
+                  <article
+                    className="sdp-review-card"
+                    key={item._id || `${item.userEmail || "review"}-${index}`}
+                  >
+                    <div className="sdp-review-top">
+                      <ReviewAvatar src={item.userPhoto} name={item.userName} />
+                      <div className="sdp-review-meta">
+                        <h3 className="sdp-review-name">
+                          {item.userName || "ScholarPoint student"}
+                        </h3>
+                        <p className="sdp-review-date">
+                          {formatDate(
+                            item.date,
+                            { month: "long", day: "numeric", year: "numeric" },
+                            "Recently"
+                          )}
+                        </p>
+                      </div>
+                      <span
+                        className="sdp-review-score"
+                        aria-label={`Rated ${safeRating.toFixed(1)} out of 5`}
+                      >
+                        <BsStarFill className="sdp-icon" aria-hidden="true" />
+                        {safeRating.toFixed(1)}
+                      </span>
+                    </div>
+                    <p className="sdp-review-body">
+                      {item.comment || "No comment provided."}
+                    </p>
+                  </article>
+                );
+              })}
+
+              {review.length === 0 && (
+                <div className="sdp-empty-reviews">
+                  <div className="sdp-empty-icon">
+                    <FiMessageCircle className="sdp-icon" aria-hidden="true" />
+                  </div>
+                  <h3>No reviews yet</h3>
+                  <p>Be the first to share your experience!</p>
+                </div>
+              )}
+            </div>
+
+            {canApplyAndReview && isReviewFormOpen && (
+              <div className="sdp-review-form-wrap" id="reviewFormWrap" ref={reviewFormRef}>
+                <form className="sdp-review-form" onSubmit={handleAddRating}>
+                  <div className="sdp-form-head">
+                    <h3>Share your experience</h3>
+                    <p>Help other students understand the application process.</p>
                   </div>
 
-                  <div className="absolute top-4 right-4 z-10">
-                    <div className="flex items-center gap-1 bg-green-500 text-white px-2 py-1 rounded-full shadow-lg">
-                      <FiCheckCircle className="w-3 h-3" />
-                      <span className="text-xs font-medium">Verified</span>
+                  <fieldset className="sdp-star-field">
+                    <legend>Your rating</legend>
+                    <div className="sdp-star-input-row">
+                      <div className="sdp-star-input">
+                        {STAR_VALUES.map((value) => {
+                          const highlightedValue = reviewHover || reviewRating;
+                          return (
+                            <label
+                              key={value}
+                              className={`sdp-star-input-label${
+                                value <= highlightedValue ? " is-on" : ""
+                              }`}
+                              onMouseEnter={() => setReviewHover(value)}
+                              onMouseLeave={() => setReviewHover(0)}
+                            >
+                              <input
+                                type="radio"
+                                name="rating"
+                                value={value}
+                                checked={reviewRating === value}
+                                onChange={() => setReviewRating(value)}
+                              />
+                              <BsStarFill
+                                className="sdp-icon sdp-star-input-icon"
+                                aria-hidden="true"
+                              />
+                              <span className="sdp-sr-only">
+                                {value} star{value > 1 ? "s" : ""}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                      <span className="sdp-star-caption">
+                        {RATING_CAPTIONS[reviewHover || reviewRating]}
+                      </span>
                     </div>
+                  </fieldset>
+
+                  <div className="sdp-form-field">
+                    <label htmlFor="reviewComment">Your experience</label>
+                    <textarea
+                      id="reviewComment"
+                      name="comment"
+                      rows="4"
+                      placeholder="Tell us about the scholarship application process..."
+                      required
+                      minLength={10}
+                      value={reviewComment}
+                      onChange={(event) => setReviewComment(event.target.value)}
+                      ref={reviewCommentRef}
+                    />
                   </div>
+
+                  <div className="sdp-form-actions">
+                    <button
+                      type="submit"
+                      className="sdp-btn sdp-btn-primary"
+                      disabled={isSubmittingReview}
+                    >
+                      <FiSend className="sdp-icon" aria-hidden="true" />
+                      {isSubmittingReview ? "Submitting..." : "Submit review"}
+                    </button>
+                    <p className="sdp-form-hint">
+                      Posting as {user?.displayName || user?.email || "Student"}. Your review
+                      will appear on this page.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <aside className="sdp-apply-rail" aria-label="Application summary">
+          <div className="sdp-apply-card">
+            <div className="sdp-apply-body">
+              <div className="sdp-apply-fees">
+                <div className="sdp-apply-head">
+                  <span className="sdp-eyebrow">Application summary</span>
+                  <span className="sdp-verified-chip">
+                    <BsShieldCheck className="sdp-icon" aria-hidden="true" />
+                    Verified
+                  </span>
+                </div>
+
+                <div className="sdp-fee-row">
+                  <span>Application fee</span>
+                  <strong>{formatCurrency(scholarship.applicationFees ?? 0)}</strong>
+                </div>
+                <div className="sdp-fee-row">
+                  <span>Service charge</span>
+                  <strong>{formatCurrency(scholarship.serviceCharge ?? 0)}</strong>
+                </div>
+                <div className="sdp-fee-divider"></div>
+                <div className="sdp-fee-total">
+                  <span>Total payable</span>
+                  <span className="sdp-amount">{formatCurrency(totalPayable)}</span>
                 </div>
               </div>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-5 sm:space-y-6"
-            >
-              <div>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-5 gap-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="px-3 py-1 bg-linear-to-r from-primary/10 to-blue-50 text-primary text-sm font-semibold rounded-full border border-primary/20">
-                        {scholarship.scholarshipCategory}
-                      </span>
-                      <div className="flex items-center gap-1 text-sm text-green-600">
-                        <BsLightning className="w-3 h-3" />
-                        <span className="font-medium">Fast Track</span>
-                      </div>
-                    </div>
-
-                    <h1 className="text-2xl xs:text-3xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 leading-tight bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text">
-                      {scholarship.scholarshipName}
-                    </h1>
-
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-gray-600 mb-3">
-                      <div className="flex items-center gap-2">
-                        <div className="p-1 bg-primary/10 rounded-full">
-                          <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
-                        </div>
-                        <span className="font-semibold text-sm sm:text-base">
-                          {scholarship.universityName}
-                        </span>
-                      </div>
-                      <span className="hidden sm:inline text-gray-400">•</span>
-                      <span className="text-sm sm:text-base font-medium ml-6 sm:ml-0">
-                        {scholarship.universityCity}, {scholarship.universityCountry}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col xs:flex-row xs:items-center gap-3 xs:gap-6">
-                      <div className="flex items-center gap-2">
-                        <div className="flex items-center">
-                          {renderStars(averageRating, "text-base")}
-                        </div>
-                        <span className="text-sm font-semibold text-gray-700">
-                          {averageRating} ({review.length} reviews)
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-1 text-sm text-green-600">
-                          <BsShieldCheck className="w-4 h-4" />
-                          <span className="font-medium">Verified</span>
-                        </div>
-                        <div className="flex items-center gap-1 text-sm text-blue-600">
-                          <FiTrendingUp className="w-4 h-4" />
-                          <span className="font-medium">Trending</span>
-                        </div>
-                      </div>
-                    </div>
+              <div className="sdp-apply-action">
+                <div className={`sdp-deadline-box is-${deadlineInfo.tone}`}>
+                  <span className="sdp-deadline-icon">
+                    <FiCalendar className="sdp-icon" aria-hidden="true" />
+                  </span>
+                  <div className="sdp-deadline-copy">
+                    <p className="sdp-deadline-label">Application deadline</p>
+                    <p className="sdp-deadline-value">{deadlineInfo.value}</p>
+                    <span className="sdp-deadline-chip">
+                      <FiClock className="sdp-icon" aria-hidden="true" />
+                      {deadlineInfo.label}
+                    </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
-                  <div className="bg-linear-to-br from-primary/10 via-primary/5 to-green-50 rounded-2xl p-4 border border-primary/20 hover:shadow-lg transition-all duration-300">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/20 rounded-xl">
-                        <FiDollarSign className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-600 font-medium">Application Fee</p>
-                        <p className="text-lg sm:text-xl font-bold text-primary">
-                          {scholarship.applicationFees > 0 ? `$${scholarship.applicationFees}` : 'FREE'}
-                        </p>
-                      </div>
-                    </div>
+                {isViewOnlyMode ? (
+                  <div className="sdp-admin-view">
+                    <FiEye className="sdp-icon" aria-hidden="true" />
+                    <p>
+                      <strong>Read-only view.</strong> Applications and reviews are
+                      disabled while you are in the {role.toLowerCase()} dashboard.
+                    </p>
                   </div>
-
-                  <div className="bg-linear-to-br from-blue-50 via-blue-25 to-indigo-50 rounded-2xl p-4 border border-blue-200 hover:shadow-lg transition-all duration-300">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-blue-100 rounded-xl">
-                        <FiCalendar className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-600 font-medium">Deadline</p>
-                        <p className="text-sm sm:text-base font-bold text-blue-600">
-                          {new Date(scholarship.applicationDeadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-linear-to-br from-purple-50 via-purple-25 to-pink-50 rounded-2xl p-4 border border-purple-200 hover:shadow-lg transition-all duration-300">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-purple-100 rounded-xl">
-                        <FiUsers className="w-5 h-5 text-purple-600" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-600 font-medium">Applicants</p>
-                        <p className="text-sm sm:text-base font-bold text-purple-600">
-                          {mockStats.totalApplicants}+
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-linear-to-br from-orange-50 via-orange-25 to-yellow-50 rounded-2xl p-4 border border-orange-200 hover:shadow-lg transition-all duration-300">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-orange-100 rounded-xl">
-                        <FiTarget className="w-5 h-5 text-orange-600" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-600 font-medium">Success Rate</p>
-                        <p className="text-sm sm:text-base font-bold text-orange-600">
-                          {mockStats.acceptanceRate}%
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {canApplyAndReview ? (
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <Link
-                      to={`/checkout/${id}`}
-                      className="group bg-linear-to-r from-primary via-green-600 to-emerald-600 hover:from-primary/90 hover:via-green-700 hover:to-emerald-700 text-white font-bold py-2 sm:py-3 px-4 sm:px-5 rounded-2xl transition-all duration-500 flex items-center justify-center gap-3 shadow-2xl hover:shadow-3xl text-base sm:text-lg relative overflow-hidden"
-                    >
-                      <FiZap className="w-5 h-5 sm:w-6 sm:h-6" />
-                      <span>Apply Now - Fast Track</span>
-                      <FiExternalLink className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                ) : !user ? (
+                  <>
+                    <Link className="sdp-btn sdp-btn-primary" to="/login">
+                      <FiUser className="sdp-icon" aria-hidden="true" />
+                      Log in to apply
+                      <FiArrowRight
+                        className="sdp-icon sdp-btn-arrow"
+                        aria-hidden="true"
+                      />
                     </Link>
-                  </motion.div>
-                ) : isViewOnlyMode ? (
-                  <div className="w-full bg-linear-to-r from-gray-100 to-gray-200 text-gray-600 font-semibold py-4 sm:py-5 px-6 sm:px-8 rounded-2xl flex items-center justify-center gap-3 border-2 border-dashed border-gray-300 text-base sm:text-lg">
-                    <FiEye className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <span>Administrative View Mode</span>
-                  </div>
+                    <p className="sdp-apply-helper">
+                      New to ScholarPoint? <Link to="/register">Create an account</Link>
+                    </p>
+                  </>
                 ) : (
-                  <Link
-                    to="/login"
-                    className="w-full bg-linear-to-r from-gray-100 to-gray-200 text-gray-700 font-bold py-4 sm:py-5 px-6 sm:px-8 rounded-2xl flex items-center justify-center gap-3 text-base sm:text-lg hover:bg-gray-200 transition-colors shadow-sm hover:shadow-md border border-gray-300"
-                  >
-                    <FiUser className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <span>Login to Apply</span>
-                  </Link>
+                  <>
+                    <Link className="sdp-btn sdp-btn-primary" to={`/checkout/${id}`}>
+                      <FiZap className="sdp-icon" aria-hidden="true" />
+                      Apply now
+                      <FiArrowRight
+                        className="sdp-icon sdp-btn-arrow"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    <p className="sdp-apply-helper">
+                      You&apos;ll confirm your details on the next step.
+                    </p>
+                  </>
                 )}
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-      <div className="site-container py-6 sm:py-8 lg:py-10">
-        <div className="w-full space-y-5 sm:space-y-6">
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden backdrop-blur-sm"
-          >
-            <div className="flex border-b border-gray-100 overflow-x-auto">
-              <button
-                onClick={() => setActiveTab('overview')}
-                className={`flex items-center gap-2 px-6 py-4 font-semibold transition-all duration-300 whitespace-nowrap ${activeTab === 'overview'
-                  ? 'text-primary border-b-2 border-primary bg-primary/5'
-                  : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
-                  }`}
-              >
-                <FiBook className="w-4 h-4" />
-                overview
-              </button>
-              <button
-                onClick={() => setActiveTab('reviews')}
-                className={`flex items-center gap-2 px-6 py-4 font-semibold transition-all duration-300 whitespace-nowrap ${activeTab === 'reviews'
-                  ? 'text-primary border-b-2 border-primary bg-primary/5'
-                  : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
-                  }`}
-              >
-                <FiStar className="w-4 h-4" />
-                Reviews ({review.length})
-              </button>
             </div>
 
-            <div className="p-5 sm:p-6">
-              {activeTab === 'overview' && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <BsGem className="w-5 h-5 text-primary" />
-                      Scholarship Description
-                    </h3>
-                    <p className="text-gray-700 font-medium leading-relaxed text-base sm:text-lg">
-                      {scholarship.scholarshipDescription}
-                    </p>
-                  </div>
-
-                  <div className="bg-linear-to-br from-indigo-50 to-blue-50/50 rounded-2xl p-5 sm:p-6 border border-indigo-100">
-                    <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <BsAward className="w-5 h-5 text-indigo-600" />
-                      Stipend & Coverage
-                    </h3>
-                    <p className="text-gray-700 font-medium leading-relaxed">
-                      {scholarship.stipendCoverage}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <BsLightning className="w-5 h-5 text-amber-500" />
-                      Key Information
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {[
-                        { label: 'Degree', value: scholarship.degree, icon: BsTrophy, color: 'text-purple-600', bg: 'bg-purple-50' },
-                        { label: 'Subject', value: scholarship.subjectCategory, icon: FiBook, color: 'text-blue-600', bg: 'bg-blue-50' },
-                        { label: 'Tuition Fees', value: `$${scholarship.tuitionFees}`, icon: FiDollarSign, color: 'text-green-600', bg: 'bg-green-50' },
-                        { label: 'Service Charge', value: `$${scholarship.serviceCharge}`, icon: FiZap, color: 'text-amber-600', bg: 'bg-amber-50' },
-                      ].map((item, index) => (
-                        <div key={index} className={`flex items-center gap-4 p-4 rounded-xl border border-gray-100 transition-all duration-300 hover:shadow-md ${item.bg}`}>
-                          <div className={`p-3 rounded-xl bg-white shadow-sm ${item.color}`}>
-                            <item.icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider">{item.label}</p>
-                            <p className="font-bold text-gray-900">{item.value}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {activeTab === 'reviews' && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <div className="flex flex-col  sm:flex-row items-center gap-6 bg-gray-50 p-5 sm:p-6 rounded-2xl">
-                    <div className="text-center">
-                      <div className="text-5xl font-bold text-gray-900 mb-2">{averageRating}</div>
-                      <div className="flex justify-center mb-2">
-                        {renderStars(Number(averageRating), "text-xl")}
-                      </div>
-                      <p className="text-sm text-gray-500">Based on {review.length} reviews</p>
-                    </div>
-
-                    <div className="flex-1 w-full space-y-2">
-                      {[5, 4, 3, 2, 1].map(num => {
-                        const count = review.filter(r => Math.floor(Number(r.rating)) === num).length;
-                        const percent = review.length > 0 ? (count / review.length) * 100 : 0;
-                        return (
-                          <div key={num} className="flex items-center gap-3">
-                            <span className="text-sm font-semibold text-gray-600 w-3">{num}</span>
-                            <FiStar className="text-yellow-400 w-3 h-3" />
-                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                              <div
-                                className="h-full bg-yellow-400 rounded-full"
-                                style={{ width: `${percent}%` }}
-                              />
-                            </div>
-                            <span className="text-xs text-gray-500 w-8">{Math.round(percent)}%</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="space-y-5">
-                    {displayedReviews.map((r, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-100 shadow-sm"
-                      >
-                        <div className="flex items-start gap-4">
-                          <img
-                            src={r.userPhoto}
-                            alt={r.userName}
-                            className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md"
-                          />
-                          <div className="flex-1">
-                            <div className="flex justify-between items-start mb-2">
-                              <div>
-                                <h4 className="font-bold text-gray-900">{r.userName}</h4>
-                                <div className="flex items-center gap-2 text-xs text-gray-500">
-                                  <span className="font-medium">{new Date(r.date).toLocaleDateString()}</span>
-                                  {r.rating >= 4 && (
-                                    <span className="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
-                                      <BsShieldCheck className="w-3 h-3" /> Verified
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="flex text-yellow-500 bg-yellow-50 px-2 py-1 rounded-lg">
-                                {renderStars(Number(r.rating))}
-                                <span className="ml-1 text-sm font-bold text-gray-900">{r.rating}</span>
-                              </div>
-                            </div>
-                            <p className="text-gray-600 font-medium leading-relaxed text-sm">
-                              {r.comment.slice(0, 70)} ....
-                            </p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
-
-                    {review.length === 0 && (
-                      <div className="text-center py-12">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <FiMessageCircle className="w-8 h-8 text-gray-400" />
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900">No Reviews Yet</h3>
-                        <p className="text-gray-500 font-medium">Be the first to share your experience!</p>
-                      </div>
-                    )}
-
-                    {review.length > 4 && !showAllReviews && (
-                      <button
-                        onClick={() => setShowAllReviews(true)}
-                        className="w-full py-3 text-primary font-semibold border border-primary/20 rounded-xl hover:bg-primary/5 transition-colors"
-                      >
-                        Show All Reviews
-                      </button>
-                    )}
-                  </div>
-
-                  {canApplyAndReview && (
-                    <div className="bg-gray-50 w-full max-w-2xl mx-auto p-5 sm:p-6 rounded-3xl border border-gray-200">
-                      <h3 className="text-xl font-bold text-gray-900 mb-5 flex items-center gap-3">
-                        <div className="p-2 bg-primary text-white rounded-lg shadow-lg">
-                          <FiStar className="w-5 h-5" />
-                        </div>
-                        Write a Review
-                      </h3>
-                      <form onSubmit={handleAddRating} className="space-y-5">
-                        <div>
-                          <label className="block text-sm font-bold text-gray-700 mb-2">Rating</label>
-                          <div className="relative">
-                            <select
-                              name="rating"
-                              className="w-full p-4 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none font-medium"
-                              required
-                            >
-                              <option value="5">⭐⭐⭐⭐⭐ Excellent (5)</option>
-                              <option value="4">⭐⭐⭐⭐ Good (4)</option>
-                              <option value="3">⭐⭐⭐ Average (3)</option>
-                              <option value="2">⭐⭐ Poor (2)</option>
-                              <option value="1">⭐ Terrible (1)</option>
-                            </select>
-                            <FiChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 rotate-90" />
-                          </div>
-                        </div>
-                        <div>
-                          <label className="block text-sm font-bold text-gray-700 mb-2">Your Experience</label>
-                          <textarea
-                            name="comment"
-                            className="w-full p-4 rounded-xl border border-gray-200 bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none min-h-[120px]"
-                            placeholder="Tell us about the scholarship application process..."
-                            required
-                          ></textarea>
-                        </div>
-                        <button className="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/30 hover:bg-green-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                          Submit Review
-                        </button>
-                      </form>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="w-full border-t border-gray-200 mt-8 pt-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 sm:mb-6 flex items-center gap-3">
-            <BsFire className="w-7 h-7 sm:w-8 sm:h-8 text-orange-500" />
-            Related Scholarships
-          </h2>
-          {
-            relatedScholarships.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-                {relatedScholarships.map((item, index) => (
-                  <motion.div
-                    key={item._id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <TopScholarshipCard scholarship={item} />
-                  </motion.div>
-                ))}
+            <div className="sdp-apply-trust">
+              <div className="sdp-trust-item">
+                <FiCheckCircle className="sdp-icon" aria-hidden="true" />
+                <span>Verified scholarship listing</span>
               </div>
-            ) : (
-              <p className="text-gray-500 italic">No related scholarships found at this time.</p>
-            )
-          }
-        </div>
+              <div className="sdp-trust-item">
+                <FiLock className="sdp-icon" aria-hidden="true" />
+                <span>Secure application checkout</span>
+              </div>
+              <div className="sdp-trust-item">
+                <FiMessageCircle className="sdp-icon" aria-hidden="true" />
+                <span>
+                  Questions? <Link to="/feedback">Visit Help &amp; Feedback</Link>
+                </span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
+
+      <section className="sdp-related-section" aria-labelledby="relatedTitle">
+        <div className="site-container">
+          <div className="sdp-related-head">
+            <div className="sdp-related-title-wrap">
+              <span className="sdp-related-icon">
+                <FiLayers className="sdp-icon" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="sdp-kicker">Explore more</p>
+                <h2 id="relatedTitle" className="sdp-related-heading">
+                  Similar scholarships
+                </h2>
+                <p className="sdp-related-sub">{relatedSubtitle}</p>
+              </div>
+            </div>
+            <Link className="sdp-view-all" to="/all-scholarship">
+              View all scholarships
+              <FiArrowRight className="sdp-icon" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {relatedScholarships.length > 0 ? (
+            <div className="sdp-related-grid">
+              {relatedScholarships.map((item) => (
+                <div className="sdp-related-card" key={item._id}>
+                  <TopScholarshipCard scholarship={item} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="sdp-related-empty">
+              No related scholarships found at this time.
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
 };
