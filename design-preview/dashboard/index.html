@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Phase 1 dashboard redesign previews for ScholarPoint Admin, Moderator, and Student roles." />
+    <title>Dashboard Redesign · Phase 1 Preview | ScholarPoint</title>
+    <link rel="icon" type="image/svg+xml" href="assets/scholarpoint-logo.svg" />
+    <style>
+      @font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/poppins-400.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/poppins-500.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/poppins-600.woff2") format("woff2"); }
+      @font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/poppins-700.woff2") format("woff2"); }
+      :root {
+        --navy-950: #071a2e; --navy: #0a2540; --emerald: #23cc88; --emerald-600: #16a34a;
+        --canvas: #f4f8f7; --surface: #ffffff; --ink: #0f172a; --text: #475569; --muted: #64748b;
+        --border: #e3ece9; --blue: #2563eb; --amber: #f5b301;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--canvas); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      .top { background: var(--navy-950); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .top-inner { max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; letter-spacing: -0.035em; }
+      .brand img { width: 32px; height: 32px; }
+      .brand span { color: var(--emerald); }
+      .top-meta { display: flex; align-items: center; gap: 10px; font-size: 11px; color: #9fb3c8; flex-wrap: wrap; justify-content: flex-end; }
+      .phase { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid rgba(35,204,136,0.35); border-radius: 999px; background: rgba(35,204,136,0.12); color: #8ef0ca; font-weight: 600; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 46px 24px 64px; }
+      .eyebrow { color: #0f8a5f; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+      h1 { margin: 8px 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -0.045em; }
+      .lead { margin: 0; max-width: 720px; color: var(--text); font-size: 14px; line-height: 1.75; }
+      .note-bar { display: flex; align-items: flex-start; gap: 9px; margin-top: 20px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 12px; max-width: 860px; }
+      .note-bar svg { width: 16px; height: 16px; color: var(--emerald-600); flex: none; margin-top: 2px; }
+      .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+      .role-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 1px 2px rgba(10,37,64,0.03), 0 22px 40px -36px rgba(10,37,64,0.35); transition: transform 0.16s ease, box-shadow 0.16s ease; }
+      .role-card:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -30px rgba(10,37,64,0.4); }
+      .mock { height: 186px; padding: 14px; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; overflow: hidden; border-bottom: 1px solid var(--border); }
+      .mock-admin { background: #071a2e; }
+      .mock-side { display: flex; flex-direction: column; gap: 7px; }
+      .mock-dot { width: 28px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.25); }
+      .mock-line { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+      .mock-line.active { background: rgba(35,204,136,0.45); }
+      .mock-body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+      .mock-topbar { height: 16px; border-radius: 6px; background: rgba(255,255,255,0.08); }
+      .mock-title { width: 58%; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.5); }
+      .mock-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .mock-stat { height: 38px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.06); }
+      .mock-panel { flex: 1; border-radius: 8px; background: rgba(255,255,255,0.07); position: relative; overflow: hidden; }
+      .mock-panel::before { content: ""; position: absolute; left: 12px; top: 12px; width: 46px; height: 46px; border-radius: 50%; background: conic-gradient(#16a34a 0 52%, #60a5fa 52% 93%, #f5b301 93% 96%, #475569 96% 100%); }
+      .mock-panel::after { content: ""; position: absolute; left: 78px; right: 12px; top: 14px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.16); box-shadow: 0 15px 0 rgba(255,255,255,0.1), 0 30px 0 rgba(255,255,255,0.07); }
+      .mock-mod { background: #f7fafc; }
+      .mock-mod .mock-side { padding: 4px; border-radius: 9px; background: #fff; border: 1px solid #e3ece9; }
+      .mock-mod .mock-dot { background: #dbe7f3; }
+      .mock-mod .mock-line { background: #e8eef3; }
+      .mock-mod .mock-line.active { background: #dbeafe; }
+      .mock-mod .mock-topbar { background: #fff; border: 1px solid #e3ece9; }
+      .mock-mod .mock-title { background: #cbd5e1; }
+      .mock-mod .mock-stat { background: #fff; border-color: #e3ece9; }
+      .mock-mod .mock-stat::before { content: ""; display: block; width: 16px; height: 16px; margin: 10px; border-radius: 5px; background: #dbeafe; }
+      .mock-mod .mock-panel { background: #fff; border: 1px solid #e3ece9; }
+      .mock-mod .mock-panel::before { display: none; }
+      .mock-mod .mock-panel::after { left: 12px; right: 12px; top: 18px; height: 9px; background: linear-gradient(90deg, #f5b301 0 20%, #2563eb 20% 30%, #16a34a 30% 87.5%, #dc2626 87.5% 100%); box-shadow: 0 22px 0 rgba(148,163,184,0.18), 0 38px 0 rgba(148,163,184,0.12); }
+      .mock-student { background: #f1faf6; }
+      .mock-student .mock-side { padding: 4px; border-radius: 9px; background: #fff; border: 1px solid #dceee6; }
+      .mock-student .mock-dot { background: #cfe9dd; }
+      .mock-student .mock-line { background: #dceee6; }
+      .mock-student .mock-line.active { background: #0a2540; }
+      .mock-student .mock-topbar { background: #fff; border: 1px solid #dceee6; }
+      .mock-student .mock-title { background: #b6d6c8; }
+      .mock-student .mock-stats { grid-template-columns: repeat(2, 1fr); }
+      .mock-student .mock-stat { background: #fff; border-color: #dceee6; }
+      .mock-student .mock-panel { background: #fff; border: 1px solid #dceee6; padding: 10px; }
+      .mock-student .mock-panel::before { position: static; display: block; width: 100%; height: 18px; border-radius: 6px; background: #fff1cf; }
+      .mock-student .mock-panel::after { left: 9px; right: 9px; top: 42px; height: 7px; background: #dceee6; box-shadow: 0 16px 0 #e8f3ee, 0 32px 0 #e8f3ee; }
+      .role-content { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 17px; }
+      .role-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+      .role-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      .role-admin-card { --accent: #16a34a; --btn-bg: #0a2540; --btn-fg: #fff; --pill-bg: #ecfdf5; --pill-fg: #166534; }
+      .role-moderator-card { --accent: #2563eb; --btn-bg: #2563eb; --btn-fg: #fff; --pill-bg: #eff6ff; --pill-fg: #1d4ed8; }
+      .role-student-card { --accent: #16a34a; --btn-bg: #23cc88; --btn-fg: #062419; --pill-bg: #ecfdf5; --pill-fg: #166534; }
+      .role-kicker { color: var(--accent); }
+      .role-content h2 { margin: 7px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; }
+      .role-content p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .role-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 15px; }
+      .role-tag { padding: 3px 8px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-fg); font-size: 9.5px; font-weight: 600; }
+      .role-links { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+      .role-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed #edf3f1; color: var(--text); font-size: 11px; }
+      .role-links a:last-child { border-bottom: 0; }
+      .role-links a:hover { color: var(--accent); }
+      .role-links a span { color: var(--muted); font-size: 10px; }
+      .open-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; background: var(--btn-bg); color: var(--btn-fg); font-size: 12px; font-weight: 600; transition: opacity 0.15s ease; }
+      .open-btn:hover { opacity: 0.9; }
+      .open-btn svg { width: 14px; height: 14px; }
+      .section { margin-top: 38px; }
+      .section-head { margin-bottom: 14px; }
+      .section-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+      .section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+      .system-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .system-card { padding: 16px 17px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+      .system-card h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; }
+      .system-card p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .swatch { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px 3px 4px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 9.5px; }
+      .swatch i { width: 13px; height: 13px; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,0.08); }
+      .check-list { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+      .check-item { display: flex; align-items: flex-start; gap: 7px; color: var(--text); font-size: 11.5px; line-height: 1.55; }
+      .check-item svg { width: 13px; height: 13px; flex: none; margin-top: 2px; color: var(--emerald-600); }
+      footer { max-width: 1160px; margin: 0 auto; padding: 0 24px 36px; color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+      footer a { color: #0f8a5f; font-weight: 500; }
+      @media (max-width: 940px) {
+        .roles { grid-template-columns: 1fr; }
+        .role-card { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+        .mock { height: auto; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--border); }
+        .system-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 32px 16px 48px; }
+        .top-inner { padding: 14px 16px; }
+        .top-meta > span:not(.phase) { display: none; }
+        .role-card { display: flex; }
+        .mock { height: 174px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
+        footer { padding: 0 16px 28px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.001ms !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#">
+          <img src="assets/scholarpoint-logo.svg" alt="" />
+          <strong>Scholar<span>Point</span></strong>
+        </a>
+        <div class="top-meta">
+          <span class="phase">Phase 1 · Design preview</span>
+          <span>Internal review · sample data only</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="eyebrow">Role-based dashboard redesign</span>
+      <h1>One design system.<br />Three focused workspaces.</h1>
+      <p class="lead">Separate, interactive previews for every real ScholarPoint role — Admin, Moderator, and Student. Each role keeps its existing navigation, permissions, actions, and API-backed data, presented in a calmer and more usable interface.</p>
+      <div class="note-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+        <span><strong style="color:var(--ink);font-weight:500">Phase 1 only.</strong> No production dashboard files have been changed. Each preview is self-contained under <code style="font-size:11px">design-preview/dashboard/</code>; sample records mirror the existing API schemas. Resize the browser or use device toolbar to review desktop, tablet, and mobile layouts.</span>
+      </div>
+
+      <section class="roles" aria-label="Role previews">
+        <article class="role-card role-admin-card">
+          <div class="mock mock-admin" aria-hidden="true">
+            <div class="mock-side"><div class="mock-dot"></div><div class="mock-line active"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div></div>
+            <div class="mock-body"><div class="mock-topbar"></div><div class="mock-title"></div><div class="mock-stats"><div class="mock-stat"></div><div class="mock-stat"></div><div class="mock-stat"></div></div><div class="mock-panel"></div></div>
+          </div>
+          <div class="role-content">
+            <span class="role-kicker">Administrator</span>
+            <h2>Operations console</h2>
+            <p>A dense, navy-framed workspace for catalog health, account roles, and platform-wide overview. Built for quick scanning and confident administration.</p>
+            <div class="role-tags"><span class="role-tag">Navy sidebar</span><span class="role-tag">Portfolio analytics</span><span class="role-tag">User &amp; catalog tools</span></div>
+            <nav class="role-links" aria-label="Admin preview pages">
+              <a href="admin.html#overview">Overview <span>Portfolio, roles, deadlines</span></a>
+              <a href="admin.html#add-scholarship">Add Scholarship <span>3-section listing form</span></a>
+              <a href="admin.html#manage-scholarships">Manage Scholarships <span>Search, filter, edit, delete</span></a>
+              <a href="admin.html#manage-users">Manage Users <span>Promote roles, remove accounts</span></a>
+              <a href="admin.html#profile">Profile <span>Account &amp; admin access</span></a>
+            </nav>
+            <a class="open-btn" href="admin.html">Open Admin preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </article>
+
+        <article class="role-card role-moderator-card">
+          <div class="mock mock-mod" aria-hidden="true">
+            <div class="mock-side"><div class="mock-dot"></div><div class="mock-line active"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div></div>
+            <div class="mock-body"><div class="mock-topbar"></div><div class="mock-title"></div><div class="mock-stats"><div class="mock-stat"></div><div class="mock-stat"></div><div class="mock-stat"></div></div><div class="mock-panel"></div></div>
+          </div>
+          <div class="role-content">
+            <span class="role-kicker">Moderator</span>
+            <h2>Review desk</h2>
+            <p>A light, blue-accented moderation workspace centered on the application queue, status pipeline, and community review health.</p>
+            <div class="role-tags"><span class="role-tag">Light sidebar</span><span class="role-tag">Queue-first overview</span><span class="role-tag">Status &amp; feedback</span></div>
+            <nav class="role-links" aria-label="Moderator preview pages">
+              <a href="moderator.html#overview">Overview <span>Queue, pipeline, rating health</span></a>
+              <a href="moderator.html#manage-applications">Manage Applications <span>Review, status, feedback</span></a>
+              <a href="moderator.html#all-reviews">All Reviews <span>Search, filter, delete</span></a>
+              <a href="moderator.html#profile">Profile <span>Account &amp; moderator access</span></a>
+            </nav>
+            <a class="open-btn" href="moderator.html">Open Moderator preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </article>
+
+        <article class="role-card role-student-card">
+          <div class="mock mock-student" aria-hidden="true">
+            <div class="mock-side"><div class="mock-dot"></div><div class="mock-line active"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line"></div></div>
+            <div class="mock-body"><div class="mock-topbar"></div><div class="mock-title"></div><div class="mock-stats"><div class="mock-stat"></div><div class="mock-stat"></div><div class="mock-stat"></div><div class="mock-stat"></div></div><div class="mock-panel"></div></div>
+          </div>
+          <div class="role-content">
+            <span class="role-kicker">Student</span>
+            <h2>Personal scholar hub</h2>
+            <p>A calm mint-framed home for applications, fee payments, and reviews — with clear next actions instead of dashboard noise.</p>
+            <div class="role-tags"><span class="role-tag">Mint sidebar</span><span class="role-tag">Action callouts</span><span class="role-tag">Applications &amp; reviews</span></div>
+            <nav class="role-links" aria-label="Student preview pages">
+              <a href="student.html#overview">Overview <span>Applications, status, next actions</span></a>
+              <a href="student.html#my-applications">My Applications <span>Pay, edit, delete, review</span></a>
+              <a href="student.html#my-reviews">My Reviews <span>Edit &amp; delete feedback</span></a>
+              <a href="student.html#profile">Profile <span>Account &amp; student access</span></a>
+            </nav>
+            <a class="open-btn" href="student.html">Open Student preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="systemTitle">
+        <div class="section-head">
+          <h2 id="systemTitle">Shared design language</h2>
+          <p>Distinct role layouts, one consistent ScholarPoint product system.</p>
+        </div>
+        <div class="system-grid">
+          <div class="system-card">
+            <h3>Palette &amp; typography</h3>
+            <p>Poppins throughout, anchored to ScholarPoint's deep navy and emerald with pale mint canvas. Role accents stay purposeful: navy/emerald for Admin, blue for Moderator, mint/emerald for Student.</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#071a2e"></i>Navy</span>
+              <span class="swatch"><i style="background:#23cc88"></i>Emerald</span>
+              <span class="swatch"><i style="background:#2563eb"></i>Blue</span>
+              <span class="swatch"><i style="background:#f4f8f7"></i>Canvas</span>
+            </div>
+          </div>
+          <div class="system-card">
+            <h3>Responsive behavior</h3>
+            <p>Desktop uses a persistent role sidebar. Tablet and mobile move navigation into an accessible drawer, collapse grids, and turn data tables into labeled row cards so no horizontal scrolling is required.</p>
+          </div>
+          <div class="system-card">
+            <h3>Functionality preserved</h3>
+            <div class="check-list">
+              <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg><span>Role routes and access guards unchanged</span></div>
+              <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg><span>Every existing action and modal represented</span></div>
+              <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg><span>Sample data mirrors real API fields</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>ScholarPoint · Dashboard redesign · Phase 1 preview (not production)</span>
+      <a href="../index.html">Scholarship Details preview →</a>
+    </footer>
+  </body>
+</html>

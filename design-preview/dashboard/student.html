@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Phase 1 design preview for the ScholarPoint Student dashboard redesign." />
+    <title>Overview · Student Dashboard Preview | ScholarPoint</title>
+    <link rel="icon" type="image/svg+xml" href="assets/scholarpoint-logo.svg" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="role-student" data-role="Student">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2" /><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.3l-5.68 2.97 1.09-6.32-4.6-4.48 6.35-.92L12 2.8z" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.9 8.9 0 01-3.8-.9L3 21l1.9-4.8A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 9v5M12 17h.01" /></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></symbol>
+      <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" /></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6" /><path d="M8.2 13.1L7 22l5-3 5 3-1.2-8.9" /></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" /></symbol>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Student navigation">
+        <div class="sidebar-head">
+          <a class="brand" href="#" data-toast="Preview only — the public site link is wired in production.">
+            <img src="assets/scholarpoint-logo.svg" alt="" />
+            <span class="brand-word">Scholar<span class="brand-accent">Point</span></span>
+          </a>
+          <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+          <div class="workspace-chip"><span class="workspace-dot"></span> Student hub <span class="role-mini">Student</span></div>
+        </div>
+
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <div class="nav-group">
+            <span class="nav-label">Your space</span>
+            <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+              <svg class="icon"><use href="#i-home"></use></svg><span>Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-view="profile">
+              <svg class="icon"><use href="#i-user"></use></svg><span>My Profile</span>
+            </button>
+          </div>
+          <div class="nav-group">
+            <span class="nav-label">Applications</span>
+            <button type="button" class="nav-item" data-view="my-applications">
+              <svg class="icon"><use href="#i-clipboard"></use></svg><span>My Applications</span>
+              <span class="nav-badge" data-app-nav-badge aria-label="4 applications">4</span>
+            </button>
+            <button type="button" class="nav-item" data-view="my-reviews">
+              <svg class="icon"><use href="#i-star"></use></svg><span>My Reviews</span>
+              <span class="nav-badge" data-review-nav-badge aria-label="3 reviews">3</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar" aria-hidden="true">NI</span>
+            <div class="user-meta">
+              <strong>Nuruzzaman Islam</strong>
+              <span>nuru@zaman.com</span>
+            </div>
+            <button type="button" class="icon-btn" data-toast="Logout confirmation is preserved in production." aria-label="Log out">
+              <svg class="icon"><use href="#i-logout"></use></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+              <svg class="icon"><use href="#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span>Student hub</span>
+              <svg class="icon"><use href="#i-chevron-right"></use></svg>
+              <strong id="crumbCurrent">Overview</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="preview-mode-chip">Preview · sample data</span>
+            <a class="top-link" href="#" data-toast="Browse scholarships on the public directory in production.">
+              <svg class="icon"><use href="#i-book"></use></svg><span>Find scholarships</span>
+            </a>
+            <span class="top-divider" aria-hidden="true"></span>
+            <div class="top-user">
+              <span class="avatar avatar-sm" aria-hidden="true">NI</span>
+              <span class="top-user-name">Nuruzzaman</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ================= OVERVIEW ================= -->
+          <section class="view" data-view-panel="overview" aria-labelledby="studentOverviewTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Student hub</span>
+                <h1 id="studentOverviewTitle">Welcome back, Nuruzzaman</h1>
+                <p class="page-sub">Keep track of every application, settle outstanding fees, and share reviews once a decision arrives.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-goto="my-reviews">
+                  <svg class="icon"><use href="#i-star"></use></svg>My reviews
+                </button>
+                <button type="button" class="btn btn-primary" data-goto="my-applications">
+                  <svg class="icon"><use href="#i-clipboard"></use></svg>My applications
+                </button>
+              </div>
+            </div>
+
+            <div id="unpaidCallout">
+              <div class="callout">
+                <span class="callout-icon"><svg class="icon"><use href="#i-alert"></use></svg></span>
+                <div class="callout-main">
+                  <strong>1 application is waiting for its fee</strong>
+                  <span>Toronto International Grant needs a $70 payment before the review team can continue.</span>
+                </div>
+                <button type="button" class="btn btn-primary" data-pay-app="app-s2">
+                  <svg class="icon"><use href="#i-card"></use></svg>Pay $70
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Total applied</span><span class="stat-icon is-navy"><svg class="icon"><use href="#i-clipboard"></use></svg></span></div>
+                <div class="stat-value" data-stat="total">4</div>
+                <div class="stat-sub">Scholarship applications submitted</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Pending review</span><span class="stat-icon is-amber"><svg class="icon"><use href="#i-clock"></use></svg></span></div>
+                <div class="stat-value" data-stat="pending">2</div>
+                <div class="stat-sub" data-stat-sub="pending">One still needs a fee payment</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Approved</span><span class="stat-icon"><svg class="icon"><use href="#i-check-circle"></use></svg></span></div>
+                <div class="stat-value" data-stat="approved">1</div>
+                <div class="stat-sub">You can leave a review for approved items</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Fees settled</span><span class="stat-icon is-blue"><svg class="icon"><use href="#i-card"></use></svg></span></div>
+                <div class="stat-value" data-stat="paid">3</div>
+                <div class="stat-sub" data-stat-sub="paid">Payments confirmed for 3 of 4 applications</div>
+              </div>
+            </div>
+
+            <div class="grid-12">
+              <section class="card span-8" aria-labelledby="myAppsOverviewTitle">
+                <div class="card-header with-border">
+                  <div>
+                    <h2 class="card-title" id="myAppsOverviewTitle">My applications</h2>
+                    <p class="card-sub">Latest submissions and their current stage</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="my-applications">View all <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+                </div>
+                <div class="app-list" id="overviewAppList">
+                  <button type="button" class="app-row" data-open-app="app-s1">
+                    <span class="app-row-main"><span class="thumb"><img src="assets/imperial.jpg" alt="" onerror="this.remove()" />G</span><span class="cell-text"><span class="cell-title">Global Excellence Scholarship</span><span class="cell-sub">University of Oxford · Computer Science</span></span></span>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>Pending</span>
+                    <span class="app-row-fee">$95<span>Payment confirmed</span></span>
+                    <svg class="icon app-row-chevron"><use href="#i-chevron-right"></use></svg>
+                  </button>
+                  <button type="button" class="app-row" data-open-app="app-s2">
+                    <span class="app-row-main"><span class="thumb"><img src="assets/toronto.webp" alt="" onerror="this.remove()" />T</span><span class="cell-text"><span class="cell-title">Toronto International Grant</span><span class="cell-sub">University of Toronto · Environmental Science</span></span></span>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>Pending</span>
+                    <span class="app-row-fee">$70<span class="is-unpaid">Awaiting fee</span></span>
+                    <svg class="icon app-row-chevron"><use href="#i-chevron-right"></use></svg>
+                  </button>
+                  <button type="button" class="app-row" data-open-app="app-s4">
+                    <span class="app-row-main"><span class="thumb"><img src="assets/edinburgh.jpg" alt="" onerror="this.remove()" />U</span><span class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London · Biotechnology</span></span></span>
+                    <span class="pill pill-processing"><span class="pill-dot"></span>Processing</span>
+                    <span class="app-row-fee">$95<span>Payment confirmed</span></span>
+                    <svg class="icon app-row-chevron"><use href="#i-chevron-right"></use></svg>
+                  </button>
+                  <button type="button" class="app-row" data-open-app="app-s3">
+                    <span class="app-row-main"><span class="thumb"><img src="assets/berkeley.webp" alt="" onerror="this.remove()" />M</span><span class="cell-text"><span class="cell-title">MIT Future Engineers</span><span class="cell-sub">MIT · Mechanical Engineering</span></span></span>
+                    <span class="pill pill-approved"><span class="pill-dot"></span>Approved</span>
+                    <span class="app-row-fee">$100<span>Payment confirmed</span></span>
+                    <svg class="icon app-row-chevron"><use href="#i-chevron-right"></use></svg>
+                  </button>
+                </div>
+                <div class="card-footer">
+                  <span>4 applications in total</span>
+                  <button type="button" class="card-link" data-goto="my-applications">Manage applications</button>
+                </div>
+              </section>
+
+              <div class="stack span-4">
+                <section class="card student-status-card" aria-labelledby="studentStatusTitle">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title" id="studentStatusTitle">Application status</h2>
+                      <p class="card-sub">Where your 4 submissions stand</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="donut-layout donut-layout-student">
+                      <div class="donut donut-sm" style="--segments: #f5b301 0 50%, #2563eb 50% 75%, #16a34a 75% 100%" role="img" aria-label="2 pending, 1 processing, 1 approved.">
+                        <div class="donut-center"><strong>4</strong><span>Total</span></div>
+                      </div>
+                      <div class="legend-list">
+                        <div class="legend-row"><span class="legend-dot" style="--dot:#f5b301"></span><span class="legend-label">Pending</span><span class="legend-value">2</span><span class="legend-pct">50%</span></div>
+                        <div class="legend-row"><span class="legend-dot" style="--dot:#2563eb"></span><span class="legend-label">Processing</span><span class="legend-value">1</span><span class="legend-pct">25%</span></div>
+                        <div class="legend-row"><span class="legend-dot" style="--dot:#16a34a"></span><span class="legend-label">Approved</span><span class="legend-value">1</span><span class="legend-pct">25%</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">Statuses update as moderators review applications.</div>
+                </section>
+
+                <section class="card" aria-labelledby="studentRecentReviewsTitle">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title" id="studentRecentReviewsTitle">My latest reviews</h2>
+                      <p class="card-sub">Feedback you shared with other students</p>
+                    </div>
+                    <button type="button" class="card-link" data-goto="my-reviews">View all</button>
+                  </div>
+                  <div class="review-stack">
+                    <div class="review-stack-item">
+                      <div class="review-stack-top">
+                        <p class="review-stack-title">Asia Engineering Grant</p>
+                        <span class="stars stars-sm" aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                      </div>
+                      <p class="review-stack-uni">University of Tokyo · 23 Dec 2025</p>
+                      <p class="review-stack-comment">Fully funded and very well structured. The eligibility criteria and deadline were easy to find.</p>
+                    </div>
+                    <div class="review-stack-item">
+                      <div class="review-stack-top">
+                        <p class="review-stack-title">Global Excellence Scholarship</p>
+                        <span class="stars stars-sm" aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                      </div>
+                      <p class="review-stack-uni">University of Oxford · 23 Dec 2025</p>
+                      <p class="review-stack-comment">The selection focuses on academic excellence, leadership, and a clear vision for the future.</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <!-- ================= PROFILE ================= -->
+          <section class="view" data-view-panel="profile" aria-labelledby="studentProfileTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Account</span>
+                <h1 id="studentProfileTitle">My profile</h1>
+                <p class="page-sub">Your personal details and the access attached to your student account.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-primary" data-modal-target="editProfileModal">
+                  <svg class="icon"><use href="#i-edit"></use></svg>Edit profile
+                </button>
+              </div>
+            </div>
+            <div class="profile-grid">
+              <section class="card">
+                <div class="profile-hero">
+                  <span class="avatar avatar-lg" aria-hidden="true">NI</span>
+                  <div class="profile-identity">
+                    <h2 data-profile-name>Nuruzzaman Islam</h2>
+                    <span class="profile-email"><svg class="icon"><use href="#i-mail"></use></svg><span data-profile-email>nuru@zaman.com</span></span>
+                    <div class="profile-badges">
+                      <span class="pill pill-student"><svg class="icon" style="width:11px;height:11px"><use href="#i-cap"></use></svg>Student</span>
+                      <span class="pill pill-approved"><span class="pill-dot"></span>Verified account</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-list">
+                  <div class="detail-row"><span class="detail-key">Full name</span><span class="detail-val" data-profile-name>Nuruzzaman Islam</span></div>
+                  <div class="detail-row"><span class="detail-key">Email address</span><span class="detail-val" data-profile-email>nuru@zaman.com</span></div>
+                  <div class="detail-row"><span class="detail-key">Unique ID</span><span class="detail-val mono">sp_usr_9nR24wV6</span></div>
+                  <div class="detail-row"><span class="detail-key">Member since</span><span class="detail-val">September 2025</span></div>
+                  <div class="detail-row"><span class="detail-key">Last sign in</span><span class="detail-val">Today, 10:05</span></div>
+                </div>
+              </section>
+              <div class="profile-side-stack">
+                <section class="card">
+                  <div class="card-header">
+                    <div><h2 class="card-title">Account status</h2><p class="card-sub">Access and verification</p></div>
+                    <span class="status-dot-label" style="font-size:10.5px">Active</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Student role confirmed in the user directory.</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Only your own applications and reviews are visible here.</span></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="card">
+                  <div class="card-header">
+                    <div><h2 class="card-title">What you can do</h2><p class="card-sub">Student workspace access</p></div>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Track every scholarship application you submit</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Pay application fees through secure checkout</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Edit or remove an application while it is pending</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Review approved scholarships and manage your reviews</span></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MY APPLICATIONS ================= -->
+          <section class="view" data-view-panel="my-applications" aria-labelledby="myAppsTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Applications</span>
+                <h1 id="myAppsTitle">My applications</h1>
+                <p class="page-sub">Track each submission, complete outstanding payments, and act on pending or approved applications.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-toast="Refreshing reloads GET /applications/user/:email in production.">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Total applied</span><span class="stat-icon is-navy"><svg class="icon"><use href="#i-clipboard"></use></svg></span></div>
+                <div class="stat-value" data-stat="total">4</div>
+                <div class="stat-sub">Scholarship applications submitted</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Pending review</span><span class="stat-icon is-amber"><svg class="icon"><use href="#i-clock"></use></svg></span></div>
+                <div class="stat-value" data-stat="pending">2</div>
+                <div class="stat-sub">Waiting for moderator review</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Approved items</span><span class="stat-icon"><svg class="icon"><use href="#i-check-circle"></use></svg></span></div>
+                <div class="stat-value" data-stat="approved">1</div>
+                <div class="stat-sub">Ready for a scholarship review</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Fees settled</span><span class="stat-icon is-blue"><svg class="icon"><use href="#i-card"></use></svg></span></div>
+                <div class="stat-value" data-stat="paid">3</div>
+                <div class="stat-sub">Payments confirmed</div>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-field">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input class="input" type="search" id="studentAppSearch" placeholder="Search by program or university..." aria-label="Search my applications" />
+              </div>
+              <select class="select select-compact" id="studentAppStatus" aria-label="Filter my applications by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="completed">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+
+            <section class="card table-card">
+              <div class="table-scroll">
+                <table class="d-table" id="studentAppTable">
+                  <thead>
+                    <tr><th>Institution &amp; program</th><th>Subject</th><th>Financials</th><th>Status</th><th class="col-actions">Actions</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-student-app="app-s1" data-status="pending" data-search="university of oxford global excellence scholarship computer science">
+                      <td data-label="Institution & program" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/imperial.jpg" alt="" onerror="this.remove()" />G</span><div class="cell-text"><span class="cell-title">Global Excellence Scholarship</span><span class="cell-sub">University of Oxford · Applied 14 Jan 2026</span></div></div></td>
+                      <td data-label="Subject"><span data-app-subject>Computer Science</span></td>
+                      <td data-label="Financials"><span class="cell-title num">$95</span><span class="cell-sub" data-payment-label>Payment confirmed</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row">
+                        <button type="button" class="icon-btn row-action is-blue" data-open-app="app-s1" aria-label="View Global Excellence Scholarship application" title="View details"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-amber" data-edit-app="app-s1" aria-label="Edit Global Excellence Scholarship application" title="Edit application"><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-app="app-s1" aria-label="Delete Global Excellence Scholarship application" title="Remove application"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr data-student-app="app-s2" data-status="pending" data-search="university of toronto toronto international grant environmental science">
+                      <td data-label="Institution & program" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/toronto.webp" alt="" onerror="this.remove()" />T</span><div class="cell-text"><span class="cell-title">Toronto International Grant</span><span class="cell-sub">University of Toronto · Applied 12 Jan 2026</span></div></div></td>
+                      <td data-label="Subject"><span data-app-subject>Environmental Science</span></td>
+                      <td data-label="Financials"><span class="cell-title num">$70</span><span class="cell-sub" data-payment-label style="color:#b45309;font-weight:500">Awaiting fees</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row">
+                        <button type="button" class="icon-btn row-action is-blue" data-open-app="app-s2" aria-label="View Toronto International Grant application" title="View details"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-emerald" data-pay-app="app-s2" aria-label="Pay fee for Toronto International Grant" title="Pay application fee"><svg class="icon"><use href="#i-card"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-amber" data-edit-app="app-s2" aria-label="Edit Toronto International Grant application" title="Edit application"><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-app="app-s2" aria-label="Delete Toronto International Grant application" title="Remove application"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr data-student-app="app-s4" data-status="processing" data-search="imperial college london uk science fellowship biotechnology">
+                      <td data-label="Institution & program" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/edinburgh.jpg" alt="" onerror="this.remove()" />U</span><div class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London · Applied 08 Jan 2026</span></div></div></td>
+                      <td data-label="Subject"><span data-app-subject>Biotechnology</span></td>
+                      <td data-label="Financials"><span class="cell-title num">$95</span><span class="cell-sub" data-payment-label>Payment confirmed</span></td>
+                      <td data-label="Status"><span class="pill pill-processing" data-status-pill><span class="pill-dot"></span>Processing</span></td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row">
+                        <button type="button" class="icon-btn row-action is-blue" data-open-app="app-s4" aria-label="View UK Science Fellowship application" title="View details"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr data-student-app="app-s3" data-status="completed" data-search="mit future engineers mechanical engineering massachusetts institute of technology">
+                      <td data-label="Institution & program" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/berkeley.webp" alt="" onerror="this.remove()" />M</span><div class="cell-text"><span class="cell-title">MIT Future Engineers</span><span class="cell-sub">MIT · Applied 05 Jan 2026</span></div></div></td>
+                      <td data-label="Subject"><span data-app-subject>Mechanical Engineering</span></td>
+                      <td data-label="Financials"><span class="cell-title num">$100</span><span class="cell-sub" data-payment-label>Payment confirmed</span></td>
+                      <td data-label="Status"><span class="pill pill-approved" data-status-pill><span class="pill-dot"></span>Approved</span></td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row">
+                        <button type="button" class="icon-btn row-action is-blue" data-open-app="app-s3" aria-label="View MIT Future Engineers application" title="View details"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                        <button type="button" class="icon-btn row-action is-emerald" data-review-app="app-s3" aria-label="Write a review for MIT Future Engineers" title="Write a review"><svg class="icon"><use href="#i-star"></use></svg></button>
+                      </div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="studentAppEmpty" hidden><strong>No applications found</strong>Try a different search term or status filter.</div>
+              <div class="table-foot"><span id="studentAppCount">Showing 4 of 4 applications</span><span>Payments redirect to secure Stripe checkout</span></div>
+            </section>
+          </section>
+          <!-- ================= MY REVIEWS ================= -->
+          <section class="view" data-view-panel="my-reviews" aria-labelledby="myReviewsTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Community</span>
+                <h1 id="myReviewsTitle">My reviews</h1>
+                <p class="page-sub">Manage the feedback you have shared about scholarships. Reviews can be edited or removed at any time.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-goto="my-applications">
+                  <svg class="icon"><use href="#i-clipboard"></use></svg>Find an approved application
+                </button>
+              </div>
+            </div>
+
+            <div class="summary-strip" aria-label="My review summary">
+              <span class="summary-item"><strong id="myReviewAvg">4.7</strong> average rating</span>
+              <span class="summary-item"><strong id="myReviewNavCount">3</strong> reviews written</span>
+              <span class="summary-item"><strong id="myReviewMissing">1</strong> approved application without a review yet</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-field">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input class="input" type="search" id="myReviewSearch" placeholder="Search your reviews by scholarship or university..." aria-label="Search my reviews" />
+              </div>
+              <select class="select select-compact" id="myReviewRating" aria-label="Filter my reviews by rating">
+                <option value="all">All ratings</option>
+                <option value="5">5 star</option>
+                <option value="4">4 star</option>
+                <option value="3">3 star</option>
+              </select>
+            </div>
+
+            <div class="review-grid" id="myReviewList">
+              <article class="card student-review-card" data-my-review="rev1" data-rating="5" data-search="asia engineering grant university of tokyo">
+                <div class="student-review-head">
+                  <div>
+                    <h3>Asia Engineering Grant</h3>
+                    <p>University of Tokyo · Japan</p>
+                  </div>
+                  <span class="pill pill-approved"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="student-review-rating">
+                  <span class="stars stars-sm" data-review-stars aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                  <span>5.0</span>
+                  <span>·</span>
+                  <span class="student-review-date">23 Dec 2025</span>
+                </div>
+                <p class="student-review-comment" data-review-comment>Fully funded and very well structured. The eligibility criteria, required documents, and deadline were all easy to find on the scholarship details page. I would recommend it to any engineering student.</p>
+                <div class="student-review-foot">
+                  <span class="student-review-date">Review ID: rev_8f21ac</span>
+                  <div class="action-row">
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit-review="rev1"><svg class="icon"><use href="#i-edit"></use></svg>Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-delete-review="rev1"><svg class="icon"><use href="#i-trash"></use></svg>Delete</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card student-review-card" data-my-review="rev2" data-rating="5" data-search="global excellence scholarship university of oxford">
+                <div class="student-review-head">
+                  <div>
+                    <h3>Global Excellence Scholarship</h3>
+                    <p>University of Oxford · United Kingdom</p>
+                  </div>
+                  <span class="pill pill-approved"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="student-review-rating">
+                  <span class="stars stars-sm" data-review-stars aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                  <span>5.0</span>
+                  <span>·</span>
+                  <span class="student-review-date">23 Dec 2025</span>
+                </div>
+                <p class="student-review-comment" data-review-comment>The selection focuses on academic excellence, leadership qualities, and a clear vision for the future career. The application guidance on ScholarPoint was concise and genuinely useful.</p>
+                <div class="student-review-foot">
+                  <span class="student-review-date">Review ID: rev_4b90de</span>
+                  <div class="action-row">
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit-review="rev2"><svg class="icon"><use href="#i-edit"></use></svg>Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-delete-review="rev2"><svg class="icon"><use href="#i-trash"></use></svg>Delete</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card student-review-card" data-my-review="rev3" data-rating="4" data-search="harvard merit award harvard university">
+                <div class="student-review-head">
+                  <div>
+                    <h3>Harvard Merit Award</h3>
+                    <p>Harvard University · United States</p>
+                  </div>
+                  <span class="pill pill-approved"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="student-review-rating">
+                  <span class="stars stars-sm" data-review-stars aria-label="4 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                  <span>4.0</span>
+                  <span>·</span>
+                  <span class="student-review-date">23 Dec 2025</span>
+                </div>
+                <p class="student-review-comment" data-review-comment>This scholarship provides partial financial support to help reduce the overall cost of attendance. The details page clearly separates tuition from the application and service fees.</p>
+                <div class="student-review-foot">
+                  <span class="student-review-date">Review ID: rev_62c7f0</span>
+                  <div class="action-row">
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit-review="rev3"><svg class="icon"><use href="#i-edit"></use></svg>Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-delete-review="rev3"><svg class="icon"><use href="#i-trash"></use></svg>Delete</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card table-empty" id="myReviewEmpty" hidden style="border-radius:14px"><strong>No reviews match those filters</strong>Try a different search term or rating.</div>
+            <div class="table-foot" style="padding-left:2px;padding-right:2px;border-top:0"><span id="myReviewCount">Showing 3 of 3 reviews</span><span>Newest first</span></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <!-- Application details -->
+    <div class="d-modal" id="appDetailsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="appDetailsTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-lg">
+        <div class="modal-head">
+          <div><h2 id="appDetailsTitle">Application overview</h2><p id="appDetailsRef">Ref ID: APP-0000</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-grid" id="appDetailsBody"></div>
+          <div class="detail-section">
+            <p class="detail-block-label" style="margin-bottom:7px">Officer feedback</p>
+            <p class="detail-note" id="appDetailsFeedback" style="margin:0;font-style:italic">No administrative notes yet.</p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary btn-block" id="appDetailsDoneBtn" data-modal-close>Done viewing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit application -->
+    <div class="d-modal" id="editAppModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editAppTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="editAppTitle">Edit application details</h2><p id="editAppSub">Update your primary subject field.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="editSubject">Primary subject field</label>
+            <input class="input" id="editSubject" placeholder="e.g. Computer Science & Engineering" />
+          </div>
+          <p class="detail-note" style="margin-top:12px;display:flex;gap:8px;align-items:flex-start">
+            <svg class="icon" style="width:15px;height:15px;color:#b45309;flex:none;margin-top:2px"><use href="#i-alert"></use></svg>
+            <span>Changes are allowed only while an application is pending. Saving may reset the officer review timestamp.</span>
+          </p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveEditAppBtn">Update record</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete application -->
+    <div class="d-modal" id="deleteAppModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteAppTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="deleteAppTitle">Remove application?</h2><p>Only pending applications can be deleted.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <p id="deleteAppText" style="margin:0;color:var(--text);font-size:12px;line-height:1.7">Are you sure you want to remove this application?</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteAppBtn">Yes, remove</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="d-modal" id="paymentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="paymentTitle">Pay application fee</h2><p>Secure checkout for your scholarship application.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="card" style="box-shadow:none;border-radius:12px">
+            <div class="detail-list">
+              <div class="detail-row"><span class="detail-key">Scholarship</span><span class="detail-val" id="payScholarship">—</span></div>
+              <div class="detail-row"><span class="detail-key">University</span><span class="detail-val" id="payUniversity">—</span></div>
+              <div class="detail-row"><span class="detail-key">Applicant</span><span class="detail-val">Nuruzzaman Islam</span></div>
+              <div class="detail-row"><span class="detail-key">Amount due</span><span class="detail-val" id="payAmount" style="font-size:16px;font-weight:600">$0</span></div>
+            </div>
+          </div>
+          <p class="detail-note" style="margin-top:13px;display:flex;gap:8px;align-items:flex-start">
+            <svg class="icon" style="width:15px;height:15px;color:var(--emerald-600);flex:none;margin-top:2px"><use href="#i-shield"></use></svg>
+            <span>Continuing sends you to the existing Stripe Checkout session created by <span class="mono">POST /create-checkout-session</span>.</span>
+          </p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Not now</button>
+          <button type="button" class="btn btn-primary" id="continueToCheckoutBtn"><svg class="icon"><use href="#i-card"></use></svg>Continue to checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Write review -->
+    <div class="d-modal" id="writeReviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="writeReviewTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="writeReviewTitle">Share your experience</h2><p id="writeReviewSub">Draft a review for this scholarship.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <span class="field-label">Your rating</span>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:3px">
+              <div class="review-form-stars" data-rating="5" role="group" aria-label="Choose a star rating">
+                <button type="button" class="star-btn is-on" data-star="1" aria-label="1 star" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="2" aria-label="2 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="3" aria-label="3 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="4" aria-label="4 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="5" aria-label="5 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+              </div>
+              <span class="field-hint" data-rating-caption>5 out of 5</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="writeReviewComment">Comments</label>
+            <textarea class="textarea" id="writeReviewComment" placeholder="Describe the application process or campus experience..."></textarea>
+            <span class="field-hint">Your display name and email are attached automatically.</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Discard</button>
+          <button type="button" class="btn btn-primary" id="submitWriteReviewBtn">Submit review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit review -->
+    <div class="d-modal" id="editReviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editReviewTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="editReviewTitle">Edit review</h2><p id="editReviewSub">Update your rating or comments.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <span class="field-label">Your rating</span>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:3px">
+              <div class="review-form-stars" id="editReviewStars" data-rating="5" role="group" aria-label="Choose a star rating">
+                <button type="button" class="star-btn is-on" data-star="1" aria-label="1 star" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="2" aria-label="2 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="3" aria-label="3 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="4" aria-label="4 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+                <button type="button" class="star-btn is-on" data-star="5" aria-label="5 stars" aria-pressed="true"><svg class="icon"><use href="#i-star"></use></svg></button>
+              </div>
+              <span class="field-hint" id="editReviewRatingCaption">5 out of 5</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="editReviewComment">Comments</label>
+            <textarea class="textarea" id="editReviewComment" placeholder="Share your experience with this scholarship..."></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveEditReviewBtn">Save review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete review -->
+    <div class="d-modal" id="deleteReviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteReviewTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="deleteReviewTitle">Delete review?</h2><p>This action cannot be undone.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <p id="deleteReviewText" style="margin:0;color:var(--text);font-size:12px;line-height:1.7">Are you sure you want to delete this review?</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteReviewBtn">Delete review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit profile -->
+    <div class="d-modal" id="editProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="editProfileTitle">Edit profile</h2><p>Updates your display name and profile photo in Firebase and the user directory.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <form id="profileForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field field-full"><label for="pfName">Display name</label><input class="input" id="pfName" value="Nuruzzaman Islam" required /></div>
+              <div class="field field-full"><label for="pfEmail">Email address</label><input class="input" id="pfEmail" value="nuru@zaman.com" disabled /><span class="field-hint">Email is managed by Firebase Authentication and cannot be changed here.</span></div>
+              <div class="field field-full"><label for="pfPhoto">Photo URL</label><input class="input" id="pfPhoto" placeholder="https://..." /><span class="field-hint">Paste a public image URL for your avatar.</span></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="toast" id="previewToast" role="status" aria-live="polite"></div>
+    <script src="common.js"></script>
+    <script src="student.js"></script>
+  </body>
+</html>

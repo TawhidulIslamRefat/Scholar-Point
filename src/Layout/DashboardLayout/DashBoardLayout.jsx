@@ -1,34 +1,182 @@
-import React, { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import useAuth from "../../Hooks/useAuth";
-import {
-  FaUser,
-  FaPlus,
-  FaCog,
-  FaUsers,
-  FaChartBar,
-  FaGraduationCap,
-  FaClipboardList,
-  FaStar,
-  FaEdit,
-  FaEye,
-  FaCreditCard,
-  FaHome,
-  FaBars,
-  FaTimes,
-  FaSignOutAlt,
-} from "react-icons/fa";
 import useRole from "../../Hooks/useRole";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import LoadingDashboard from "../../Components/LoadingDashboard";
 import logo from "../../assets/scholarpoint-logo.svg";
 import Swal from "sweetalert2";
+import {
+  FiHome,
+  FiUser,
+  FiPlus,
+  FiBook,
+  FiUsers,
+  FiClipboard,
+  FiStar,
+  FiMenu,
+  FiX,
+  FiLogOut,
+  FiChevronRight,
+  FiGlobe,
+} from "react-icons/fi";
+import "./dashboard.css";
+import { asList, Avatar, normalizeRole, roleLabel } from "./Components/dashboardUtils";
 
+const PAGE_TITLES = {
+  "/dashboard": "Overview",
+  "/dashboard/overview": "Overview",
+  "/dashboard/profile": "My Profile",
+  "/dashboard/add-scholarship": "Add Scholarship",
+  "/dashboard/manage-scholarships": "Manage Scholarships",
+  "/dashboard/manage-users": "Manage Users",
+  "/dashboard/manage-applications": "Manage Applications",
+  "/dashboard/all-reviews": "All Reviews",
+  "/dashboard/my-applications": "My Applications",
+  "/dashboard/my-reviews": "My Reviews",
+};
+
+const ROLE_META = {
+  admin: {
+    workspace: "Admin console",
+    breadcrumb: "Admin console",
+    nav: [
+      {
+        label: "Workspace",
+        items: [
+          { name: "Overview", path: "/dashboard/overview", icon: FiHome },
+          { name: "Profile", path: "/dashboard/profile", icon: FiUser },
+        ],
+      },
+      {
+        label: "Administration",
+        items: [
+          { name: "Add Scholarship", path: "/dashboard/add-scholarship", icon: FiPlus },
+          { name: "Manage Scholarships", path: "/dashboard/manage-scholarships", icon: FiBook },
+          { name: "Manage Users", path: "/dashboard/manage-users", icon: FiUsers },
+        ],
+      },
+    ],
+  },
+  moderator: {
+    workspace: "Review desk",
+    breadcrumb: "Review desk",
+    nav: [
+      {
+        label: "Workspace",
+        items: [
+          { name: "Overview", path: "/dashboard/overview", icon: FiHome },
+          { name: "My Profile", path: "/dashboard/profile", icon: FiUser },
+        ],
+      },
+      {
+        label: "Moderation",
+        items: [
+          { name: "Manage Applications", path: "/dashboard/manage-applications", icon: FiClipboard, badge: "applications" },
+          { name: "All Reviews", path: "/dashboard/all-reviews", icon: FiStar, badge: "reviews" },
+        ],
+      },
+    ],
+  },
+  student: {
+    workspace: "Student hub",
+    breadcrumb: "Student hub",
+    nav: [
+      {
+        label: "Your space",
+        items: [
+          { name: "Overview", path: "/dashboard/overview", icon: FiHome },
+          { name: "My Profile", path: "/dashboard/profile", icon: FiUser },
+        ],
+      },
+      {
+        label: "Applications",
+        items: [
+          { name: "My Applications", path: "/dashboard/my-applications", icon: FiClipboard, badge: "applications" },
+          { name: "My Reviews", path: "/dashboard/my-reviews", icon: FiStar, badge: "reviews" },
+        ],
+      },
+    ],
+  },
+};
 
 const DashboardLayout = () => {
   const { user, logOut } = useAuth();
-  const navigate = useNavigate();
   const { role, roleLoading } = useRole();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [badges, setBadges] = useState({ applications: 0, reviews: 0 });
+
+  const userRole = normalizeRole(role);
+  const roleMeta = ROLE_META[userRole] || ROLE_META.student;
+  const currentTitle =
+    PAGE_TITLES[location.pathname] ||
+    (location.pathname.startsWith("/dashboard/payment")
+      ? "Payment"
+      : "Overview");
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadBadges = async () => {
+      if (!roleLoading && userRole === "moderator") {
+        const [appsRes, reviewsRes] = await Promise.allSettled([
+          axiosSecure.get("/applications"),
+          axiosSecure.get("/reviews"),
+        ]);
+        if (cancelled) return;
+        const applications =
+          appsRes.status === "fulfilled" ? asList(appsRes.value.data) : [];
+        const reviews =
+          reviewsRes.status === "fulfilled" ? asList(reviewsRes.value.data) : [];
+        const pending = applications.filter((app) => {
+          const st = (app.applicationStatus || app.status || "pending").toLowerCase();
+          return st === "pending";
+        }).length;
+        setBadges({ applications: pending, reviews: reviews.length });
+      } else if (!roleLoading && userRole === "student" && user?.email) {
+        const [appsRes, reviewsRes] = await Promise.allSettled([
+          axiosSecure.get(`/applications/user/${user.email}`),
+          axiosSecure.get(`/reviews/${user.email}`),
+        ]);
+        if (cancelled) return;
+        const applications =
+          appsRes.status === "fulfilled" ? asList(appsRes.value.data) : [];
+        const reviews =
+          reviewsRes.status === "fulfilled" ? asList(reviewsRes.value.data) : [];
+        setBadges({ applications: applications.length, reviews: reviews.length });
+      } else if (!user?.email || (!roleLoading && userRole === "admin")) {
+        setBadges({ applications: 0, reviews: 0 });
+      }
+    };
+    loadBadges();
+    return () => {
+      cancelled = true;
+    };
+  }, [axiosSecure, roleLoading, user?.email, userRole]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const userName = user?.displayName || "User";
+  const userEmail = user?.email || "";
+
+  const topLink = useMemo(() => {
+    if (userRole === "student") {
+      return { to: "/all-scholarship", label: "Find scholarships", icon: FiBook };
+    }
+    return { to: "/", label: "Public site", icon: FiGlobe };
+  }, [userRole]);
+
+  if (roleLoading) {
+    return <LoadingDashboard />;
+  }
 
   const handleLogout = () => {
     Swal.fire({
@@ -57,260 +205,147 @@ const DashboardLayout = () => {
     });
   };
 
+  const isNavActive = (path, isActive) =>
+    isActive ||
+    (path === "/dashboard/overview" &&
+      (location.pathname === "/dashboard" || location.pathname === "/dashboard/"));
 
-  if (roleLoading) {
-    return <LoadingDashboard></LoadingDashboard>
-  }
-
-  const userRole = role?.toLowerCase().replace(/"/g, "").trim();
-
-  const getNavigationItems = () => {
-    const commonItems = [
-      {
-        name: "Overview",
-        path: "/dashboard/overview",
-        icon: <FaHome className="w-5 h-5" />,
-        roles: ["admin", "moderator", "student"],
-      },
-      {
-        name: "My Profile",
-        path: "/dashboard/profile",
-        icon: <FaUser className="w-5 h-5" />,
-        roles: ["admin", "moderator", "student"],
-      },
-    ];
-
-    const adminItems = [
-      {
-        name: "Add Scholarship",
-        path: "/dashboard/add-scholarship",
-        icon: <FaPlus className="w-5 h-5" />,
-        roles: ["admin"],
-      },
-      {
-        name: "Manage Scholarships",
-        path: "/dashboard/manage-scholarships",
-        icon: <FaGraduationCap className="w-5 h-5" />,
-        roles: ["admin"],
-      },
-      {
-        name: "Manage Users",
-        path: "/dashboard/manage-users",
-        icon: <FaUsers className="w-5 h-5" />,
-        roles: ["admin"],
-      },
-    ];
-
-    const moderatorItems = [
-      {
-        name: "Manage Applications",
-        path: "/dashboard/manage-applications",
-        icon: <FaClipboardList className="w-5 h-5" />,
-        roles: ["moderator"],
-      },
-      {
-        name: "All Reviews",
-        path: "/dashboard/all-reviews",
-        icon: <FaStar className="w-5 h-5" />,
-        roles: ["moderator"],
-      },
-    ];
-
-    const studentItems = [
-      {
-        name: "My Applications",
-        path: "/dashboard/my-applications",
-        icon: <FaClipboardList className="w-5 h-5" />,
-        roles: ["student"],
-      },
-      {
-        name: "My Reviews",
-        path: "/dashboard/my-reviews",
-        icon: <FaStar className="w-5 h-5" />,
-        roles: ["student"],
-      },
-    ];
-
-    return [
-      ...commonItems,
-      ...adminItems,
-      ...moderatorItems,
-      ...studentItems,
-    ].filter((item) => item.roles.includes(userRole));
-  };
-
-  const navigationItems = getNavigationItems();
-
-  const getRoleColor = () => {
-    switch (userRole) {
-      case "admin":
-        return "from-red-600 to-pink-600";
-      case "moderator":
-        return "from-blue-600 to-indigo-600";
-      case "student":
-        return "from-green-600 to-emerald-600";
-      default:
-        return "from-gray-600 to-gray-700";
-    }
-  };
-
-  const getRoleBadgeColor = () => {
-    switch (userRole) {
-      case "admin":
-        return "bg-red-100 text-red-800";
-      case "moderator":
-        return "bg-blue-100 text-blue-800";
-      case "student":
-        return "bg-green-100 text-green-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
+  const TopLinkIcon = topLink.icon;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <aside
-        className={`fixed top-0 left-0 z-40 h-screen transition-transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-          } bg-white shadow-xl w-64 sm:w-72 border-r border-gray-200`}
-      >
-        <div className={`bg-linear-to-r ${getRoleColor()} p-4 sm:p-6 text-white`}>
-          <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
-                <img
-                  src={logo}
-                  alt="ScholarPoint logo"
-                  width="36"
-                  height="36"
-                  className="h-full w-full object-contain"
-                  loading="eager"
-                  decoding="async"
-                />
+    <div className="dashboard-root">
+      <div className={`app role-${userRole}`}>
+        <aside
+          className={`sidebar ${sidebarOpen ? "is-open" : ""}`.trim()}
+          id="dashboard-sidebar"
+          aria-label={`${roleLabel(userRole)} navigation`}
+        >
+          <div className="sidebar-head">
+            <Link
+              className="brand"
+              to="/"
+              aria-label="ScholarPoint home"
+              onClick={() => setSidebarOpen(false)}
+            >
+              <img src={logo} alt="" />
+              <span className="brand-word">
+                Scholar<span className="brand-accent">Point</span>
               </span>
-              <h2 className="text-lg sm:text-xl font-bold tracking-tight truncate">ScholarPoint</h2>
-            </div>
+            </Link>
             <button
-              onClick={() => setIsSidebarOpen(false)}
-              className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
+              type="button"
+              className="icon-btn sidebar-close"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Close navigation"
             >
-              <FaTimes className="w-4 h-4 sm:w-5 sm:h-5" />
+              <FiX className="icon" />
             </button>
-          </div>
-
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-              {user?.photoURL ? (
-                <img
-                  src={user.photoURL}
-                  alt="User"
-                  className="w-full h-full rounded-full object-cover"
-                />
-              ) : (
-                <FaUser className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-              )}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-semibold truncate text-sm sm:text-base">
-                {user?.displayName || "User"}
-              </p>
-              <span
-                className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getRoleBadgeColor()} bg-white/20 text-white mt-1`}
-              >
-                {userRole.charAt(0).toUpperCase() + userRole.slice(1)}
-              </span>
+            <div className="workspace-chip">
+              <span className="workspace-dot" />
+              {roleMeta.workspace}
+              <span className="role-mini">{roleLabel(userRole)}</span>
             </div>
           </div>
-        </div>
 
-        <nav className="p-3 sm:p-4 space-y-1 sm:space-y-2 flex-1 overflow-y-auto">
-          {navigationItems.map((item, index) => (
-            <NavLink
-              key={index}
-              to={item.path}
-              className={({ isActive }) =>
-                `flex items-center space-x-2 sm:space-x-3 p-2 sm:p-3 rounded-xl transition-all duration-200 ${isActive
-                  ? `bg-linear-to-r ${getRoleColor()} text-white shadow-lg`
-                  : "text-gray-700 hover:bg-gray-100"
-                }`
-              }
-            >
-              <span className="shrink-0">{item.icon}</span>
-              <span className="font-medium text-sm sm:text-base truncate">{item.name}</span>
-            </NavLink>
-          ))}
+          <nav className="side-nav" aria-label="Dashboard sections">
+            {roleMeta.nav.map((group) => (
+              <div className="nav-group" key={group.label}>
+                <span className="nav-label">{group.label}</span>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const badgeCount = item.badge ? badges[item.badge] : 0;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setSidebarOpen(false)}
+                      className={({ isActive }) =>
+                        `nav-item ${isNavActive(item.path, isActive) ? "is-active" : ""}`.trim()
+                      }
+                    >
+                      <Icon className="icon" />
+                      <span>{item.name}</span>
+                      {item.badge && badgeCount > 0 ? (
+                        <span
+                          className="nav-badge"
+                          aria-label={`${badgeCount} ${item.name.toLowerCase()}`}
+                        >
+                          {badgeCount}
+                        </span>
+                      ) : null}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
 
-          <div className="border-t border-gray-200 my-3 sm:my-4"></div>
-          <Link
-            to="/"
-            className="flex items-center space-x-2 sm:space-x-3 p-2 sm:p-3 rounded-xl text-gray-700 hover:bg-gray-100 transition-all duration-200"
-          >
-            <FaHome className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-            <span className="font-medium text-sm sm:text-base truncate">Back to Home</span>
-          </Link>
-        </nav>
-
-
-        <div className="p-3 sm:p-4 border-t border-gray-200">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center space-x-2 sm:space-x-3 p-2 sm:p-3 rounded-xl text-red-600 hover:bg-red-50 transition-all duration-200 mb-4 group"
-          >
-            <FaSignOutAlt className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-sm sm:text-base truncate">Logout</span>
-          </button>
-
-          <div className="text-center">
-            <p className="text-xs text-gray-500">ScholarPoint Dashboard</p>
-            <p className="text-xs text-gray-400">v2.0.0</p>
-          </div>
-        </div>
-      </aside>
-
-
-      <div
-        className={`transition-all duration-300 ${isSidebarOpen ? "lg:ml-72 ml-0" : "ml-0"
-          }`}
-      >
-
-        <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-30">
-          <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
-            <div className="flex items-center space-x-3 sm:space-x-4 flex-1 min-w-0">
+          <div className="sidebar-foot">
+            <div className="user-card">
+              <Avatar name={userName} photo={user?.photoURL} />
+              <div className="user-meta">
+                <strong>{userName}</strong>
+                <span>{userEmail}</span>
+              </div>
               <button
-                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                className="p-2 rounded-lg hover:bg-gray-100 transition-colors shrink-0"
+                type="button"
+                className="icon-btn"
+                onClick={handleLogout}
+                aria-label="Log out"
+                title="Log out"
               >
-                <FaBars className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
+                <FiLogOut className="icon" />
               </button>
-              <div className="min-w-0 flex-1">
-                <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 truncate">
-                  {userRole === "admin" && "Admin Dashboard"}
-                  {userRole === "moderator" && "Moderator Dashboard"}
-                  {userRole === "student" && "Student Dashboard"}
-                </h1>
-                <p className="text-xs sm:text-sm text-gray-500 font-medium truncate">
-                  Welcome back, {user?.displayName || "User"}
-                </p>
+            </div>
+          </div>
+        </aside>
+
+        <div
+          className={`sidebar-scrim ${sidebarOpen ? "is-open" : ""}`.trim()}
+          id="dashboard-sidebar-scrim"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+
+        <div className="main">
+          <header className="topbar">
+            <div className="topbar-left">
+              <button
+                type="button"
+                className="icon-btn menu-btn"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Open navigation"
+                aria-expanded={sidebarOpen}
+                aria-controls="dashboard-sidebar"
+              >
+                <FiMenu className="icon" />
+              </button>
+              <div className="breadcrumb" aria-label="Breadcrumb">
+                <span>{roleMeta.breadcrumb}</span>
+                <FiChevronRight className="icon" />
+                <strong>{currentTitle}</strong>
               </div>
             </div>
+            <div className="topbar-right">
+              <Link className="top-link" to={topLink.to}>
+                <TopLinkIcon className="icon" />
+                <span>{topLink.label}</span>
+              </Link>
+              <span className="top-divider" aria-hidden="true" />
+              <div className="top-user">
+                <Avatar name={userName} photo={user?.photoURL} size="avatar-sm" />
+                <span className="top-user-name">
+                  {(userName || "").split(" ")[0]}
+                </span>
+              </div>
+            </div>
+          </header>
 
-
-            <div className="flex items-center space-x-2 sm:space-x-4"></div>
-          </div>
-        </header>
-
-
-        <main className="p-4 sm:p-5">
-          <Outlet />
-        </main>
+          <main className="content">
+            <Outlet />
+          </main>
+        </div>
       </div>
-
-
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        ></div>
-      )}
     </div>
   );
 };

@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Phase 1 design preview for the ScholarPoint Moderator dashboard redesign." />
+    <title>Overview · Moderator Dashboard Preview | ScholarPoint</title>
+    <link rel="icon" type="image/svg+xml" href="assets/scholarpoint-logo.svg" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="role-moderator" data-role="Moderator">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" /></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2" /><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.3l-5.68 2.97 1.09-6.32-4.6-4.48 6.35-.92L12 2.8z" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.9 8.9 0 01-3.8-.9L3 21l1.9-4.8A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 9v5M12 17h.01" /></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></symbol>
+      <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" /></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" /></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6" /><path d="M8.2 13.1L7 22l5-3 5 3-1.2-8.9" /></symbol>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Moderator navigation">
+        <div class="sidebar-head">
+          <a class="brand" href="#" data-toast="Preview only — the public site link is wired in production.">
+            <img src="assets/scholarpoint-logo.svg" alt="" />
+            <span class="brand-word">Scholar<span class="brand-accent">Point</span></span>
+          </a>
+          <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+          <div class="workspace-chip"><span class="workspace-dot"></span> Review desk <span class="role-mini">Moderator</span></div>
+        </div>
+
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <div class="nav-group">
+            <span class="nav-label">Workspace</span>
+            <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+              <svg class="icon"><use href="#i-home"></use></svg><span>Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-view="profile">
+              <svg class="icon"><use href="#i-user"></use></svg><span>My Profile</span>
+            </button>
+          </div>
+          <div class="nav-group">
+            <span class="nav-label">Moderation</span>
+            <button type="button" class="nav-item" data-view="manage-applications">
+              <svg class="icon"><use href="#i-clipboard"></use></svg><span>Manage Applications</span>
+              <span class="nav-badge" aria-label="8 pending">8</span>
+            </button>
+            <button type="button" class="nav-item" data-view="all-reviews">
+              <svg class="icon"><use href="#i-message"></use></svg><span>All Reviews</span>
+              <span class="nav-badge" aria-label="16 reviews">16</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar" aria-hidden="true">ML</span>
+            <div class="user-meta">
+              <strong>Marcus Lee</strong>
+              <span>moderator@scholarpoint.demo</span>
+            </div>
+            <button type="button" class="icon-btn" data-toast="Logout confirmation is preserved in production." aria-label="Log out">
+              <svg class="icon"><use href="#i-logout"></use></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+              <svg class="icon"><use href="#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span>Review desk</span>
+              <svg class="icon"><use href="#i-chevron-right"></use></svg>
+              <strong id="crumbCurrent">Overview</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="preview-mode-chip">Preview · sample data</span>
+            <a class="top-link" href="#" data-toast="The public site link maps to the existing / route in production.">
+              <svg class="icon"><use href="#i-globe"></use></svg><span>Public site</span>
+            </a>
+            <span class="top-divider" aria-hidden="true"></span>
+            <div class="top-user">
+              <span class="avatar avatar-sm" aria-hidden="true">ML</span>
+              <span class="top-user-name">Marcus</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ================= OVERVIEW ================= -->
+          <section class="view" data-view-panel="overview" aria-labelledby="modOverviewTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Moderation</span>
+                <h1 id="modOverviewTitle">Review workspace</h1>
+                <p class="page-sub">Triage incoming applications, move candidates through review, and keep the community's reviews healthy.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-toast="Refreshing reloads GET /applications and GET /reviews in production.">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>Refresh data
+                </button>
+                <button type="button" class="btn btn-primary" data-goto="manage-applications">
+                  <svg class="icon"><use href="#i-clipboard"></use></svg>Open queue
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Total applications</span><span class="stat-icon is-blue"><svg class="icon"><use href="#i-book"></use></svg></span></div>
+                <div class="stat-value">40</div>
+                <div class="stat-sub">Across all scholarship programs</div>
+              </div>
+              <div class="stat-card is-warn">
+                <div class="stat-top"><span class="stat-label">Pending review</span><span class="stat-icon is-amber"><svg class="icon"><use href="#i-clock"></use></svg></span></div>
+                <div class="stat-value">8</div>
+                <div class="stat-sub">Waiting for a first decision</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">In processing</span><span class="stat-icon is-blue"><svg class="icon"><use href="#i-refresh"></use></svg></span></div>
+                <div class="stat-value">4</div>
+                <div class="stat-sub">Currently being evaluated</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Approved</span><span class="stat-icon"><svg class="icon"><use href="#i-check-circle"></use></svg></span></div>
+                <div class="stat-value">23</div>
+                <div class="stat-sub">Completed with a positive outcome</div>
+              </div>
+            </div>
+
+            <div class="mod-overview-grid">
+              <section class="card" aria-labelledby="queueTitle">
+                <div class="card-header with-border">
+                  <div>
+                    <h2 class="card-title" id="queueTitle">Needs attention</h2>
+                    <p class="card-sub">Oldest pending applications in the queue</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="manage-applications">View all <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+                </div>
+                <div class="queue-list">
+                  <div class="queue-item">
+                    <span class="avatar avatar-sm">NI</span>
+                    <div class="queue-main"><strong>Nuruzzaman Islam</strong><span>Global Excellence Scholarship · University of Oxford</span></div>
+                    <span class="queue-date">2 days ago</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-review-app="app1">Review</button>
+                  </div>
+                  <div class="queue-item">
+                    <span class="avatar avatar-sm">TR</span>
+                    <div class="queue-main"><strong>Tawhidul Islam Refat</strong><span>MIT Future Engineers · MIT</span></div>
+                    <span class="queue-date">2 days ago</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-review-app="app2">Review</button>
+                  </div>
+                  <div class="queue-item">
+                    <span class="avatar avatar-sm">AM</span>
+                    <div class="queue-main"><strong>Amara Mensah</strong><span>UK Science Fellowship · Imperial College London</span></div>
+                    <span class="queue-date">3 days ago</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-review-app="app3">Review</button>
+                  </div>
+                  <div class="queue-item">
+                    <span class="avatar avatar-sm">KW</span>
+                    <div class="queue-main"><strong>Kenji Watanabe</strong><span>Asia Engineering Grant · University of Tokyo</span></div>
+                    <span class="queue-date">4 days ago</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-review-app="app4">Review</button>
+                  </div>
+                  <div class="queue-item">
+                    <span class="avatar avatar-sm">DR</span>
+                    <div class="queue-main"><strong>Difat Rahman</strong><span>Harvard Merit Award · Harvard University</span></div>
+                    <span class="queue-date">5 days ago</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-review-app="app5">Review</button>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span>5 of 8 pending applications shown</span>
+                  <span>Payment is tracked separately from review status</span>
+                </div>
+              </section>
+
+              <div class="stack">
+                <section class="card" aria-labelledby="pipelineTitle">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title" id="pipelineTitle">Application pipeline</h2>
+                      <p class="card-sub">Status distribution across 40 applications</p>
+                    </div>
+                    <span class="pill pill-moderator">Live view</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="pipeline-bar" role="img" aria-label="Pipeline: 8 pending, 4 processing, 23 approved, 5 rejected.">
+                      <span class="pipeline-seg" style="width:20%;--seg:#f5b301"></span>
+                      <span class="pipeline-seg" style="width:10%;--seg:#2563eb"></span>
+                      <span class="pipeline-seg" style="width:57.5%;--seg:#16a34a"></span>
+                      <span class="pipeline-seg" style="width:12.5%;--seg:#dc2626"></span>
+                    </div>
+                    <div class="pipeline-legend">
+                      <div class="pipeline-stat">
+                        <span class="pipeline-stat-top"><span class="legend-dot" style="--dot:#f5b301"></span>Pending</span>
+                        <strong>8</strong><span>20% of total</span>
+                      </div>
+                      <div class="pipeline-stat">
+                        <span class="pipeline-stat-top"><span class="legend-dot" style="--dot:#2563eb"></span>Processing</span>
+                        <strong>4</strong><span>10% of total</span>
+                      </div>
+                      <div class="pipeline-stat">
+                        <span class="pipeline-stat-top"><span class="legend-dot" style="--dot:#16a34a"></span>Approved</span>
+                        <strong>23</strong><span>57.5% of total</span>
+                      </div>
+                      <div class="pipeline-stat">
+                        <span class="pipeline-stat-top"><span class="legend-dot" style="--dot:#dc2626"></span>Rejected</span>
+                        <strong>5</strong><span>12.5% of total</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <span>Moderators update status per application.</span>
+                    <button type="button" class="card-link" data-goto="manage-applications">Manage</button>
+                  </div>
+                </section>
+
+                <section class="card" aria-labelledby="reviewsHealthTitle">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title" id="reviewsHealthTitle">Review quality</h2>
+                      <p class="card-sub">Community feedback across 16 reviews</p>
+                    </div>
+                    <button type="button" class="card-link" data-goto="all-reviews">All reviews</button>
+                  </div>
+                  <div class="card-body">
+                    <div class="review-rating-summary" style="padding-bottom:0;margin-bottom:0;border-bottom:0">
+                      <div class="rating-big">
+                        <strong>4.1</strong>
+                        <span>16 reviews</span>
+                      </div>
+                      <div class="rating-bars">
+                        <div class="rating-row"><span>5 star</span><div class="bar-track"><div class="bar-fill" style="width:18.75%;--bar:#f5b301"></div></div><span class="bar-row-val">3</span></div>
+                        <div class="rating-row"><span>4 star</span><div class="bar-track"><div class="bar-fill" style="width:56.25%;--bar:#f5b301"></div></div><span class="bar-row-val">9</span></div>
+                        <div class="rating-row"><span>3 star</span><div class="bar-track"><div class="bar-fill" style="width:25%;--bar:#f5b301"></div></div><span class="bar-row-val">4</span></div>
+                        <div class="rating-row"><span>2 star</span><div class="bar-track"><div class="bar-fill" style="width:0%;--bar:#cbd5e1"></div></div><span class="bar-row-val">0</span></div>
+                        <div class="rating-row"><span>1 star</span><div class="bar-track"><div class="bar-fill" style="width:0%;--bar:#cbd5e1"></div></div><span class="bar-row-val">0</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <section class="card table-card" style="margin-top:15px" aria-labelledby="recentDecisionsTitle">
+              <div class="card-header with-border">
+                <div>
+                  <h2 class="card-title" id="recentDecisionsTitle">Recently updated applications</h2>
+                  <p class="card-sub">The latest status movements in the queue</p>
+                </div>
+                <button type="button" class="card-link" data-goto="manage-applications">Manage applications <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+              <div class="table-scroll">
+                <table class="d-table">
+                  <thead>
+                    <tr><th>Applicant</th><th>Scholarship</th><th>Payment</th><th>Status</th><th class="col-actions">Open</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">LO</span><div class="cell-text"><span class="cell-title">Lina Okafor</span><span class="cell-sub">Applied 12 Jan 2026</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">Toronto International Grant</span><span class="cell-sub">University of Toronto</span></div></td>
+                      <td data-label="Payment"><span class="pill pill-approved"><span class="pill-dot"></span>Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-processing"><span class="pill-dot"></span>Processing</span></td>
+                      <td data-label="Open" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-review-app="app6" aria-label="Open Lina Okafor application"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">JB</span><div class="cell-text"><span class="cell-title">Jonas Berg</span><span class="cell-sub">Applied 09 Jan 2026</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">USA Global Leadership</span><span class="cell-sub">Yale University</span></div></td>
+                      <td data-label="Payment"><span class="pill pill-approved"><span class="pill-dot"></span>Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-approved"><span class="pill-dot"></span>Approved</span></td>
+                      <td data-label="Open" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-review-app="app7" aria-label="Open Jonas Berg application"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">PS</span><div class="cell-text"><span class="cell-title">Priya Sharma</span><span class="cell-sub">Applied 08 Jan 2026</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London</span></div></td>
+                      <td data-label="Payment"><span class="pill pill-pending"><span class="pill-dot"></span>Unpaid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending"><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Open" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-review-app="app8" aria-label="Open Priya Sharma application"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+          <!-- ================= PROFILE ================= -->
+          <section class="view" data-view-panel="profile" aria-labelledby="modProfileTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Account</span>
+                <h1 id="modProfileTitle">My profile</h1>
+                <p class="page-sub">Your moderator identity and the review permissions granted to this account.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-primary" data-modal-target="editProfileModal">
+                  <svg class="icon"><use href="#i-edit"></use></svg>Edit profile
+                </button>
+              </div>
+            </div>
+            <div class="profile-grid">
+              <section class="card">
+                <div class="profile-hero">
+                  <span class="avatar avatar-lg" aria-hidden="true">ML</span>
+                  <div class="profile-identity">
+                    <h2 data-profile-name>Marcus Lee</h2>
+                    <span class="profile-email"><svg class="icon"><use href="#i-mail"></use></svg><span data-profile-email>moderator@scholarpoint.demo</span></span>
+                    <div class="profile-badges">
+                      <span class="pill pill-moderator"><svg class="icon" style="width:11px;height:11px"><use href="#i-shield"></use></svg>Moderator</span>
+                      <span class="pill pill-approved"><span class="pill-dot"></span>Verified account</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-list">
+                  <div class="detail-row"><span class="detail-key">Full name</span><span class="detail-val" data-profile-name>Marcus Lee</span></div>
+                  <div class="detail-row"><span class="detail-key">Email address</span><span class="detail-val" data-profile-email>moderator@scholarpoint.demo</span></div>
+                  <div class="detail-row"><span class="detail-key">Unique ID</span><span class="detail-val mono">sp_usr_3mB71xT8</span></div>
+                  <div class="detail-row"><span class="detail-key">Member since</span><span class="detail-val">June 2024</span></div>
+                  <div class="detail-row"><span class="detail-key">Last sign in</span><span class="detail-val">Today, 08:15</span></div>
+                </div>
+              </section>
+              <div class="profile-side-stack">
+                <section class="card">
+                  <div class="card-header">
+                    <div><h2 class="card-title">Account status</h2><p class="card-sub">Access and verification</p></div>
+                    <span class="status-dot-label" style="font-size:10.5px">Active</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Role confirmed as Moderator in the user directory.</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Access limited to review workspaces only.</span></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="card">
+                  <div class="card-header">
+                    <div><h2 class="card-title">Moderator access</h2><p class="card-sub">Capabilities tied to this role</p></div>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>View every student scholarship application</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Move applications through pending, processing, approved, and rejected</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Write officer feedback for applicants</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Moderate and remove community reviews</span></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MANAGE APPLICATIONS ================= -->
+          <section class="view" data-view-panel="manage-applications" aria-labelledby="manageAppsTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Application review</span>
+                <h1 id="manageAppsTitle">Manage applications</h1>
+                <p class="page-sub">Review submissions, record officer feedback, and update each application's workflow status.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-toast="Refreshing reloads GET /applications in production.">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="summary-strip" aria-label="Application summary">
+              <span class="summary-item"><strong>40</strong> total applications</span>
+              <span class="summary-item"><strong>8</strong> pending</span>
+              <span class="summary-item"><strong>4</strong> processing</span>
+              <span class="summary-item"><strong>23</strong> approved</span>
+              <span class="summary-item"><strong>5</strong> rejected</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-field">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input class="input" type="search" id="appSearch" placeholder="Search by applicant, email, or university..." aria-label="Search applications" />
+              </div>
+              <select class="select select-compact" id="appStatusFilter" aria-label="Filter applications by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="completed">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+
+            <section class="card table-card">
+              <div class="table-scroll">
+                <table class="d-table" id="appTable">
+                  <thead>
+                    <tr><th>Applicant</th><th>Scholarship</th><th>Submitted</th><th>Fee</th><th>Status</th><th class="col-actions">Review</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row data-app-row="app1" data-status="pending" data-search="nuruzzaman islam nuruzzaman@scholarpoint.demo university of oxford global excellence">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">NI</span><div class="cell-text"><span class="cell-title">Nuruzzaman Islam</span><span class="cell-sub">nuruzzaman@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">Global Excellence Scholarship</span><span class="cell-sub">University of Oxford</span></div></td>
+                      <td data-label="Submitted" class="num">14 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$95</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app1"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app2" data-status="pending" data-search="tawhidul islam refat refat@scholarpoint.demo mit future engineers">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">TR</span><div class="cell-text"><span class="cell-title">Tawhidul Islam Refat</span><span class="cell-sub">refat@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">MIT Future Engineers</span><span class="cell-sub">MIT</span></div></td>
+                      <td data-label="Submitted" class="num">14 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$100</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app2"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app3" data-status="pending" data-search="amara mensah amara.mensah@scholarpoint.demo imperial college london uk science fellowship">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">AM</span><div class="cell-text"><span class="cell-title">Amara Mensah</span><span class="cell-sub">amara.mensah@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London</span></div></td>
+                      <td data-label="Submitted" class="num">13 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$95</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app3"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app4" data-status="pending" data-search="kenji watanabe kenji.watanabe@scholarpoint.demo university of tokyo asia engineering grant">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">KW</span><div class="cell-text"><span class="cell-title">Kenji Watanabe</span><span class="cell-sub">kenji.watanabe@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">Asia Engineering Grant</span><span class="cell-sub">University of Tokyo</span></div></td>
+                      <td data-label="Submitted" class="num">12 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$110</span><span class="cell-sub" style="color:#b45309">Unpaid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app4"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app5" data-status="pending" data-search="difat rahman difat@e.com harvard university harvard merit award">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">DR</span><div class="cell-text"><span class="cell-title">Difat Rahman</span><span class="cell-sub">difat@e.com</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">Harvard Merit Award</span><span class="cell-sub">Harvard University</span></div></td>
+                      <td data-label="Submitted" class="num">11 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$720</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app5"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app6" data-status="processing" data-search="lina okafor lina.okafor@scholarpoint.demo university of toronto toronto international grant">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">LO</span><div class="cell-text"><span class="cell-title">Lina Okafor</span><span class="cell-sub">lina.okafor@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">Toronto International Grant</span><span class="cell-sub">University of Toronto</span></div></td>
+                      <td data-label="Submitted" class="num">12 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$70</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-processing" data-status-pill><span class="pill-dot"></span>Processing</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app6"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app7" data-status="completed" data-search="jonas berg jonas.berg@scholarpoint.demo yale university usa global leadership">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">JB</span><div class="cell-text"><span class="cell-title">Jonas Berg</span><span class="cell-sub">jonas.berg@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">USA Global Leadership</span><span class="cell-sub">Yale University</span></div></td>
+                      <td data-label="Submitted" class="num">09 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$105</span><span class="cell-sub">Paid</span></td>
+                      <td data-label="Status"><span class="pill pill-approved" data-status-pill><span class="pill-dot"></span>Approved</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app7"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                    <tr data-row data-app-row="app8" data-status="pending" data-search="priya sharma priya.sharma@scholarpoint.demo imperial college london uk science fellowship">
+                      <td data-label="Applicant" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">PS</span><div class="cell-text"><span class="cell-title">Priya Sharma</span><span class="cell-sub">priya.sharma@scholarpoint.demo</span></div></div></td>
+                      <td data-label="Scholarship"><div class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London</span></div></td>
+                      <td data-label="Submitted" class="num">08 Jan 2026</td>
+                      <td data-label="Fee"><span class="cell-title num">$95</span><span class="cell-sub" style="color:#b45309">Unpaid</span></td>
+                      <td data-label="Status"><span class="pill pill-pending" data-status-pill><span class="pill-dot"></span>Pending</span></td>
+                      <td data-label="Review" class="col-actions"><button type="button" class="btn btn-secondary btn-sm" data-review-app="app8"><svg class="icon"><use href="#i-eye"></use></svg>Review</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="appEmpty" hidden><strong>No applications found</strong>Try adjusting the search term or status filter.</div>
+              <div class="table-foot"><span id="appCount">Showing 8 of 40 applications · preview subset</span><span>Statuses: pending, processing, completed, rejected</span></div>
+            </section>
+          </section>
+          <!-- ================= ALL REVIEWS ================= -->
+          <section class="view" data-view-panel="all-reviews" aria-labelledby="allReviewsTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Community</span>
+                <h1 id="allReviewsTitle">All reviews</h1>
+                <p class="page-sub">Read and moderate scholarship reviews submitted by students. Search by reviewer or target, then filter by rating.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-toast="Refreshing reloads GET /reviews in production.">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="moderator-reviews-layout">
+              <aside class="stack" style="position:sticky;top:78px">
+                <section class="card" aria-labelledby="ratingSummaryTitle">
+                  <div class="card-header">
+                    <div><h2 class="card-title" id="ratingSummaryTitle">Rating summary</h2><p class="card-sub">Across all published reviews</p></div>
+                  </div>
+                  <div class="card-body">
+                    <div class="rating-big" style="display:flex;align-items:baseline;gap:8px;text-align:left;margin-bottom:12px">
+                      <strong>4.1</strong>
+                      <div>
+                        <span class="stars" aria-label="Average 4.1 out of 5">
+                          <svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+                        </span>
+                        <span style="display:block;margin-top:1px">16 reviews</span>
+                      </div>
+                    </div>
+                    <div class="rating-bars">
+                      <div class="rating-row"><span>5 star</span><div class="bar-track"><div class="bar-fill" style="width:18.75%;--bar:#f5b301"></div></div><span class="bar-row-val">3</span></div>
+                      <div class="rating-row"><span>4 star</span><div class="bar-track"><div class="bar-fill" style="width:56.25%;--bar:#f5b301"></div></div><span class="bar-row-val">9</span></div>
+                      <div class="rating-row"><span>3 star</span><div class="bar-track"><div class="bar-fill" style="width:25%;--bar:#f5b301"></div></div><span class="bar-row-val">4</span></div>
+                      <div class="rating-row"><span>2 star</span><div class="bar-track"><div class="bar-fill" style="width:0%;--bar:#cbd5e1"></div></div><span class="bar-row-val">0</span></div>
+                      <div class="rating-row"><span>1 star</span><div class="bar-track"><div class="bar-fill" style="width:0%;--bar:#cbd5e1"></div></div><span class="bar-row-val">0</span></div>
+                    </div>
+                  </div>
+                  <div class="card-footer">Ratings are 1–5; no reviews below 3 so far.</div>
+                </section>
+                <section class="card">
+                  <div class="card-header"><div><h2 class="card-title">Moderation note</h2></div></div>
+                  <div class="card-body">
+                    <p class="detail-note" style="margin:0">Moderators can remove a review after confirming. Deleting a review is permanent and updates the public rating summary immediately.</p>
+                  </div>
+                </section>
+              </aside>
+
+              <div style="min-width:0">
+                <div class="toolbar">
+                  <div class="search-field">
+                    <svg class="icon"><use href="#i-search"></use></svg>
+                    <input class="input" type="search" id="reviewSearch" placeholder="Search by reviewer, email, scholarship, or university..." aria-label="Search reviews" />
+                  </div>
+                </div>
+                <div class="filter-chips" id="reviewRatingChips" style="margin-bottom:14px" role="group" aria-label="Filter reviews by rating">
+                  <button type="button" class="chip is-active" data-review-filter="all">All ratings</button>
+                  <button type="button" class="chip" data-review-filter="5">5 star</button>
+                  <button type="button" class="chip" data-review-filter="4">4 star</button>
+                  <button type="button" class="chip" data-review-filter="3">3 star</button>
+                </div>
+                <div class="review-mod-list" id="reviewModList">
+                  <article class="card review-mod-card" data-review-card data-rating="3" data-search="difat difat@e.com asia engineering grant university of tokyo">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">D</span>
+                        <div><strong>difat</strong><span>difat@e.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="3 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="difat" aria-label="Delete review by difat"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">The Asia Engineering Grant is a prestigious, fully-funded scholarship aimed at supporting outstanding students pursuing engineering in Asia. The application steps were clearly explained and the review team responded faster than expected.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Asia Engineering Grant</strong> · University of Tokyo</span>
+                      <span class="review-mod-target">22 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="5" data-search="nuruzzaman nuru@zaman.com asia engineering grant university of tokyo">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">N</span>
+                        <div><strong>Nuruzzaman</strong><span>nuru@zaman.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Nuruzzaman" aria-label="Delete review by Nuruzzaman"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">Fully funded and very well structured. The eligibility criteria, required documents, and deadline were all easy to find on the scholarship details page. I would recommend it to any engineering student.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Asia Engineering Grant</strong> · University of Tokyo</span>
+                      <span class="review-mod-target">23 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="4" data-search="tawhidul islam refat tawhidulislamrefat07@gmail.com asia business leaders indian institute of technology bombay">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">TR</span>
+                        <div><strong>Tawhidul Islam Refat</strong><span>tawhidulislamrefat07@gmail.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="4 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Tawhidul Islam Refat" aria-label="Delete review by Tawhidul Islam Refat"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">A strong program for future business leaders, with a clear curriculum and helpful mentorship. The fee breakdown was transparent, though I would have liked more detail about the selection timeline.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Asia Business Leaders</strong> · IIT Bombay</span>
+                      <span class="review-mod-target">21 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="4" data-search="nuruzzaman nuru@zaman.com harvard merit award harvard university">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">N</span>
+                        <div><strong>Nuruzzaman</strong><span>nuru@zaman.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="4 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Nuruzzaman" aria-label="Delete review by Nuruzzaman"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">This scholarship provides partial financial support to help reduce the overall cost of attendance. The details page clearly separates tuition from the application and service fees.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Harvard Merit Award</strong> · Harvard University</span>
+                      <span class="review-mod-target">23 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="5" data-search="nuruzzaman nuru@zaman.com global excellence scholarship university of oxford">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">N</span>
+                        <div><strong>Nuruzzaman</strong><span>nuru@zaman.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="5 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Nuruzzaman" aria-label="Delete review by Nuruzzaman"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">The selection focuses on academic excellence, leadership qualities, and a clear vision for the future. The application guidance on ScholarPoint was concise and genuinely useful.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Global Excellence Scholarship</strong> · University of Oxford</span>
+                      <span class="review-mod-target">23 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="4" data-search="difat difat@e.com toronto international grant university of toronto">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">D</span>
+                        <div><strong>difat</strong><span>difat@e.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="4 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="difat" aria-label="Delete review by difat"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">A practical grant for international students planning to study in Canada. The application portal was straightforward and the campus location information was accurate.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Toronto International Grant</strong> · University of Toronto</span>
+                      <span class="review-mod-target">20 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="3" data-search="tawhidul islam refat tawhidulislamrefat07@gmail.com canada future entrepreneurs university of waterloo">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">TR</span>
+                        <div><strong>Tawhidul Islam Refat</strong><span>tawhidulislamrefat07@gmail.com</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="3 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Tawhidul Islam Refat" aria-label="Delete review by Tawhidul Islam Refat"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">Good funding for entrepreneurs, but the application instructions could be more specific about the pitch document. Overall a worthwhile opportunity for students with a clear business idea.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>Canada Future Entrepreneurs</strong> · University of Waterloo</span>
+                      <span class="review-mod-target">18 Dec 2025</span>
+                    </div>
+                  </article>
+                  <article class="card review-mod-card" data-review-card data-rating="4" data-search="amara mensah amara.mensah@scholarpoint.demo uk science fellowship imperial college london">
+                    <div class="review-mod-top">
+                      <div class="review-mod-who">
+                        <span class="avatar avatar-sm">AM</span>
+                        <div><strong>Amara Mensah</strong><span>amara.mensah@scholarpoint.demo</span></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="stars stars-sm" aria-label="4 out of 5"><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon is-on"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg></span>
+                        <button type="button" class="icon-btn row-action is-rose" data-delete-review="Amara Mensah" aria-label="Delete review by Amara Mensah"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div>
+                    </div>
+                    <p class="review-mod-body">The fellowship connects research-minded students with strong faculty. Application feedback from the moderators was specific and arrived before the stated deadline.</p>
+                    <div class="review-mod-foot">
+                      <span class="review-mod-target"><svg class="icon" style="width:12px;height:12px;color:var(--muted-2)"><use href="#i-book"></use></svg><strong>UK Science Fellowship</strong> · Imperial College London</span>
+                      <span class="review-mod-target">16 Dec 2025</span>
+                    </div>
+                  </article>
+                </div>
+                <div class="card table-empty" id="reviewEmpty" hidden style="border-radius:14px"><strong>No reviews match those filters</strong>Try another search term or rating filter.</div>
+                <div class="table-foot" style="padding-left:2px;padding-right:2px;border-top:0"><span id="reviewCount">Showing 8 of 16 reviews · preview subset</span><span>Newest first</span></div>
+              </div>
+            </div>
+          </section>
+          <!-- MORE_VIEWS_3 -->
+        </main>
+      </div>
+    </div>
+    <!-- Application review modal -->
+    <div class="d-modal" id="appModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-lg">
+        <div class="modal-head">
+          <div>
+            <h2 id="appModalTitle">Application review</h2>
+            <p id="appModalSub">Applicant details and decision</p>
+          </div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-grid" id="appModalDetails"></div>
+          <div class="detail-section">
+            <div class="form-grid">
+              <div class="field">
+                <label for="appModalStatus">Application status</label>
+                <select class="select" id="appModalStatus">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="completed">Approved (completed)</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+                <span class="field-hint">Payment status is independent and is never changed here.</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Reference</span>
+                <div class="detail-note" style="padding:10px 12px"><span class="mono" id="appModalRef">APP-0000</span></div>
+              </div>
+              <div class="field field-full">
+                <label for="appModalFeedback">Officer feedback</label>
+                <textarea class="textarea" id="appModalFeedback" placeholder="Share clear next steps or evaluation notes with the applicant..."></textarea>
+                <span class="field-hint">Feedback is shown to the student in My Applications.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveApplicationBtn">
+            <svg class="icon"><use href="#i-send"></use></svg>Save changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit profile -->
+    <div class="d-modal" id="editProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="editProfileTitle">Edit profile</h2><p>Updates your display name and profile photo in Firebase and the user directory.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <form id="profileForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field field-full"><label for="pfName">Display name</label><input class="input" id="pfName" value="Marcus Lee" required /></div>
+              <div class="field field-full"><label for="pfEmail">Email address</label><input class="input" id="pfEmail" value="moderator@scholarpoint.demo" disabled /><span class="field-hint">Email is managed by Firebase Authentication and cannot be changed here.</span></div>
+              <div class="field field-full"><label for="pfPhoto">Photo URL</label><input class="input" id="pfPhoto" placeholder="https://..." /><span class="field-hint">Paste a public image URL for your avatar.</span></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete review -->
+    <div class="d-modal" id="deleteReviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteReviewTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="deleteReviewTitle">Delete review?</h2><p>This mirrors the existing moderator review deletion.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <p id="deleteReviewText" style="margin:0;color:var(--text);font-size:12px;line-height:1.7">Are you sure you want to remove this review?</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteReview">Delete review</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="previewToast" role="status" aria-live="polite"></div>
+    <script src="common.js"></script>
+    <script src="moderator.js"></script>
+  </body>
+</html>

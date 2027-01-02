@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Phase 1 design preview for the ScholarPoint Admin dashboard redesign." />
+    <title>Overview · Admin Dashboard Preview | ScholarPoint</title>
+    <link rel="icon" type="image/svg+xml" href="assets/scholarpoint-logo.svg" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="role-admin" data-role="Admin">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" /></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2" /><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.3l-5.68 2.97 1.09-6.32-4.6-4.48 6.35-.92L12 2.8z" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.9 8.9 0 01-3.8-.9L3 21l1.9-4.8A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 9v5M12 17h.01" /></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></symbol>
+      <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" /></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5" /></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6" /><path d="M8.2 13.1L7 22l5-3 5 3-1.2-8.9" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+        <div class="sidebar-head">
+          <a class="brand" href="#" data-toast="Preview only — links to the public site are wired in production.">
+            <img src="assets/scholarpoint-logo.svg" alt="" />
+            <span class="brand-word">Scholar<span class="brand-accent">Point</span></span>
+          </a>
+          <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+          <div class="workspace-chip"><span class="workspace-dot"></span> Admin console <span class="role-mini">Admin</span></div>
+        </div>
+
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <div class="nav-group">
+            <span class="nav-label">Workspace</span>
+            <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+              <svg class="icon"><use href="#i-home"></use></svg><span>Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-view="profile">
+              <svg class="icon"><use href="#i-user"></use></svg><span>Profile</span>
+            </button>
+          </div>
+          <div class="nav-group">
+            <span class="nav-label">Administration</span>
+            <button type="button" class="nav-item" data-view="add-scholarship">
+              <svg class="icon"><use href="#i-plus"></use></svg><span>Add Scholarship</span>
+            </button>
+            <button type="button" class="nav-item" data-view="manage-scholarships">
+              <svg class="icon"><use href="#i-cap"></use></svg><span>Manage Scholarships</span>
+            </button>
+            <button type="button" class="nav-item" data-view="manage-users">
+              <svg class="icon"><use href="#i-users"></use></svg><span>Manage Users</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar" aria-hidden="true">AR</span>
+            <div class="user-meta">
+              <strong>Ayesha Rahman</strong>
+              <span>admin@scholarpoint.demo</span>
+            </div>
+            <button type="button" class="icon-btn" data-toast="Logout confirmation is preserved in production." aria-label="Log out">
+              <svg class="icon"><use href="#i-logout"></use></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+              <svg class="icon"><use href="#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span>Admin console</span>
+              <svg class="icon"><use href="#i-chevron-right"></use></svg>
+              <strong id="crumbCurrent">Overview</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="preview-mode-chip">Preview · sample data</span>
+            <a class="top-link" href="#" data-toast="The public site link maps to the existing / route in production.">
+              <svg class="icon"><use href="#i-globe"></use></svg><span>Public site</span>
+            </a>
+            <span class="top-divider" aria-hidden="true"></span>
+            <div class="top-user">
+              <span class="avatar avatar-sm" aria-hidden="true">AR</span>
+              <span class="top-user-name">Ayesha</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ================= OVERVIEW ================= -->
+          <section class="view" data-view-panel="overview" aria-labelledby="adminOverviewTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Administration</span>
+                <h1 id="adminOverviewTitle">Platform overview</h1>
+                <p class="page-sub">Monitor the scholarship catalog, community growth, and application revenue from one operational view.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-goto="manage-users">
+                  <svg class="icon"><use href="#i-users"></use></svg>Manage users
+                </button>
+                <button type="button" class="btn btn-primary" data-goto="add-scholarship">
+                  <svg class="icon"><use href="#i-plus"></use></svg>Add scholarship
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Total users</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+                </div>
+                <div class="stat-value">142</div>
+                <div class="stat-sub">134 students · 5 moderators · 3 admins</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Published scholarships</span>
+                  <span class="stat-icon is-navy"><svg class="icon"><use href="#i-cap"></use></svg></span>
+                </div>
+                <div class="stat-value">29</div>
+                <div class="stat-sub">15 full fund · 12 partial · 2 other</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Host countries</span>
+                  <span class="stat-icon is-blue"><svg class="icon"><use href="#i-globe"></use></svg></span>
+                </div>
+                <div class="stat-value">10</div>
+                <div class="stat-sub">29 partner universities worldwide</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Fees collected</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-dollar"></use></svg></span>
+                </div>
+                <div class="stat-value">$4,280</div>
+                <div class="stat-sub">Application fees from paid submissions</div>
+              </div>
+            </div>
+
+            <div class="grid-12">
+              <section class="card span-8" aria-labelledby="portfolioTitle">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="portfolioTitle">Scholarship portfolio</h2>
+                    <p class="card-sub">29 published listings across 10 countries</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="manage-scholarships">
+                    View catalog <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="portfolio-split">
+                    <div class="portfolio-col">
+                      <h3 class="sub-heading">By funding type</h3>
+                      <div class="donut-layout">
+                        <div class="donut" style="--segments: #16a34a 0 51.7%, #60a5fa 51.7% 93.1%, #f5b301 93.1% 96.6%, #cbd5e1 96.6% 100%" role="img" aria-label="Funding type: 15 full fund, 12 partial, 1 self fund, 1 other.">
+                          <div class="donut-center"><strong>29</strong><span>Listings</span></div>
+                        </div>
+                        <div class="legend-list">
+                          <div class="legend-row"><span class="legend-dot" style="--dot:#16a34a"></span><span class="legend-label">Full Fund</span><span class="legend-value">15</span><span class="legend-pct">52%</span></div>
+                          <div class="legend-row"><span class="legend-dot" style="--dot:#60a5fa"></span><span class="legend-label">Partial</span><span class="legend-value">12</span><span class="legend-pct">41%</span></div>
+                          <div class="legend-row"><span class="legend-dot" style="--dot:#f5b301"></span><span class="legend-label">Self Fund</span><span class="legend-value">1</span><span class="legend-pct">3%</span></div>
+                          <div class="legend-row"><span class="legend-dot" style="--dot:#cbd5e1"></span><span class="legend-label">Other</span><span class="legend-value">1</span><span class="legend-pct">3%</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="portfolio-col">
+                      <h3 class="sub-heading">Top host regions</h3>
+                      <div class="bar-list">
+                        <div class="bar-row"><span class="bar-row-label">UK</span><div class="bar-track"><div class="bar-fill" style="width:100%;--bar:#16a34a"></div></div><span class="bar-row-val">8</span></div>
+                        <div class="bar-row"><span class="bar-row-label">United States</span><div class="bar-track"><div class="bar-fill" style="width:87.5%;--bar:#60a5fa"></div></div><span class="bar-row-val">7</span></div>
+                        <div class="bar-row"><span class="bar-row-label">Asia</span><div class="bar-track"><div class="bar-fill" style="width:87.5%;--bar:#f5b301"></div></div><span class="bar-row-val">7</span></div>
+                        <div class="bar-row"><span class="bar-row-label">Canada</span><div class="bar-track"><div class="bar-fill" style="width:75%;--bar:#0a2540"></div></div><span class="bar-row-val">6</span></div>
+                        <div class="bar-row"><span class="bar-row-label">Other</span><div class="bar-track"><div class="bar-fill" style="width:12.5%;--bar:#cbd5e1"></div></div><span class="bar-row-val">1</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card span-4" aria-labelledby="roleMixTitle">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="roleMixTitle">User roles</h2>
+                    <p class="card-sub">Account distribution</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="manage-users">Manage</button>
+                </div>
+                <div class="card-body">
+                  <div class="role-mix-total"><strong>142</strong><span>total accounts</span></div>
+                  <div class="role-mix-list">
+                    <div class="role-mix-row">
+                      <span class="legend-dot" style="--dot:#0a2540"></span>
+                      <span class="legend-label">Administrators <span>2%</span></span>
+                      <span class="legend-value">3</span>
+                      <div class="role-mix-track"><div class="role-mix-fill" style="width:2.2%;--bar:#0a2540"></div></div>
+                    </div>
+                    <div class="role-mix-row">
+                      <span class="legend-dot" style="--dot:#2563eb"></span>
+                      <span class="legend-label">Moderators <span>4%</span></span>
+                      <span class="legend-value">5</span>
+                      <div class="role-mix-track"><div class="role-mix-fill" style="width:3.7%;--bar:#2563eb"></div></div>
+                    </div>
+                    <div class="role-mix-row">
+                      <span class="legend-dot" style="--dot:#16a34a"></span>
+                      <span class="legend-label">Students <span>94%</span></span>
+                      <span class="legend-value">134</span>
+                      <div class="role-mix-track"><div class="role-mix-fill" style="width:100%;--bar:#16a34a"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer">Roles are assigned from Manage users.</div>
+              </section>
+
+              <section class="card span-8 table-card" aria-labelledby="recentUsersTitle">
+                <div class="card-header with-border">
+                  <div>
+                    <h2 class="card-title" id="recentUsersTitle">Recent users</h2>
+                    <p class="card-sub">Newest accounts in the community</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="manage-users">View all <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+                </div>
+                <div class="table-scroll">
+                  <table class="d-table">
+                    <thead>
+                      <tr><th>User</th><th>Role</th><th>Email</th><th class="col-actions">View</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">NI</span><div class="cell-text"><span class="cell-title">Nuruzzaman Islam</span><span class="cell-sub">Student account</span></div></div></td>
+                        <td data-label="Role"><span class="pill pill-student"><span class="pill-dot"></span>Student</span></td>
+                        <td data-label="Email">nuruzzaman@scholarpoint.demo</td>
+                        <td data-label="View" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-goto="manage-users" aria-label="View Nuruzzaman Islam"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">TR</span><div class="cell-text"><span class="cell-title">Tawhidul Islam Refat</span><span class="cell-sub">Student account</span></div></div></td>
+                        <td data-label="Role"><span class="pill pill-student"><span class="pill-dot"></span>Student</span></td>
+                        <td data-label="Email">refat@scholarpoint.demo</td>
+                        <td data-label="View" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-goto="manage-users" aria-label="View Tawhidul Islam Refat"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">AM</span><div class="cell-text"><span class="cell-title">Amara Mensah</span><span class="cell-sub">Student account</span></div></div></td>
+                        <td data-label="Role"><span class="pill pill-student"><span class="pill-dot"></span>Student</span></td>
+                        <td data-label="Email">amara.mensah@scholarpoint.demo</td>
+                        <td data-label="View" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-goto="manage-users" aria-label="View Amara Mensah"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">KW</span><div class="cell-text"><span class="cell-title">Kenji Watanabe</span><span class="cell-sub">Student account</span></div></div></td>
+                        <td data-label="Role"><span class="pill pill-student"><span class="pill-dot"></span>Student</span></td>
+                        <td data-label="Email">kenji.watanabe@scholarpoint.demo</td>
+                        <td data-label="View" class="col-actions"><button type="button" class="icon-btn row-action is-blue" data-goto="manage-users" aria-label="View Kenji Watanabe"><svg class="icon"><use href="#i-arrow-right"></use></svg></button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer">Showing 4 newest accounts from preview fixtures.</div>
+              </section>
+
+              <section class="card span-4" aria-labelledby="deadlinesTitle">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="deadlinesTitle">Deadline watch</h2>
+                    <p class="card-sub">Next published deadlines</p>
+                  </div>
+                  <button type="button" class="card-link" data-goto="manage-scholarships">Catalog</button>
+                </div>
+                <div class="deadline-list">
+                  <div class="deadline-row">
+                    <div class="date-tile"><strong>15</strong><span>Jan</span></div>
+                    <div class="deadline-main"><strong>Global Excellence Scholarship</strong><span>University of Oxford · UK</span></div>
+                  </div>
+                  <div class="deadline-row">
+                    <div class="date-tile"><strong>18</strong><span>Jan</span></div>
+                    <div class="deadline-main"><strong>Canada Future Entrepreneurs</strong><span>University of Waterloo · Canada</span></div>
+                  </div>
+                  <div class="deadline-row">
+                    <div class="date-tile"><strong>19</strong><span>Jan</span></div>
+                    <div class="deadline-main"><strong>Canada Engineering Pathway</strong><span>University of Alberta · Canada</span></div>
+                  </div>
+                  <div class="deadline-row">
+                    <div class="date-tile"><strong>20</strong><span>Jan</span></div>
+                    <div class="deadline-main"><strong>Asia Engineering Grant</strong><span>University of Tokyo · Japan</span></div>
+                  </div>
+                </div>
+                <div class="card-footer">Dates come from the published catalog.</div>
+              </section>
+            </div>
+          </section>
+          <!-- ================= PROFILE ================= -->
+          <section class="view" data-view-panel="profile" aria-labelledby="adminProfileTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Account</span>
+                <h1 id="adminProfileTitle">My profile</h1>
+                <p class="page-sub">Your administrator identity, contact details, and the access level attached to your account.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-primary" data-modal-target="editProfileModal">
+                  <svg class="icon"><use href="#i-edit"></use></svg>Edit profile
+                </button>
+              </div>
+            </div>
+            <div class="profile-grid">
+              <div class="stack">
+                <section class="card">
+                  <div class="profile-hero">
+                    <span class="avatar avatar-lg" aria-hidden="true">AR</span>
+                    <div class="profile-identity">
+                      <h2 data-profile-name>Ayesha Rahman</h2>
+                      <span class="profile-email"><svg class="icon"><use href="#i-mail"></use></svg><span data-profile-email>admin@scholarpoint.demo</span></span>
+                      <div class="profile-badges">
+                        <span class="pill pill-admin"><svg class="icon" style="width:11px;height:11px"><use href="#i-shield"></use></svg>Administrator</span>
+                        <span class="pill pill-approved"><span class="pill-dot"></span>Verified account</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="detail-list">
+                    <div class="detail-row"><span class="detail-key">Full name</span><span class="detail-val" data-profile-name>Ayesha Rahman</span></div>
+                    <div class="detail-row"><span class="detail-key">Email address</span><span class="detail-val" data-profile-email>admin@scholarpoint.demo</span></div>
+                    <div class="detail-row"><span class="detail-key">Unique ID</span><span class="detail-val mono">sp_usr_7fA92kQ1</span></div>
+                    <div class="detail-row"><span class="detail-key">Member since</span><span class="detail-val">March 2024</span></div>
+                    <div class="detail-row"><span class="detail-key">Last sign in</span><span class="detail-val">Today, 09:42</span></div>
+                  </div>
+                </section>
+              </div>
+              <div class="profile-side-stack">
+                <section class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Account status</h2>
+                      <p class="card-sub">Access and verification</p>
+                    </div>
+                    <span class="status-dot-label" style="font-size:10.5px">Active</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Role confirmed by the platform user directory.</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Sign-in protected by Firebase Authentication.</span></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Administrator access</h2>
+                      <p class="card-sub">Capabilities tied to this role</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="permission-list">
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Publish new scholarship listings</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Edit and remove catalog entries</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Assign roles and remove user accounts</span></div>
+                      <div class="permission-item"><svg class="icon"><use href="#i-check"></use></svg><span>Review platform-wide analytics</span></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADD SCHOLARSHIP ================= -->
+          <section class="view" data-view-panel="add-scholarship" aria-labelledby="addScholarshipTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Catalog</span>
+                <h1 id="addScholarshipTitle">Add a scholarship</h1>
+                <p class="page-sub">Publish a new opportunity to the public directory. All fields map directly to the existing scholarship record.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-goto="manage-scholarships">
+                  <svg class="icon"><use href="#i-cap"></use></svg>Back to catalog
+                </button>
+              </div>
+            </div>
+            <div class="form-layout">
+              <form class="card form-card" id="addScholarshipForm" novalidate>
+                <div class="form-section">
+                  <div class="form-section-head">
+                    <span class="form-section-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <div>
+                      <h3>1. Scholarship information</h3>
+                      <p>Name, field of study, funding type, and degree level</p>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field field-full">
+                      <label for="asName">Scholarship name <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asName" name="scholarshipName" placeholder="e.g. Global Futures Scholarship" required />
+                    </div>
+                    <div class="field">
+                      <label for="asSubject">Subject / field <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asSubject" name="subjectCategory" placeholder="e.g. Computer Science" required />
+                    </div>
+                    <div class="field">
+                      <label for="asFunding">Funding category <span style="color:var(--rose)">*</span></label>
+                      <select class="select" id="asFunding" name="scholarshipCategory" required>
+                        <option value="">Select funding type</option>
+                        <option>Full Fund</option>
+                        <option>Partial</option>
+                        <option>Self Fund</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="asDegree">Degree level <span style="color:var(--rose)">*</span></label>
+                      <select class="select" id="asDegree" name="degree" required>
+                        <option value="">Select degree</option>
+                        <option>Bachelor</option>
+                        <option>Masters</option>
+                        <option>PhD</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-head">
+                    <span class="form-section-icon"><svg class="icon"><use href="#i-map-pin"></use></svg></span>
+                    <div>
+                      <h3>2. University details</h3>
+                      <p>Institution, location, global rank, and cover image</p>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="asUniversity">University name <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asUniversity" name="universityName" placeholder="e.g. University of Edinburgh" required />
+                    </div>
+                    <div class="field">
+                      <label for="asImage">University logo / cover URL</label>
+                      <input class="input" id="asImage" name="universityImage" placeholder="https://..." />
+                    </div>
+                    <div class="field">
+                      <label for="asCountry">Country <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asCountry" name="universityCountry" placeholder="e.g. UK" required />
+                    </div>
+                    <div class="field">
+                      <label for="asCity">City</label>
+                      <input class="input" id="asCity" name="universityCity" placeholder="e.g. Edinburgh" />
+                    </div>
+                    <div class="field">
+                      <label for="asRank">Global rank</label>
+                      <input class="input" id="asRank" name="universityWorldRank" type="number" min="1" placeholder="e.g. 27" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-head">
+                    <span class="form-section-icon"><svg class="icon"><use href="#i-dollar"></use></svg></span>
+                    <div>
+                      <h3>3. Fees &amp; deadline</h3>
+                      <p>Amounts in USD; the student pays application fee + service charge</p>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="asTuition">Tuition fees <span class="field-hint">(optional)</span></label>
+                      <input class="input" id="asTuition" name="tuitionFees" type="number" min="0" placeholder="Yearly USD" />
+                    </div>
+                    <div class="field">
+                      <label for="asDeadline">Application deadline <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asDeadline" name="applicationDeadline" type="date" required />
+                    </div>
+                    <div class="field">
+                      <label for="asAppFee">Application fee (USD) <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asAppFee" name="applicationFees" type="number" min="0" placeholder="e.g. 75" required />
+                    </div>
+                    <div class="field">
+                      <label for="asService">Service charge (USD) <span style="color:var(--rose)">*</span></label>
+                      <input class="input" id="asService" name="serviceCharge" type="number" min="0" placeholder="e.g. 10" required />
+                    </div>
+                    <div class="field field-full">
+                      <span class="field-label">Created by</span>
+                      <div class="detail-note" style="display:flex;align-items:center;gap:8px;padding:10px 12px">
+                        <svg class="icon" style="color:var(--emerald-600)"><use href="#i-shield"></use></svg>
+                        <span><strong style="color:var(--ink);font-weight:500">admin@scholarpoint.demo</strong> · taken from the signed-in account</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions" style="border-top:1px solid var(--border);padding-top:16px">
+                  <button type="button" class="btn btn-secondary" id="addScholarshipReset">Reset fields</button>
+                  <button type="submit" class="btn btn-primary">
+                    <svg class="icon"><use href="#i-check-circle"></use></svg>Publish scholarship
+                  </button>
+                </div>
+              </form>
+
+              <aside class="form-aside">
+                <section class="card listing-preview">
+                  <div class="listing-cover">
+                    <span class="listing-cover-tag">Live card preview</span>
+                    <img id="asPreviewImage" src="assets/edinburgh.jpg" alt="" />
+                  </div>
+                  <div class="listing-body">
+                    <h3 id="asPreviewName">Global Futures Scholarship</h3>
+                    <p id="asPreviewUni">University of Edinburgh · UK</p>
+                    <div class="listing-meta">
+                      <span class="pill pill-approved" id="asPreviewFunding">Full Fund</span>
+                      <span class="pill pill-neutral" id="asPreviewDegree">Masters</span>
+                      <span class="pill pill-neutral" id="asPreviewFee">$85 total fee</span>
+                    </div>
+                  </div>
+                </section>
+                <section class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Before publishing</h2>
+                      <p class="card-sub">Checks used by the public details page</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="check-list">
+                      <div class="check-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Deadline must be a future date.</span></div>
+                      <div class="check-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Total fee displays as application fee + service charge.</span></div>
+                      <div class="check-item"><svg class="icon"><use href="#i-check-circle"></use></svg><span>Name, university, country, and fees are required.</span></div>
+                      <div class="check-item is-muted"><svg class="icon"><use href="#i-info"></use></svg><span>New listings appear immediately in the catalog and public directory.</span></div>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </section>
+          <!-- ================= MANAGE SCHOLARSHIPS ================= -->
+          <section class="view" data-view-panel="manage-scholarships" aria-labelledby="manageScholarshipsTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Catalog</span>
+                <h1 id="manageScholarshipsTitle">Manage scholarships</h1>
+                <p class="page-sub">Search, edit, and remove published listings. Counts and categories mirror the live scholarship directory.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-primary" data-goto="add-scholarship">
+                  <svg class="icon"><use href="#i-plus"></use></svg>Add scholarship
+                </button>
+              </div>
+            </div>
+
+            <div class="summary-strip" aria-label="Catalog summary">
+              <span class="summary-item"><strong>29</strong> total listings</span>
+              <span class="summary-item"><strong>15</strong> Full Fund</span>
+              <span class="summary-item"><strong>12</strong> Partial</span>
+              <span class="summary-item"><strong>10</strong> host countries</span>
+              <span class="summary-item"><strong>29</strong> partner universities</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-field">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input class="input" type="search" id="scholarshipSearch" placeholder="Search by scholarship or university..." aria-label="Search scholarships" />
+              </div>
+              <select class="select select-compact" id="scholarshipCategoryFilter" aria-label="Filter by funding category">
+                <option value="all">All funding types</option>
+                <option value="Full Fund">Full Fund</option>
+                <option value="Partial">Partial</option>
+                <option value="Self Fund">Self Fund</option>
+              </select>
+              <select class="select select-compact" id="scholarshipDegreeFilter" aria-label="Filter by degree">
+                <option value="all">All degrees</option>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Masters">Masters</option>
+                <option value="PhD">PhD</option>
+              </select>
+            </div>
+
+            <section class="card table-card">
+              <div class="table-scroll">
+                <table class="d-table" id="scholarshipTable">
+                  <thead>
+                    <tr>
+                      <th>Scholarship</th>
+                      <th>Funding</th>
+                      <th>Degree</th>
+                      <th>Deadline</th>
+                      <th>Total fee</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row data-category="Full Fund" data-degree="Masters" data-search="global excellence scholarship university of oxford">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/imperial.jpg" alt="" onerror="this.remove()" />G</span><div class="cell-text"><span class="cell-title">Global Excellence Scholarship</span><span class="cell-sub">University of Oxford · UK</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-approved">Full Fund</span></td>
+                      <td data-label="Degree">Masters</td>
+                      <td data-label="Deadline" class="num">15 Jan 2026</td>
+                      <td data-label="Total fee" class="num">$95</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="Global Excellence Scholarship" aria-label="Edit Global Excellence Scholarship"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="Global Excellence Scholarship" aria-label="Delete Global Excellence Scholarship"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Full Fund" data-degree="Bachelor" data-search="mit future engineers massachusetts institute of technology">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/berkeley.webp" alt="" onerror="this.remove()" />M</span><div class="cell-text"><span class="cell-title">MIT Future Engineers</span><span class="cell-sub">MIT · USA</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-approved">Full Fund</span></td>
+                      <td data-label="Degree">Bachelor</td>
+                      <td data-label="Deadline" class="num">25 Jan 2026</td>
+                      <td data-label="Total fee" class="num">$100</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="MIT Future Engineers" aria-label="Edit MIT Future Engineers"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="MIT Future Engineers" aria-label="Delete MIT Future Engineers"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Partial" data-degree="Bachelor" data-search="harvard merit award harvard university">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/harvard.jpg" alt="" onerror="this.remove()" />H</span><div class="cell-text"><span class="cell-title">Harvard Merit Award</span><span class="cell-sub">Harvard University · USA</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-processing">Partial</span></td>
+                      <td data-label="Degree">Bachelor</td>
+                      <td data-label="Deadline" class="num">10 Feb 2026</td>
+                      <td data-label="Total fee" class="num">$720</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="Harvard Merit Award" aria-label="Edit Harvard Merit Award"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="Harvard Merit Award" aria-label="Delete Harvard Merit Award"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Full Fund" data-degree="Masters" data-search="usa global leadership yale university">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb">Y</span><div class="cell-text"><span class="cell-title">USA Global Leadership</span><span class="cell-sub">Yale University · USA</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-approved">Full Fund</span></td>
+                      <td data-label="Degree">Masters</td>
+                      <td data-label="Deadline" class="num">22 Jan 2026</td>
+                      <td data-label="Total fee" class="num">$105</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="USA Global Leadership" aria-label="Edit USA Global Leadership"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="USA Global Leadership" aria-label="Delete USA Global Leadership"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Partial" data-degree="Masters" data-search="toronto international grant university of toronto">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/toronto.webp" alt="" onerror="this.remove()" />T</span><div class="cell-text"><span class="cell-title">Toronto International Grant</span><span class="cell-sub">University of Toronto · Canada</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-processing">Partial</span></td>
+                      <td data-label="Degree">Masters</td>
+                      <td data-label="Deadline" class="num">05 Mar 2026</td>
+                      <td data-label="Total fee" class="num">$70</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="Toronto International Grant" aria-label="Edit Toronto International Grant"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="Toronto International Grant" aria-label="Delete Toronto International Grant"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Full Fund" data-degree="Masters" data-search="uk science fellowship imperial college london">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb"><img src="assets/edinburgh.jpg" alt="" onerror="this.remove()" />U</span><div class="cell-text"><span class="cell-title">UK Science Fellowship</span><span class="cell-sub">Imperial College London · UK</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-approved">Full Fund</span></td>
+                      <td data-label="Degree">Masters</td>
+                      <td data-label="Deadline" class="num">10 Mar 2026</td>
+                      <td data-label="Total fee" class="num">$95</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="UK Science Fellowship" aria-label="Edit UK Science Fellowship"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="UK Science Fellowship" aria-label="Delete UK Science Fellowship"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-category="Self Fund" data-degree="PhD" data-search="asia research residency national university of singapore">
+                      <td data-label="Scholarship" class="col-primary"><div class="cell-main"><span class="thumb">A</span><div class="cell-text"><span class="cell-title">Asia Research Residency</span><span class="cell-sub">National University of Singapore · Singapore</span></div></div></td>
+                      <td data-label="Funding"><span class="pill pill-pending">Self Fund</span></td>
+                      <td data-label="Degree">PhD</td>
+                      <td data-label="Deadline" class="num">18 Apr 2026</td>
+                      <td data-label="Total fee" class="num">$60</td>
+                      <td data-label="Actions" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-blue" data-edit-scholarship="Asia Research Residency" aria-label="Edit Asia Research Residency"><svg class="icon"><use href="#i-edit"></use></svg></button><button type="button" class="icon-btn row-action is-rose" data-delete-row="Asia Research Residency" aria-label="Delete Asia Research Residency"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="scholarshipEmpty" hidden><strong>No listings match those filters</strong>Try a different search term, funding type, or degree level.</div>
+              <div class="table-foot"><span id="scholarshipCount">Showing 7 of 29 listings · preview subset</span><span>Sorted by nearest deadline</span></div>
+            </section>
+          </section>
+
+          <!-- ================= MANAGE USERS ================= -->
+          <section class="view" data-view-panel="manage-users" aria-labelledby="manageUsersTitle">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">Administration</span>
+                <h1 id="manageUsersTitle">Manage users</h1>
+                <p class="page-sub">Search accounts, promote or change roles, and remove users. Role changes take effect the next time the user loads a dashboard.</p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-secondary" data-toast="User export is not part of the existing dashboard; this button is illustrative.">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-top"><span class="stat-label">Total accounts</span><span class="stat-icon is-navy"><svg class="icon"><use href="#i-users"></use></svg></span></div><div class="stat-value">142</div><div class="stat-sub">All registered users</div></div>
+              <div class="stat-card"><div class="stat-top"><span class="stat-label">Students</span><span class="stat-icon"><svg class="icon"><use href="#i-cap"></use></svg></span></div><div class="stat-value">134</div><div class="stat-sub">Default role on sign-up</div></div>
+              <div class="stat-card"><div class="stat-top"><span class="stat-label">Moderators</span><span class="stat-icon is-blue"><svg class="icon"><use href="#i-clipboard"></use></svg></span></div><div class="stat-value">5</div><div class="stat-sub">Application reviewers</div></div>
+              <div class="stat-card"><div class="stat-top"><span class="stat-label">Administrators</span><span class="stat-icon is-amber"><svg class="icon"><use href="#i-shield"></use></svg></span></div><div class="stat-value">3</div><div class="stat-sub">Full console access</div></div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-field">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input class="input" type="search" id="userSearch" placeholder="Search accounts by name or email..." aria-label="Search users" />
+              </div>
+              <select class="select select-compact" id="userRoleFilter" aria-label="Filter by role">
+                <option value="all">All roles</option>
+                <option value="Admin">Admin</option>
+                <option value="Moderator">Moderator</option>
+                <option value="Student">Student</option>
+              </select>
+            </div>
+
+            <section class="card table-card">
+              <div class="table-scroll">
+                <table class="d-table" id="userTable">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Email</th>
+                      <th>Current role</th>
+                      <th>Change role</th>
+                      <th class="col-actions">Account</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row data-role="Admin" data-search="ayesha rahman admin@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">AR</span><div class="cell-text"><span class="cell-title">Ayesha Rahman</span><span class="cell-sub">You · signed in</span></div></div></td>
+                      <td data-label="Email">admin@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-admin">Admin</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Ayesha Rahman"><option value="Admin" selected>Admin</option><option value="Moderator">Moderator</option><option value="Student">Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><span class="cell-sub">Protected account</span></td>
+                    </tr>
+                    <tr data-row data-role="Moderator" data-search="marcus lee marcus.lee@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm" style="background:var(--blue-bg);color:var(--blue-ink)">ML</span><div class="cell-text"><span class="cell-title">Marcus Lee</span><span class="cell-sub">Review team</span></div></div></td>
+                      <td data-label="Email">marcus.lee@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-moderator">Moderator</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Marcus Lee"><option value="Admin">Admin</option><option value="Moderator" selected>Moderator</option><option value="Student">Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Marcus Lee" aria-label="Delete Marcus Lee"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-role="Moderator" data-search="sofia chen sofia.chen@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm" style="background:var(--blue-bg);color:var(--blue-ink)">SC</span><div class="cell-text"><span class="cell-title">Sofia Chen</span><span class="cell-sub">Review team</span></div></div></td>
+                      <td data-label="Email">sofia.chen@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-moderator">Moderator</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Sofia Chen"><option value="Admin">Admin</option><option value="Moderator" selected>Moderator</option><option value="Student">Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Sofia Chen" aria-label="Delete Sofia Chen"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-role="Student" data-search="nuruzzaman islam nuruzzaman@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">NI</span><div class="cell-text"><span class="cell-title">Nuruzzaman Islam</span><span class="cell-sub">Applicant</span></div></div></td>
+                      <td data-label="Email">nuruzzaman@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-student">Student</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Nuruzzaman Islam"><option value="Admin">Admin</option><option value="Moderator">Moderator</option><option value="Student" selected>Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Nuruzzaman Islam" aria-label="Delete Nuruzzaman Islam"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-role="Student" data-search="tawhidul islam refat refat@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">TR</span><div class="cell-text"><span class="cell-title">Tawhidul Islam Refat</span><span class="cell-sub">Applicant</span></div></div></td>
+                      <td data-label="Email">refat@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-student">Student</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Tawhidul Islam Refat"><option value="Admin">Admin</option><option value="Moderator">Moderator</option><option value="Student" selected>Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Tawhidul Islam Refat" aria-label="Delete Tawhidul Islam Refat"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-role="Student" data-search="amara mensah amara.mensah@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">AM</span><div class="cell-text"><span class="cell-title">Amara Mensah</span><span class="cell-sub">Applicant</span></div></div></td>
+                      <td data-label="Email">amara.mensah@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-student">Student</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Amara Mensah"><option value="Admin">Admin</option><option value="Moderator">Moderator</option><option value="Student" selected>Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Amara Mensah" aria-label="Delete Amara Mensah"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-row data-role="Student" data-search="kenji watanabe kenji.watanabe@scholarpoint.demo">
+                      <td data-label="User" class="col-primary"><div class="cell-main"><span class="avatar avatar-sm">KW</span><div class="cell-text"><span class="cell-title">Kenji Watanabe</span><span class="cell-sub">Applicant</span></div></div></td>
+                      <td data-label="Email">kenji.watanabe@scholarpoint.demo</td>
+                      <td data-label="Current role"><span class="pill pill-student">Student</span></td>
+                      <td data-label="Change role"><select class="select inline-status" data-role-select aria-label="Change role for Kenji Watanabe"><option value="Admin">Admin</option><option value="Moderator">Moderator</option><option value="Student" selected>Student</option></select></td>
+                      <td data-label="Account" class="col-actions"><div class="action-row"><button type="button" class="icon-btn row-action is-rose" data-delete-row="Kenji Watanabe" aria-label="Delete Kenji Watanabe"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="userEmpty" hidden><strong>No accounts match those filters</strong>Try a different name, email, or role.</div>
+              <div class="table-foot"><span id="userCount">Showing 7 of 142 accounts · preview subset</span><span>Role changes save through PATCH /users/role/:id</span></div>
+            </section>
+          </section>
+          <!-- MORE_VIEWS_3 -->
+        </main>
+      </div>
+    </div>
+
+    <!-- Edit profile -->
+    <div class="d-modal" id="editProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="editProfileTitle">Edit profile</h2><p>Updates your display name and profile photo in Firebase and the user directory.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <form id="profileForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field field-full"><label for="pfName">Display name</label><input class="input" id="pfName" value="Ayesha Rahman" required /></div>
+              <div class="field field-full"><label for="pfEmail">Email address</label><input class="input" id="pfEmail" value="admin@scholarpoint.demo" disabled /><span class="field-hint">Email is managed by Firebase Authentication and cannot be changed here.</span></div>
+              <div class="field field-full"><label for="pfPhoto">Photo URL</label><input class="input" id="pfPhoto" placeholder="https://..." /><span class="field-hint">Paste a public image URL for your avatar.</span></div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit scholarship -->
+    <div class="d-modal" id="editScholarshipModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editScholarshipTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div><h2 id="editScholarshipTitle">Edit scholarship</h2><p id="editScholarshipSub">Update listing details and save to the catalog.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <form id="editScholarshipForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field field-full"><label for="esName">Scholarship name</label><input class="input" id="esName" required /></div>
+              <div class="field"><label for="esFunding">Funding category</label><select class="select" id="esFunding"><option>Full Fund</option><option>Partial</option><option>Self Fund</option></select></div>
+              <div class="field"><label for="esDegree">Degree level</label><select class="select" id="esDegree"><option>Bachelor</option><option>Masters</option><option>PhD</option></select></div>
+              <div class="field"><label for="esDeadline">Application deadline</label><input class="input" id="esDeadline" type="date" /></div>
+              <div class="field"><label for="esFee">Application fee (USD)</label><input class="input" id="esFee" type="number" min="0" /></div>
+            </div>
+            <p class="detail-note" style="margin-top:14px">Fields shown are a representative subset. Production keeps all existing scholarship fields (university, location, rank, tuition, service charge, image, subject category).</p>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save listing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm delete -->
+    <div class="d-modal" id="confirmDeleteModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+      <div class="d-modal-backdrop"></div>
+      <div class="modal-panel modal-sm">
+        <div class="modal-head">
+          <div><h2 id="confirmDeleteTitle">Confirm removal</h2><p>This action mirrors the existing delete confirmation.</p></div>
+          <button type="button" class="icon-btn" data-modal-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmDeleteText" style="margin:0;color:var(--text);font-size:12px;line-height:1.7">Are you sure you want to remove this item?</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Yes, remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="previewToast" role="status" aria-live="polite"></div>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

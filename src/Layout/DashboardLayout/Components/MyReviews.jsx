@@ -1,304 +1,489 @@
-import React, { useEffect, useState } from "react";
-import useAuth from "../../../Hooks/useAuth";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import { Link } from "react-router";
-import LoadingDashboard from "../../../Components/LoadingDashboard";
+import { useNavigate } from "react-router";
+import useAuth from "../../../Hooks/useAuth";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
+import LoadingDashboard from "../../../Components/LoadingDashboard";
+import {
+  FiClipboard,
+  FiEdit2,
+  FiSearch,
+  FiStar,
+  FiTrash2,
+} from "react-icons/fi";
+import {
+  asList,
+  formatDate,
+  getAppStatus,
+  Modal,
+  Stars,
+} from "./dashboardUtils";
 
 const MyReviews = () => {
   const { user } = useAuth();
-  const [reviews, setReviews] = useState([]);
-  const [editReview, setEditReview] = useState(null);
-  const [loading, setLoading] = useState(true);
   const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
+  const [reviews, setReviews] = useState([]);
+  const [missingCount, setMissingCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [ratingFilter, setRatingFilter] = useState("all");
+  const [editReview, setEditReview] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const fetchReviews = useCallback(async () => {
+    if (!user?.email) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setLoadError("");
+    const [reviewsResult, appsResult] = await Promise.allSettled([
+      axiosSecure.get(`/reviews/${user.email}`),
+      axiosSecure.get(`/applications/user/${user.email}`),
+    ]);
+
+    if (reviewsResult.status === "fulfilled") {
+      const reviewList = asList(reviewsResult.value.data);
+      setReviews(reviewList);
+      const applications =
+        appsResult.status === "fulfilled"
+          ? asList(appsResult.value.data)
+          : [];
+      const approvedApps = applications.filter(
+        (app) => getAppStatus(app) === "completed"
+      );
+      const reviewedKeys = new Set();
+      reviewList.forEach((review) => {
+        if (review.scholarshipName) reviewedKeys.add(review.scholarshipName);
+        if (review.scholarshipId) reviewedKeys.add(review.scholarshipId);
+      });
+      const missing = approvedApps.filter((app) => {
+        const byId = app.scholarshipId && reviewedKeys.has(app.scholarshipId);
+        const byName =
+          app.scholarshipName && reviewedKeys.has(app.scholarshipName);
+        return !byId && !byName;
+      }).length;
+      setMissingCount(missing);
+    } else {
+      console.error("Failed to fetch reviews:", reviewsResult.reason);
+      setLoadError("Failed to load your reviews.");
+    }
+    setLoading(false);
+  }, [axiosSecure, user?.email]);
 
   useEffect(() => {
-    if (!user?.email) return;
-    axiosSecure
-      .get(`/reviews/${user.email}`)
-      .then(({ data }) => setReviews(data))
-      .catch((err) => console.error("Failed to fetch reviews:", err))
-      .finally(() => setLoading(false));
-  }, [user,axiosSecure]);
+    fetchReviews();
+  }, [fetchReviews]);
 
-  const handleDelete = (id, scholarshipName) => {
-    Swal.fire({
-      title: "Delete Review?",
-      text: `Are you sure you want to delete your review for "${scholarshipName}"?`,
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#ef4444",
-      cancelButtonColor: "#6b7280",
-      confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        axiosSecure
-          .delete(`/reviews/${id}`)
-          .then(() => {
-            setReviews(reviews.filter((r) => r._id !== id));
-            Swal.fire("Deleted!", "Your review has been deleted.", "success");
-          })
-          .catch((err) => {
-            console.error(err);
-            Swal.fire("Error!", "Failed to delete review.", "error");
-          });
-      }
-    });
-  };
+  const summary = useMemo(() => {
+    const total = reviews.length;
+    const avg = total
+      ? (
+          reviews.reduce((sum, review) => sum + (Number(review.rating) || 0), 0) /
+          total
+        ).toFixed(1)
+      : "0.0";
+    return { total, avg };
+  }, [reviews]);
 
-  const handleUpdate = (e) => {
-    e.preventDefault();
-
-    axiosSecure
-      .patch(`/reviews/${editReview._id}`, {
-        comment: editReview.comment,
-        rating: parseInt(editReview.rating),
+  const filteredReviews = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    return [...reviews]
+      .sort((a, b) => {
+        const da = new Date(a.date || a.reviewDate || 0).getTime();
+        const db = new Date(b.date || b.reviewDate || 0).getTime();
+        return db - da;
       })
-      .then(() => {
-        setReviews(
-          reviews.map((r) =>
-            r._id === editReview._id
-              ? { ...r, ...editReview, rating: parseInt(editReview.rating) }
-              : r
-          )
-        );
-        setEditReview(null);
-        Swal.fire("Updated!", "Your review has been updated.", "success");
-      })
-      .catch((err) => {
-        console.error(err);
-        Swal.fire("Error!", "Failed to update review.", "error");
+      .filter((review) => {
+        const haystack = [
+          review.scholarshipName,
+          review.universityName,
+          review.comment,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        const matchesSearch = !query || haystack.includes(query);
+        const matchesRating =
+          ratingFilter === "all" ||
+          Number(review.rating) === parseInt(ratingFilter, 10);
+        return matchesSearch && matchesRating;
       });
+  }, [reviews, searchTerm, ratingFilter]);
+
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    if (!editReview?._id) return;
+    const comment = (editReview.comment || "").trim();
+    if (!comment) {
+      Swal.fire({
+        icon: "info",
+        title: "Note",
+        text: "Please add a comment for your review.",
+        confirmButtonColor: "#16a34a",
+      });
+      return;
+    }
+    setSaving(true);
+    try {
+      const rating = parseInt(editReview.rating, 10);
+      await axiosSecure.patch(`/reviews/${editReview._id}`, { comment, rating });
+      setReviews((prev) =>
+        prev.map((review) =>
+          review._id === editReview._id
+            ? { ...review, comment, rating }
+            : review
+        )
+      );
+      setEditReview(null);
+      Swal.fire({
+        icon: "success",
+        title: "Updated!",
+        text: "Your review has been updated.",
+        confirmButtonColor: "#16a34a",
+      });
+    } catch (error) {
+      console.error("Update review error:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Error!",
+        text: "Failed to update review.",
+        confirmButtonColor: "#dc2626",
+      });
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const renderStars = (rating) => {
-    return Array.from({ length: 5 }, (_, index) => (
-      <span
-        key={index}
-        className={`text-xl ${
-          index < rating ? "text-yellow-400" : "text-gray-300"
-        }`}
-      >
-        ★
-      </span>
-    ));
+  const handleDelete = async () => {
+    if (!deleteTarget?._id) return;
+    setDeleting(true);
+    try {
+      await axiosSecure.delete(`/reviews/${deleteTarget._id}`);
+      setReviews((prev) =>
+        prev.filter((review) => review._id !== deleteTarget._id)
+      );
+      setDeleteTarget(null);
+      Swal.fire({
+        icon: "success",
+        title: "Deleted!",
+        text: "Your review has been deleted.",
+        confirmButtonColor: "#16a34a",
+      });
+    } catch (error) {
+      console.error("Delete review error:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Error!",
+        text: "Failed to delete review.",
+        confirmButtonColor: "#dc2626",
+      });
+    } finally {
+      setDeleting(false);
+    }
   };
 
-  if (loading) {
-    return <LoadingDashboard></LoadingDashboard>;
-  }
+  if (loading) return <LoadingDashboard />;
 
   return (
-    <div className="space-y-5">
-      <title>My Review</title>
-      <div className="max-w-8xl mx-auto">
-        <div className="text-center mb-5 sm:mb-6">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">
-            My Reviews
-          </h1>
-          <p className="text-gray-600 text-base sm:text-lg">
-            Track and manage your scholarship reviews
+    <div className="view is-active">
+      <title>My Reviews | ScholarPoint</title>
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">Community</span>
+          <h1>My reviews</h1>
+          <p className="page-sub">
+            Manage the feedback you have shared about scholarships. Reviews can
+            be edited or removed at any time.
           </p>
-          <div className="mt-3 sm:mt-4 inline-flex items-center bg-green-100 text-green-800 px-3 sm:px-4 py-2 rounded-full font-semibold text-sm sm:text-base">
-            📝 {reviews.length} Review{reviews.length !== 1 ? "s" : ""} Written
-          </div>
         </div>
-        {reviews.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-10 text-center">
-            <div className="text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
-              📝
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">
-              No Reviews Yet
-            </h3>
-            <p className="text-gray-600 text-base sm:text-lg mb-5 sm:mb-6 max-w-md mx-auto">
-              You haven't written any reviews yet. Start by applying to
-              scholarships and sharing your experience to help other students!
-            </p>
-            <Link
-              to="/all-scholarship"
-              className="bg-green-300 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors shadow-lg text-sm sm:text-base"
-            >
-              Browse Scholarships
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-            {reviews.map((review) => (
-              <div
-                key={review._id}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100"
-              >
-                <div className="bg-linear-to-r from-green-500 to-[#009A64] p-4 sm:p-6 text-white">
-                  <h3 className="text-lg sm:text-xl font-bold mb-2 line-clamp-2">
-                    {review.scholarshipName}
-                  </h3>
-                  <p className="text-blue-100 font-medium text-sm sm:text-base">
-                    {review.universityName}
-                  </p>
-                </div>
-
-                <div className="p-4 sm:p-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
-                    <div className="flex items-center">
-                      <div className="flex">{renderStars(review.rating)}</div>
-                      <span className="ml-2 text-gray-600 font-medium text-sm sm:text-base">
-                        ({review.rating}/5)
-                      </span>
-                    </div>
-                    <div className="text-xs sm:text-sm text-gray-500">
-                      {new Date(review.date).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="mb-4 sm:mb-6">
-                    <h4 className="text-sm font-semibold text-gray-700 mb-2">
-                      Your Review:
-                    </h4>
-                    <p className="text-gray-600 leading-relaxed line-clamp-4 text-sm sm:text-base">
-                      {review.comment}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
-                    <button
-                      onClick={() => setEditReview(review)}
-                      className="flex-1 bg-blue-50 text-blue-600 py-2 px-4 rounded-lg font-medium hover:bg-blue-100 transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
-                    >
-                      <span>Edit</span>
-                    </button>
-                    <button
-                      onClick={() =>
-                        handleDelete(review._id, review.scholarshipName)
-                      }
-                      className="flex-1 bg-red-50 text-red-600 py-2 px-4 rounded-lg font-medium hover:bg-red-100 transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
-                    >
-                      <span>Delete</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        {reviews.length > 0 && (
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-            <div className="bg-gray-100 rounded-xl shadow-lg p-4 sm:p-6 text-center border border-gray-100">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600 mb-2">
-                {reviews.length}
-              </div>
-              <div className="text-gray-600 font-medium text-sm sm:text-base">
-                Total Reviews
-              </div>
-            </div>
-            <div className="bg-gray-100 rounded-xl shadow-lg p-4 sm:p-6 text-center border border-gray-100">
-              <div className="text-2xl sm:text-3xl font-bold text-yellow-600 mb-2">
-                {(
-                  reviews.reduce((sum, review) => sum + review.rating, 0) /
-                  reviews.length
-                ).toFixed(1)}
-              </div>
-              <div className="text-gray-600 font-medium text-sm sm:text-base">
-                Average Rating
-              </div>
-            </div>
-            <div className="bg-gray-100 rounded-xl shadow-lg p-4 sm:p-6 text-center border border-gray-100">
-              <div className="text-2xl sm:text-3xl font-bold text-green-600 mb-2">
-                {reviews.filter((review) => review.rating >= 4).length}
-              </div>
-              <div className="text-gray-600 font-medium text-sm sm:text-base">
-                Positive Reviews
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="page-actions">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => navigate("/dashboard/my-applications")}
+          >
+            <FiClipboard className="icon" />
+            Find an approved application
+          </button>
+        </div>
       </div>
-      {editReview && (
-        <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <form onSubmit={handleUpdate}>
-              <div className="bg-linear-to-r from-green-500 to-green-800 p-4 sm:p-6 text-white rounded-t-2xl">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xl sm:text-2xl font-bold">Edit Review</h2>
+
+      <div className="summary-strip" aria-label="My review summary">
+        <span className="summary-item">
+          <strong>{summary.avg}</strong> average rating
+        </span>
+        <span className="summary-item">
+          <strong>{summary.total}</strong> reviews written
+        </span>
+        <span className="summary-item">
+          <strong>{missingCount}</strong> approved application
+          {missingCount === 1 ? "" : "s"} without a review yet
+        </span>
+      </div>
+
+      <div className="toolbar">
+        <div className="search-field">
+          <FiSearch className="icon" />
+          <input
+            className="input"
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search your reviews by scholarship or university..."
+            aria-label="Search my reviews"
+          />
+        </div>
+        <select
+          className="select select-compact"
+          value={ratingFilter}
+          onChange={(e) => setRatingFilter(e.target.value)}
+          aria-label="Filter my reviews by rating"
+        >
+          <option value="all">All ratings</option>
+          {[5, 4, 3, 2, 1].map((star) => (
+            <option key={star} value={String(star)}>
+              {star} star
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {filteredReviews.length ? (
+        <div className="review-grid">
+          {filteredReviews.map((review) => (
+            <article className="card student-review-card" key={review._id}>
+              <div className="student-review-head">
+                <div>
+                  <h3>{review.scholarshipName || "Scholarship"}</h3>
+                  <p>{review.universityName || "University"}</p>
+                </div>
+                <span className="pill pill-approved">
+                  <span className="pill-dot" />
+                  Published
+                </span>
+              </div>
+              <div className="student-review-rating">
+                <Stars rating={review.rating} small />
+                <span>{Number(review.rating || 0).toFixed(1)}</span>
+                <span>·</span>
+                <span className="student-review-date">
+                  {formatDate(review.date || review.reviewDate)}
+                </span>
+              </div>
+              <p className="student-review-comment">
+                {review.comment || "No comment provided."}
+              </p>
+              <div className="student-review-foot">
+                <span
+                  className="student-review-date"
+                  title={review._id || undefined}
+                >
+                  Review ID:{" "}
+                  {review._id
+                    ? String(review._id).slice(-10)
+                    : "—"}
+                </span>
+                <div className="action-row">
                   <button
                     type="button"
-                    onClick={() => setEditReview(null)}
-                    className="text-white hover:text-gray-200 transition-colors p-1"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setEditReview({ ...review })}
                   >
-                    <span className="text-2xl sm:text-3xl">×</span>
+                    <FiEdit2 className="icon" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    onClick={() => setDeleteTarget(review)}
+                  >
+                    <FiTrash2 className="icon" />
+                    Delete
                   </button>
                 </div>
-                <p className="text-blue-100 mt-2 text-sm sm:text-base">
-                  {editReview.scholarshipName}
-                </p>
               </div>
-              <div className="p-4 sm:p-5 space-y-4 sm:space-y-5">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2 sm:mb-3">
-                    Rating
-                  </label>
-                  <div className="grid grid-cols-5 gap-1 sm:gap-2">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() =>
-                          setEditReview({ ...editReview, rating: star })
-                        }
-                        className={`p-2 sm:p-3 rounded-lg border-2 transition-all ${
-                          editReview.rating >= star
-                            ? "border-yellow-400 bg-yellow-50 text-yellow-600"
-                            : "border-gray-200 bg-gray-50 text-gray-400"
-                        }`}
-                      >
-                        <span className="text-lg sm:text-2xl">★</span>
-                        <div className="text-xs font-medium mt-1">{star}</div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2 sm:mb-3">
-                    Your Review
-                  </label>
-                  <textarea
-                    rows="4"
-                    value={editReview.comment}
-                    onChange={(e) =>
-                      setEditReview({
-                        ...editReview,
-                        comment: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-sm sm:text-base"
-                    placeholder="Share your experience with this scholarship..."
-                    required
-                  />
-                </div>
-              </div>
-              <div className="px-4 sm:px-6 pb-4 sm:pb-6 flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3">
-                <button
-                  type="button"
-                  onClick={() => setEditReview(null)}
-                  className="px-4 sm:px-6 py-2 sm:py-3 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold transition-colors text-sm sm:text-base"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 sm:px-6 py-2 sm:py-3 bg-primary text-black hover:bg-green-700 rounded-lg font-semibold transition-colors shadow-lg text-sm sm:text-base"
-                >
-                  Update Review
-                </button>
-              </div>
-            </form>
-          </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="card table-empty" style={{ borderRadius: 14 }}>
+          <strong>
+            {loadError
+              ? "Unable to load your reviews"
+              : reviews.length
+              ? "No reviews match those filters"
+              : "No reviews yet"}
+          </strong>
+          {loadError
+            ? "Refresh the page or try again."
+            : reviews.length
+            ? "Try another search term or rating filter."
+            : "You haven't written any reviews yet. Approved applications can be reviewed from My applications."}
         </div>
       )}
+
+      {reviews.length > 0 || loadError ? (
+        <div
+          className="table-foot"
+          style={{
+            paddingLeft: 2,
+            paddingRight: 2,
+            borderTop: 0,
+          }}
+        >
+          <span>
+            Showing {filteredReviews.length} of {reviews.length} reviews
+          </span>
+          <span>Newest first</span>
+        </div>
+      ) : null}
+
+      <Modal
+        open={Boolean(editReview)}
+        onClose={() => {
+          if (!saving) setEditReview(null);
+        }}
+        title="Edit review"
+        subtitle={
+          editReview
+            ? `${editReview.scholarshipName || "Scholarship"} · ${
+                editReview.universityName || "University"
+              }`
+            : ""
+        }
+        size="modal-sm"
+        labelledBy="editReviewTitle"
+        footer={
+          <>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setEditReview(null)}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              form="editStudentReviewForm"
+              className="btn btn-primary"
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save review"}
+            </button>
+          </>
+        }
+      >
+        <form id="editStudentReviewForm" onSubmit={handleUpdate}>
+          <div className="modal-body">
+            <div className="field">
+              <span className="field-label">Your rating</span>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  marginTop: 3,
+                }}
+              >
+                <div
+                  className="review-form-stars"
+                  role="group"
+                  aria-label="Choose a star rating"
+                >
+                  {[1, 2, 3, 4, 5].map((star) => {
+                    const active = star <= Number(editReview?.rating || 0);
+                    return (
+                      <button
+                        type="button"
+                        key={star}
+                        className={`star-btn ${active ? "is-on" : ""}`.trim()}
+                        onClick={() =>
+                          setEditReview((prev) => ({ ...prev, rating: star }))
+                        }
+                        aria-label={`${star} star${star === 1 ? "" : "s"}`}
+                        aria-pressed={active}
+                      >
+                        <FiStar className="icon" />
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="field-hint">
+                  {Number(editReview?.rating || 0)} out of 5
+                </span>
+              </div>
+            </div>
+            <div className="field" style={{ marginTop: 14 }}>
+              <label htmlFor="editReviewComment">Comments</label>
+              <textarea
+                className="textarea"
+                id="editReviewComment"
+                value={editReview?.comment || ""}
+                onChange={(e) =>
+                  setEditReview((prev) => ({
+                    ...prev,
+                    comment: e.target.value,
+                  }))
+                }
+                placeholder="Share your experience with this scholarship..."
+                required
+              />
+            </div>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal
+        open={Boolean(deleteTarget)}
+        onClose={() => {
+          if (!deleting) setDeleteTarget(null);
+        }}
+        title="Delete review?"
+        subtitle="This action cannot be undone."
+        size="modal-sm"
+        labelledBy="deleteStudentReviewTitle"
+        footer={
+          <>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setDeleteTarget(null)}
+              disabled={deleting}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? "Deleting..." : "Delete review"}
+            </button>
+          </>
+        }
+      >
+        <div className="modal-body">
+          <p
+            style={{
+              margin: 0,
+              color: "var(--text)",
+              fontSize: 12,
+              lineHeight: 1.7,
+            }}
+          >
+            Are you sure you want to remove your review of{" "}
+            <strong>{deleteTarget?.scholarshipName || "this scholarship"}</strong>
+            ? It will also disappear from the public scholarship page.
+          </p>
+        </div>
+      </Modal>
     </div>
   );
 };
